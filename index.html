@@ -522,6 +522,27 @@
   @keyframes pulse{to{transform:scale(1.25);opacity:.5;}}
   @media (min-width:800px){ #app{max-width:720px;} .cat-grid{grid-template-columns:repeat(4,1fr);} .hold-card{max-height:460px;} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;} }
+  .col{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+  .vcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:18px;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;overflow-wrap:anywhere;}
+  .vcard.on{border-color:var(--lime);background:#2a3300;} .vcard small{color:var(--sub);}
+  .vcard .name-badge{width:44px;height:44px;font-size:20px;}
+  .meter{height:8px;border-radius:8px;background:#77777744;overflow:hidden;} .meter span{display:block;height:100%;background:var(--lime);}
+  #screen-online.light .meter span{background:#0a0a0a;} #screen-online.light .card .meter span{background:var(--lime);}
+  .card.imp{border-color:var(--red);}
+  .stage{animation:pop .5s ease both;}
+  .gone{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:340px;}
+  .goneicon{font-size:64px;color:var(--red);}
+  @media (min-width:900px){
+    #app{max-width:none;}
+    .screen{padding-left:max(32px,calc((100% - 1100px)/2));padding-right:max(32px,calc((100% - 1100px)/2));}
+    .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:start;}
+    #screen-mode.active{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center;padding-left:max(32px,calc((100% - 760px)/2));padding-right:max(32px,calc((100% - 760px)/2));}
+    #screen-mode>h1,#screen-mode>p{grid-column:1/-1;}
+    #screen-reveal,#screen-discuss,#screen-online[data-phase=""],#screen-online[data-phase=play],#screen-online[data-phase=talk],#screen-online[data-phase=vote]{padding-left:max(32px,calc((100% - 680px)/2));padding-right:max(32px,calc((100% - 680px)/2));}
+    #screen-setup .footer-spacer{display:none;}
+    .start-wrap,.dock{width:100%;max-width:420px;margin-left:auto;margin-right:auto;}
+  }
 </style>
 </head>
 <body>
@@ -543,6 +564,7 @@
     <h1 class="title">IMPOSTER <span>WHO?</span></h1>
     <p class="subtitle">Pass the phone. Find the imposter.</p>
 
+    <div class="cols"><div class="col">
     <div class="section-title">Players</div>
     <div class="counter-row">
       <div class="counter-btn" id="player-minus">−</div>
@@ -575,6 +597,7 @@
     <div class="section-title">Names</div>
     <div class="name-inputs" id="name-inputs"></div>
 
+    </div><div class="col">
     <div class="section-title" id="cat-section-title">Choose your categories</div>
     <div class="cat-count"><span id="cat-count-num">0</span> Categories Selected (pick at least 1)</div>
     <div class="cat-grid" id="cat-grid"></div>
@@ -583,6 +606,7 @@
       <button class="btn btn-ghost btn-sm" id="btn-clear-cats">Clear</button>
     </div>
 
+    </div></div>
     <div class="footer-spacer"></div>
     <div class="start-wrap">
       <button class="btn btn-primary" id="btn-start" disabled>START GAME</button>
@@ -1589,7 +1613,7 @@
   // ---------- Online mode ----------
   var API='https://eoybilsdojjpanozxifo.supabase.co/rest/v1/rpc/', KEY='sb_publishable_CgpUP_HEZ-mkjeWe0pPVIQ_RVMacqWB';
   var token=sessionStorage.getItem('iw'), S=null, last='', pick=null, theme=CARD_THEMES[0];
-  var joinCode=null, holding=false, hideRole=false, draft='';
+  var gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
   var olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
   screens.mode=document.getElementById('screen-mode'); screens.online=olScreen;
   async function rpc(fn,body){
@@ -1604,9 +1628,10 @@
   async function sync(){
     if(!token) return;
     var s=await rpc('get_state',{p_token:token});
-    if(!s) return forget();
+    if(!s||s.kicked){ var why=s?'kicked':'lost'; forget(); gone=why; switchScreen('online'); return render(); }
     var j=JSON.stringify(s); if(j===last||(holding&&s.phase==='play')) return;
-    if(S&&S.phase==='lobby'&&s.phase==='play') loading();
+    if(S&&(S.phase==='lobby'||S.phase==='result')&&s.phase==='play') loading();
+    fresh=!!S&&S.phase!=='result'&&s.phase==='result';
     if(!S||S.phase!==s.phase){
       pick=null; hideRole=false; draft=''; theme=CARD_THEMES[Math.floor(Math.random()*CARD_THEMES.length)];
       if(s.phase==='result'){ sfxAnswer(); vibrate([20,40,20]); }
@@ -1632,6 +1657,14 @@
     snd.innerHTML=icon(soundOn?'sound':'mute'); help.innerHTML=icon('help'); help.setAttribute('aria-label','How to play');
     add(el('div','topbar',null,[back,el('div',null,null,[]),help,snd]));
     add(el('h1','title','IMPOSTER WHO?'));
+    olScreen.dataset.phase=S?S.phase:'';
+    if(gone){
+      var i=el('i','goneicon'); i.innerHTML=icon(gone==='kicked'?'close':'clock');
+      add(el('div','gone',null,[i,el('h2',null,gone==='kicked'?'You were removed':'You were disconnected'),
+        el('p','subtitle',gone==='kicked'?'The host removed you from this room.':'You were away too long and lost your place.'),
+        btn('Back to start',function(){ gone=null; joinCode=null; render(); },'primary')]));
+      return;
+    }
     if(!S) return welcome();
     ({lobby:lobby,play:play,talk:play,vote:play,result:result})[S.phase]();
     if(typing&&document.getElementById('chat-in')) document.getElementById('chat-in').focus();
@@ -1679,8 +1712,8 @@
       p.onclick=function(){ set({categories:on?s.categories.filter(function(x){return x!==c;}):s.categories.concat(c)}); };
       return p;
     }));
-    add(el('div','code',S.code), el('p','subtitle','Friends enter this code to join.'),
-      group('Players '+ps.length+'/10',players),
+    var left=el('div','col',null,[el('div','code',S.code), el('p','subtitle','Friends enter this code to join.'),
+      group('Players '+ps.length+'/10',players)]), right=el('div','col',null,[
       el('p','subtitle',host?'You control the settings below.':'Only the host can change these.'),
       group('Imposters',[
         el('div','set-row',null,[el('div','t1',s.chaos?'Secretly 1 or 2':'How many'),s.chaos?null:el('div','stepper',null,[step('−',-1,s.imposters<=1),el('b',null,Math.min(s.imposters,max)),step('+',1,s.imposters>=max)])]),
@@ -1689,7 +1722,8 @@
       group('Clues',[toggle('catHint','Category','Imposters see the category.'),toggle('wordHint','Word clue','Imposters get a vague description, where written.')]),
       group('Round',[toggle('showVotes','Show live votes','Off keeps votes hidden until the end.'),toggle('person','Describe a player','Some rounds are about someone here.')]),
       group('Categories ('+s.categories.length+')',[
-        host?el('div','cat-actions',null,[btn('Select all',function(){ set({categories:cats}); },'ghost'),btn('Clear',function(){ set({categories:[]}); },'ghost')]):null, grid]));
+        host?el('div','cat-actions',null,[btn('Select all',function(){ set({categories:cats}); },'ghost'),btn('Clear',function(){ set({categories:[]}); },'ghost')]):null, grid])]);
+    add(el('div','cols',null,[left,right]));
     var me=ps.find(function(p){return p.id===S.me;}), all=ps.every(function(p){return p.ready;});
     add(el('div','dock',null,[
       el('p','subtitle',ps.length<3?'Waiting for at least 3 players.':all?'Everyone is ready.':ps.filter(function(p){return p.ready;}).length+' of '+ps.length+' ready'),
@@ -1748,23 +1782,48 @@
         el('p','reveal-warn','Give one clue each on your call. Don’t say the word.'),
         host?btn('Open voting',function(){ act('open_vote'); },'primary'):el('p','reveal-warn','The host opens voting.'));
     } else {
-      add(rolePanel(),el('h2',null,'Who is the imposter?'));
-      ps.forEach(function(p){ if(p.id!==S.me) add(btn(p.name+(S.settings.showVotes?' ('+p.votes+')':''),function(){ pick=p.id; render(); },pick===p.id?'primary':'ghost',me.voted)); });
-      add(btn(me.voted?'Vote locked':'Lock in vote',function(){ act('vote',{id:pick}); },'primary',me.voted||!pick),
-        el('p','reveal-warn',ps.filter(function(p){return p.voted;}).length+' of '+ps.length+' voted'),
+      var done=ps.filter(function(p){return p.voted;}).length, live=S.settings.showVotes;
+      var bar=el('div','meter',null,[el('span')]); bar.firstChild.style.width=(100*done/ps.length)+'%';
+      var grid=el('div','vgrid',null,ps.filter(function(p){return p.id!==S.me;}).map(function(p){
+        var chosen=(pick||S.myVote)===p.id;
+        var b=el('button','vcard'+(chosen?' on':''),null,[el('span','name-badge',p.name.charAt(0).toUpperCase()),el('b',null,p.name),
+          el('small',null,live?p.votes+(p.votes===1?' vote':' votes'):(p.voted?'Has voted':'Deciding'))]);
+        b.setAttribute('aria-pressed',chosen); b.onclick=function(){ pick=p.id; render(); }; return b;
+      }));
+      add(rolePanel(),el('h2',null,'Who is the imposter?'),grid,bar,el('p','reveal-warn',done+' of '+ps.length+' voted. You can change yours until the last vote.'),
+        btn(S.myVote?(pick&&pick!==S.myVote?'Change vote':'Vote locked'):'Lock in vote',function(){ act('vote',{id:pick}); },'primary',!pick||pick===S.myVote),
         host?btn('End voting now',function(){ act('end_vote'); },'ghost'):null);
     }
     if(S.mates) add(chat());
   }
   function result(){
-    var r=S.result, top=Math.max.apply(null,r.players.map(function(p){return p.votes;}));
+    var r=S.result, ps=S.players, host=S.me===S.host, me=ps.find(function(p){return p.id===S.me;});
+    var top=Math.max.apply(null,r.players.map(function(p){return p.votes;}));
     var lead=r.players.filter(function(p){return p.votes===top;}), caught=top>0&&lead.length===1&&lead[0].imposter;
-    add(el('div','word-reveal-card',null,[el('div','label2',caught?'Imposter caught!':'The imposters got away!'),el('div','big-word',r.word),el('div','cat-tag',r.category)]));
-    var names=top>0?lead.map(function(p){return p.name;}).join(', '):'Nobody';
-    add(el('div','word-reveal-card',null,[el('div','label2','Most votes'+(top>0?' ('+top+')':'')),el('div','big-word',names)]));
-    r.players.slice().sort(function(a,b){return b.votes-a.votes;}).forEach(function(p){ add(row(p.votes,p.name+(p.imposter?' (imposter)':''))); });
-    add(el('p','subtitle','Numbers show votes received.'),
-      S.me===S.host?btn('Back to lobby',function(){ act('lobby'); },'primary'):el('p','subtitle','Waiting for the host.'));
+    var imps=r.players.filter(function(p){return p.imposter;}).map(function(p){return p.name;}).join(', ');
+    function stage(delay,label,big,note){
+      var c=el('div','word-reveal-card'+(fresh?' stage':''),null,[el('div','label2',label),el('div','big-word',big),note?el('div','cat-tag',note):null]);
+      c.style.animationDelay=delay+'s'; return c;
+    }
+    var left=el('div','col',null,[
+      stage(0,'Most votes'+(top?' ('+top+')':''),top?lead.map(function(p){return p.name;}).join(', '):'Nobody'),
+      stage(1.5,'The imposters were',imps||'Nobody left'),
+      stage(3,caught?'Civilians win':'Imposters win',r.word,r.category)]);
+    var right=el('div','col'+(fresh?' stage':''));
+    right.style.animationDelay='3.8s';
+    r.players.slice().sort(function(a,b){return b.votes-a.votes;}).forEach(function(p){
+      var bar=el('div','meter',null,[el('span')]); bar.firstChild.style.width=(top?100*p.votes/top:0)+'%';
+      right.appendChild(el('div','card'+(p.imposter?' imp':''),null,[el('div','set-row',null,[el('b',null,p.name+(p.imposter?' (imposter)':'')),el('span',null,p.votes+(p.votes===1?' vote':' votes'))]),bar,
+        p.by?el('small',null,'Voted by '+p.by.join(', ')):null]));
+    });
+    var ready=ps.filter(function(p){return p.ready;}).length;
+    right.appendChild(btn(me.ready?'Ready for another (tap to undo)':'Play again',function(){ act('ready'); },me.ready?'secondary':'primary'));
+    right.appendChild(el('p','subtitle',ready+' of '+ps.length+' ready'+(host?'':'. The host starts the next round.')));
+    if(host){
+      right.appendChild(btn('Start next round',function(){ act('start'); },'primary',ready<ps.length||ps.length<3));
+      right.appendChild(btn('Change settings',function(){ act('lobby'); },'ghost'));
+    }
+    add(el('div','cols',null,[left,right])); fresh=false;
   }
   function goOnline(){ switchScreen('online'); render(); }
   document.getElementById('mode-online').onclick=goOnline;
