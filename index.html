@@ -612,6 +612,25 @@
   .face.back{transform:rotateY(180deg);font-size:28px;color:#0a0a0a;background:var(--green);} .face.back.imp{background:var(--red);color:#fff;}
   .confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards;z-index:1101;}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);}}
+
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))!important;}
+  .cat-pill{min-width:0;overflow-wrap:anywhere;}
+  .cols>*,.col>.card{min-width:0;}
+  .cols.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);}
+  /* preferences */
+  #app{zoom:calc(var(--z,1) * var(--ts,1));}
+  .desk #app{zoom:calc(var(--z,1) * var(--ts,1));min-height:calc(100vh / var(--z,1) / var(--ts,1));}
+  .cat-pill.selected,.vcard.on{background:color-mix(in srgb,var(--lime) 14%,transparent);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:var(--card2);border:1.5px solid var(--border);color:var(--text);border-radius:20px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;}
+  .chip.on{border-color:var(--lime);color:var(--lime);}
+  .swatch{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);cursor:pointer;} .swatch.on{border-color:#fff;}
+  .pref{padding:12px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px;}
+  .pref b{font-size:14.5px;} .pref small{color:var(--sub);font-size:12px;}
+  .gear-corner{position:absolute;top:calc(14px + env(safe-area-inset-top));right:18px;}
+  .timer{font-size:30px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;} .timer.done{color:var(--red);}
+  .calm *,.calm *::before,.calm *::after{animation:none!important;}
+  .contrast{--sub:#e4e4e7;--border:#71717a;}
 </style>
 </head>
 <body>
@@ -619,6 +638,7 @@
 
   <!-- ============ SETUP SCREEN ============ -->
   <div class="screen active" id="screen-mode">
+    <button class="icon-btn gear-corner" id="btn-settings-0" aria-label="Settings"></button>
     <h1 class="title" style="margin-top:40px">IMPOSTER <span>WHO?</span></h1>
     <p class="subtitle">How do you want to play?</p>
     <button class="card mode" id="mode-pass"><b>Pass the phone</b><small>One phone, everyone together</small></button>
@@ -737,6 +757,7 @@
     <div class="discuss-wrap">
       <div class="discuss-badge"></div>
       <div class="discuss-title">Time to Discuss</div>
+      <div id="pass-timer"></div>
       <div class="discuss-sub" id="discuss-sub">Ask questions and give clues about the word. The imposter(s) are listening and trying to blend in. When you're ready, vote below.</div>
 
       <div class="card" id="answer-hidden-card" style="margin-top:22px;">
@@ -773,6 +794,8 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">Settings</div>
+    <div id="prefs"></div>
+    <div class="section-title">Pass the phone game</div>
 
     <div class="settings-row">
       <div>
@@ -898,34 +921,42 @@
 
   // ---------- Word bank ----------
   var CATEGORIES = {
-    'Animals': { emoji: '', words: ['Lion','Elephant','Penguin','Giraffe','Kangaroo','Octopus','Dolphin','Tiger','Panda','Owl','Shark','Flamingo','Koala','Hedgehog'] },
-    'Food': { emoji: '', words: ['Pizza','Sushi','Tacos','Pasta','Burger','Ice Cream','Pancakes','Curry','Ramen','Burrito','Waffles','Dumplings'] },
-    'Movies': { emoji: '', words: ['Titanic','Inception','Jaws','Frozen','Avatar','Jurassic Park','The Matrix','Shrek','Rocky','Gladiator','Toy Story','Up'] },
-    'Sports': { emoji: '', words: ['Soccer','Basketball','Tennis','Swimming','Golf','Boxing','Surfing','Volleyball','Hockey','Rugby','Cricket','Skiing'] },
-    'Countries': { emoji: '', words: ['Japan','Brazil','France','Egypt','Canada','India','Italy','Mexico','Australia','Kenya','Norway','Thailand'] },
-    'Jobs': { emoji: '', words: ['Doctor','Teacher','Firefighter','Chef','Pilot','Farmer','Artist','Plumber','Lawyer','Dentist','Astronaut','Barista'] },
-    'Superheroes': { emoji: '', words: ['Superman','Batman','Spider-Man','Iron Man','Wonder Woman','Hulk','Thor','The Flash','Black Panther','Aquaman'] },
-    'Video Games': { emoji: '', words: ['Minecraft','Fortnite','Tetris','Pac-Man','Mario','Zelda','Pokemon','Among Us','Roblox'] },
-    'Household': { emoji: '', words: ['Toothbrush','Umbrella','Pillow','Mirror','Candle','Blender','Ladder','Vacuum','Blanket','Scissors'] },
-    'School': { emoji: '', words: ['Backpack','Homework','Chalkboard','Locker','Recess','Principal','Cafeteria','Textbook','Pencil','Exam'] },
-    'Music': { emoji: '', words: ['Guitar','Piano','Drums','Violin','Trumpet','Flute','Saxophone','Harp','Ukulele','Microphone'] },
-    'Places': { emoji: '', words: ['Beach','Airport','Library','Hospital','Museum','Zoo','Stadium','Church','Castle','Desert'] },
-    'Mythical Creatures': { emoji: '', words: ['Dragon','Unicorn','Mermaid','Phoenix','Werewolf','Vampire','Zombie','Ghost','Fairy','Yeti','Centaur','Goblin','Griffin','Troll'] },
-    'Emotions': { emoji: '', words: ['Happy','Angry','Nervous','Jealous','Excited','Embarrassed','Confused','Proud','Bored','Curious','Anxious','Grateful'] },
-    'Hobbies': { emoji: '', words: ['Dancing','Cooking','Painting','Fishing','Camping','Yoga','Skateboarding','Gardening','Knitting','Juggling','Birdwatching','Woodworking','Photography'] },
-    'Holidays': { emoji: '', words: ["Christmas","Halloween","Thanksgiving","Valentine's Day","New Year's Eve","Easter","Independence Day","Hanukkah","Diwali","Lunar New Year","Birthday Party","Wedding"] },
-    'Landmarks': { emoji: '', words: ['Eiffel Tower','Great Wall of China','Statue of Liberty','Pyramids of Giza','Big Ben','Taj Mahal','Mount Rushmore','Sydney Opera House','Colosseum','Stonehenge','Niagara Falls','Mount Everest'] },
-    'Weather': { emoji: '', words: ['Thunderstorm','Rainbow','Blizzard','Tornado','Hurricane','Fog','Heatwave','Drought','Lightning','Hailstorm','Sunset','Snowfall'] },
-    'Historical Figures': { emoji: '', words: ['Albert Einstein','Leonardo da Vinci','Cleopatra','Abraham Lincoln','Julius Caesar','Amelia Earhart','William Shakespeare','Marie Curie','Christopher Columbus','Genghis Khan'] },
-    'Board Games & Toys': { emoji: '', words: ['Chess','Monopoly','Jenga','Legos','Rubik\u2019s Cube','Yo-yo','Kite','Jigsaw Puzzle','Dominoes','Checkers','Trampoline','Playing Cards'] },
-    'Transportation': { emoji: '', words: ['Bicycle','Airplane','Submarine','Hot Air Balloon','Train','Sailboat','Motorcycle','Helicopter','Rocket','Skateboard','Canoe','Scooter'] },
-    'Kitchen Items': { emoji: '', words: ['Frying Pan','Toaster','Refrigerator','Oven Mitt','Cutting Board','Whisk','Kettle','Microwave','Colander','Rolling Pin'] },
-    'Sci-Fi & Fantasy': { emoji: '', words: ['Time Travel','Black Hole','Alien','Robot','Spaceship','Portal','Invisibility','Teleportation','Parallel Universe','Cyborg'] },
-    'Nature Wonders': { emoji: '', words: ['Volcano','Waterfall','Glacier','Coral Reef','Rainforest','Cave','Canyon','Geyser','Avalanche','Meadow'] },
-    'Circus & Performance': { emoji: '', words: ['Juggler','Tightrope','Magician','Clown','Acrobat','Ventriloquist','Fire Breather','Trapeze','Ringmaster','Puppet'] },
-    'Silly Actions': { emoji: '', words: ['Sneezing','Yawning','Whispering','Tiptoeing','Shivering','Laughing','Hiccuping','Stretching','Blinking','Snoring'] },
-    'Internet & Tech': { emoji: '', words: ['WiFi','Password','Emoji','Selfie','Livestream','Hashtag','Meme','Podcast','Software Update','Computer Virus'] },
-    'Space': { emoji: '', words: ['Planet','Comet','Meteor','Galaxy','Satellite','Space Station','Space Suit','Telescope','Solar Eclipse','Shooting Star'] }
+    "Animals": { emoji: "", words: ["Lion", "Elephant", "Penguin", "Giraffe", "Kangaroo", "Octopus", "Dolphin", "Tiger", "Panda", "Owl", "Shark", "Flamingo", "Koala", "Hedgehog", "Zebra", "Sloth", "Wolf", "Camel", "Frog", "Bat"] },
+    "Food": { emoji: "", words: ["Pizza", "Sushi", "Tacos", "Pasta", "Burger", "Ice Cream", "Pancakes", "Curry", "Ramen", "Burrito", "Waffles", "Dumplings", "Lasagna", "Salad", "Steak", "Soup", "Sandwich", "Fried Chicken", "Nachos", "Hot Dog"] },
+    "Movies": { emoji: "", words: ["Titanic", "Inception", "Jaws", "Frozen", "Avatar", "Jurassic Park", "The Matrix", "Shrek", "Rocky", "Gladiator", "Toy Story", "Up", "The Lion King", "Finding Nemo", "Star Wars", "Home Alone"] },
+    "Sports": { emoji: "", words: ["Soccer", "Basketball", "Tennis", "Swimming", "Golf", "Boxing", "Surfing", "Volleyball", "Hockey", "Rugby", "Cricket", "Skiing", "Baseball", "Bowling", "Archery", "Wrestling", "Badminton", "Gymnastics", "Table Tennis", "Cycling"] },
+    "Countries": { emoji: "", words: ["Japan", "Brazil", "France", "Egypt", "Canada", "India", "Italy", "Mexico", "Australia", "Kenya", "Norway", "Thailand", "Spain", "Greece", "China", "Iceland"] },
+    "Jobs": { emoji: "", words: ["Doctor", "Teacher", "Firefighter", "Chef", "Pilot", "Farmer", "Artist", "Plumber", "Lawyer", "Dentist", "Astronaut", "Barista", "Nurse", "Police Officer", "Librarian", "Electrician", "Scientist", "Photographer", "Mechanic", "Judge"] },
+    "Superheroes": { emoji: "", words: ["Superman", "Batman", "Spider-Man", "Iron Man", "Wonder Woman", "Hulk", "Thor", "The Flash", "Black Panther", "Aquaman"] },
+    "Video Games": { emoji: "", words: ["Minecraft", "Fortnite", "Tetris", "Pac-Man", "Mario", "Zelda", "Pokemon", "Among Us", "Roblox", "Sonic", "Rocket League", "Wii Sports"] },
+    "Household": { emoji: "", words: ["Toothbrush", "Umbrella", "Pillow", "Mirror", "Candle", "Blender", "Ladder", "Vacuum", "Blanket", "Scissors", "Couch", "Alarm Clock", "Doorbell", "Fan", "Remote Control", "Washing Machine", "Bathtub", "Lamp"] },
+    "School": { emoji: "", words: ["Backpack", "Homework", "Chalkboard", "Locker", "Recess", "Principal", "Cafeteria", "Textbook", "Pencil", "Exam", "School Bus", "Detention", "Report Card", "Graduation"] },
+    "Music": { emoji: "", words: ["Guitar", "Piano", "Drums", "Violin", "Trumpet", "Flute", "Saxophone", "Harp", "Ukulele", "Microphone", "Cello", "Accordion", "Banjo", "Tambourine"] },
+    "Places": { emoji: "", words: ["Beach", "Airport", "Library", "Hospital", "Museum", "Zoo", "Stadium", "Church", "Castle", "Desert", "Cinema", "Gym", "Bakery", "Amusement Park", "Aquarium", "Hotel", "Farm", "Supermarket"] },
+    "Mythical Creatures": { emoji: "", words: ["Dragon", "Unicorn", "Mermaid", "Phoenix", "Werewolf", "Vampire", "Zombie", "Ghost", "Fairy", "Yeti", "Centaur", "Goblin", "Griffin", "Troll", "Kraken", "Genie"] },
+    "Emotions": { emoji: "", words: ["Happy", "Angry", "Nervous", "Jealous", "Excited", "Embarrassed", "Confused", "Proud", "Bored", "Curious", "Anxious", "Grateful"] },
+    "Hobbies": { emoji: "", words: ["Dancing", "Cooking", "Painting", "Fishing", "Camping", "Yoga", "Skateboarding", "Gardening", "Knitting", "Juggling", "Birdwatching", "Woodworking", "Photography", "Baking", "Chess Club", "Hiking"] },
+    "Holidays": { emoji: "", words: ["Christmas", "Halloween", "Thanksgiving", "Valentine's Day", "New Year's Eve", "Easter", "Independence Day", "Hanukkah", "Diwali", "Lunar New Year", "Birthday Party", "Wedding", "April Fools", "Mother's Day"] },
+    "Landmarks": { emoji: "", words: ["Eiffel Tower", "Great Wall of China", "Statue of Liberty", "Pyramids of Giza", "Big Ben", "Taj Mahal", "Mount Rushmore", "Sydney Opera House", "Colosseum", "Stonehenge", "Niagara Falls", "Mount Everest", "Golden Gate Bridge", "Leaning Tower of Pisa"] },
+    "Weather": { emoji: "", words: ["Thunderstorm", "Rainbow", "Blizzard", "Tornado", "Hurricane", "Fog", "Heatwave", "Drought", "Lightning", "Hailstorm", "Sunset", "Snowfall"] },
+    "Historical Figures": { emoji: "", words: ["Albert Einstein", "Leonardo da Vinci", "Cleopatra", "Abraham Lincoln", "Julius Caesar", "Amelia Earhart", "William Shakespeare", "Marie Curie", "Christopher Columbus", "Genghis Khan", "Isaac Newton", "Nelson Mandela"] },
+    "Board Games & Toys": { emoji: "", words: ["Chess", "Monopoly", "Jenga", "Legos", "Rubik’s Cube", "Yo-yo", "Kite", "Jigsaw Puzzle", "Dominoes", "Checkers", "Trampoline", "Playing Cards", "Scrabble", "Twister"] },
+    "Transportation": { emoji: "", words: ["Bicycle", "Airplane", "Submarine", "Hot Air Balloon", "Train", "Sailboat", "Motorcycle", "Helicopter", "Rocket", "Skateboard", "Canoe", "Scooter", "Tractor", "Ambulance"] },
+    "Kitchen Items": { emoji: "", words: ["Frying Pan", "Toaster", "Refrigerator", "Oven Mitt", "Cutting Board", "Whisk", "Kettle", "Microwave", "Colander", "Rolling Pin", "Can Opener", "Spatula"] },
+    "Sci-Fi & Fantasy": { emoji: "", words: ["Time Travel", "Black Hole", "Alien", "Robot", "Spaceship", "Portal", "Invisibility", "Teleportation", "Parallel Universe", "Cyborg", "Magic Wand", "Superpower"] },
+    "Nature Wonders": { emoji: "", words: ["Volcano", "Waterfall", "Glacier", "Coral Reef", "Rainforest", "Cave", "Canyon", "Geyser", "Avalanche", "Meadow", "Northern Lights", "Island"] },
+    "Circus & Performance": { emoji: "", words: ["Juggler", "Tightrope", "Magician", "Clown", "Acrobat", "Ventriloquist", "Fire Breather", "Trapeze", "Ringmaster", "Puppet"] },
+    "Silly Actions": { emoji: "", words: ["Sneezing", "Yawning", "Whispering", "Tiptoeing", "Shivering", "Laughing", "Hiccuping", "Stretching", "Blinking", "Snoring", "Sleepwalking", "High Five"] },
+    "Internet & Tech": { emoji: "", words: ["WiFi", "Password", "Emoji", "Selfie", "Livestream", "Hashtag", "Meme", "Podcast", "Software Update", "Computer Virus", "Headphones", "Phone Charger"] },
+    "Space": { emoji: "", words: ["Planet", "Comet", "Meteor", "Galaxy", "Satellite", "Space Station", "Space Suit", "Telescope", "Solar Eclipse", "Shooting Star", "Moon", "Astronaut Food"] },
+    "Drinks": { emoji: "", words: ["Coffee", "Tea", "Lemonade", "Smoothie", "Hot Chocolate", "Milkshake", "Soda", "Orange Juice", "Water", "Bubble Tea"] },
+    "Desserts": { emoji: "", words: ["Cupcake", "Brownie", "Donut", "Cheesecake", "Apple Pie", "Cookie", "Cotton Candy", "Chocolate", "Jelly", "Macaron"] },
+    "Fruits & Vegetables": { emoji: "", words: ["Banana", "Watermelon", "Pineapple", "Strawberry", "Avocado", "Carrot", "Broccoli", "Onion", "Pumpkin", "Corn", "Mango", "Potato"] },
+    "Clothing": { emoji: "", words: ["Socks", "Hoodie", "Jeans", "Sunglasses", "Scarf", "Gloves", "Sneakers", "Tuxedo", "Pajamas", "Raincoat", "Belt", "Crown"] },
+    "Tools": { emoji: "", words: ["Hammer", "Screwdriver", "Saw", "Drill", "Wrench", "Shovel", "Tape Measure", "Paintbrush", "Flashlight", "Glue"] },
+    "Body Parts": { emoji: "", words: ["Elbow", "Knee", "Eyebrow", "Tongue", "Thumb", "Heart", "Brain", "Belly Button", "Ankle", "Nose"] },
+    "Ocean Life": { emoji: "", words: ["Jellyfish", "Starfish", "Crab", "Lobster", "Seahorse", "Whale", "Sea Turtle", "Stingray", "Clownfish", "Seal"] },
+    "Camping & Outdoors": { emoji: "", words: ["Tent", "Campfire", "Sleeping Bag", "Marshmallow", "Compass", "Binoculars", "Hammock", "Lantern", "Mosquito", "Picnic"] }
   };
   var CATEGORY_KEYS = Object.keys(CATEGORIES);
 
@@ -999,7 +1030,7 @@
     { hiddenA: '#5fd8d0', hiddenB: '#38c3ba', revealedA: '#c7f5f1', revealedB: '#98ecE4' }
   ];
   function applyRandomCardTheme(){
-    var t = CARD_THEMES[Math.floor(Math.random() * CARD_THEMES.length)];
+    var t = cardTheme();
     holdCard.style.setProperty('--card-hidden-a', t.hiddenA);
     holdCard.style.setProperty('--card-hidden-b', t.hiddenB);
     holdCard.style.setProperty('--card-revealed-a', t.revealedA);
@@ -1021,20 +1052,19 @@
   // Computed word hints for the imposter — generated straight from the
   // word itself, so every word automatically gets a full set of hints
   // with no need to hand-write clues for hundreds of words.
-  var CLUES={};
-  "Lion:Rules without ever being elected|Elephant:Never travels light, rarely forgets|Penguin:Dressed formally for a cold commute|Giraffe:Gets the view others miss|Octopus:Could do several chores at once|Dolphin:Clever company out in the waves|Owl:Keeps the night shift|Hedgehog:Hugs require caution|Pizza:Often shared, rarely in equal happiness|Sushi:Small, neat and carefully arranged|Tacos:Tilt your head and hope nothing falls|Pancakes:A slow weekend morning|Ramen:Comfort you can slurp|Ice Cream:A race against the sun|Dumplings:A little surprise tucked inside|Waffles:Built to hold onto the sweet stuff|Beach:You bring some of it home by accident|Airport:Goodbyes and long waits live here|Library:Where a whisper feels loud|Hospital:Many lives begin and get mended here|Museum:Look closely but keep your hands back|Zoo:A day of peering over railings|Stadium:Thousands sharing one mood|Castle:Built to keep people out, now invites them in|Doctor:People tell them what they hide from others|Teacher:Shapes the future one morning at a time|Firefighter:Heads toward what others flee|Chef:Judged one plate at a time|Pilot:The office has quite a view|Farmer:Watches the sky for a living|Dentist:Asks questions you cannot answer just then|Astronaut:A very long way from the commute|Soccer:The whole world argues about it|Tennis:A polite crowd and a lot of back and forth|Swimming:Quiet for the one doing it|Golf:A long walk with occasional frustration|Boxing:A conversation without words|Surfing:Mostly waiting, then a thrill|Skiing:Gravity does much of the work|Volleyball:Do not let it touch down|Toothbrush:Greets you first and last each day|Umbrella:Most often missed when you need it|Pillow:Hears nothing, holds your dreams|Mirror:Always agrees with your moves|Candle:Gets shorter the longer it helps|Ladder:Lets you reach your ambitions|Blanket:A shield on a chilly evening|Scissors:Two halves that only work together|Volcano:Calm until it very much is not|Waterfall:You hear it before you see it|Glacier:In no hurry whatsoever|Rainforest:Busy, green and dripping|Cave:Your voice comes back to you|Canyon:Patience carved this view|Rainbow:Pretty proof the bad part is passing|Thunderstorm:Counting seconds after the flash|Guitar:A campfire regular|Piano:Black and white, yet colourful|Drums:The neighbours know when you practise|Violin:Can sound like crying or dancing|Trumpet:Announces itself boldly|Flute:A light breath becomes a melody|Harp:Often linked with the heavens|Microphone:Makes a small voice big".split('|').forEach(function(x){var p=x.split(':');CLUES[p[0]]=p[1];});
+  var CLUES={"Lion": "Rules without ever being elected", "Elephant": "Never travels light, rarely forgets", "Penguin": "Dressed formally for a cold commute", "Giraffe": "Gets the view others miss", "Octopus": "Could do several chores at once", "Dolphin": "Clever company out in the waves", "Owl": "Keeps the night shift", "Hedgehog": "Hugs require caution", "Pizza": "Often shared, rarely in equal happiness", "Sushi": "Small, neat and carefully arranged", "Tacos": "Tilt your head and hope nothing falls", "Pancakes": "A slow weekend morning", "Ramen": "Comfort you can slurp", "Ice Cream": "A race against the sun", "Dumplings": "A little surprise tucked inside", "Waffles": "Built to hold onto the sweet stuff", "Beach": "You bring some of it home by accident", "Airport": "Goodbyes and long waits live here", "Library": "Where a whisper feels loud", "Hospital": "Many lives begin and get mended here", "Museum": "Look closely but keep your hands back", "Zoo": "A day of peering over railings", "Stadium": "Thousands sharing one mood", "Castle": "Built to keep people out, now invites them in", "Doctor": "People tell them what they hide from others", "Teacher": "Shapes the future one morning at a time", "Firefighter": "Heads toward what others flee", "Chef": "Judged one plate at a time", "Pilot": "The office has quite a view", "Farmer": "Watches the sky for a living", "Dentist": "Asks questions you cannot answer just then", "Astronaut": "A very long way from the commute", "Soccer": "The whole world argues about it", "Tennis": "A polite crowd and a lot of back and forth", "Swimming": "Quiet for the one doing it", "Golf": "A long walk with occasional frustration", "Boxing": "A conversation without words", "Surfing": "Mostly waiting, then a thrill", "Skiing": "Gravity does much of the work", "Volleyball": "Do not let it touch down", "Toothbrush": "Greets you first and last each day", "Umbrella": "Most often missed when you need it", "Pillow": "Hears nothing, holds your dreams", "Mirror": "Always agrees with your moves", "Candle": "Gets shorter the longer it helps", "Ladder": "Lets you reach your ambitions", "Blanket": "A shield on a chilly evening", "Scissors": "Two halves that only work together", "Volcano": "Calm until it very much is not", "Waterfall": "You hear it before you see it", "Glacier": "In no hurry whatsoever", "Rainforest": "Busy, green and dripping", "Cave": "Your voice comes back to you", "Canyon": "Patience carved this view", "Rainbow": "Pretty proof the bad part is passing", "Thunderstorm": "Counting seconds after the flash", "Guitar": "A campfire regular", "Piano": "Black and white, yet colourful", "Drums": "The neighbours know when you practise", "Violin": "Can sound like crying or dancing", "Trumpet": "Announces itself boldly", "Flute": "A light breath becomes a melody", "Harp": "Often linked with the heavens", "Microphone": "Makes a small voice big", "Kangaroo": "Carries the kids along for the ride", "Tiger": "No two wear the same pattern", "Panda": "Spends most of the day snacking", "Shark": "A fin is enough to clear the water", "Flamingo": "Balance looks effortless here", "Koala": "A professional napper", "Zebra": "Dressed in contrast", "Sloth": "Deadlines mean nothing", "Wolf": "Family matters and so does the night", "Camel": "Packed for a long dry trip", "Frog": "Changes a lot while growing up", "Bat": "Sees the world by listening", "Pasta": "Comes in many shapes, same idea", "Burger": "Stacked higher than your mouth opens", "Curry": "Warmth that lingers", "Burrito": "Everything wrapped up tight", "Lasagna": "Worth the wait, layer by layer", "Salad": "What you order when being good", "Steak": "Everyone has a preference for how long", "Soup": "Blow before you try", "Sandwich": "Lunch with a lid", "Fried Chicken": "Crunch first, napkins after", "Nachos": "The best piece is always fought over", "Hot Dog": "A ballpark companion", "Titanic": "A trip that did not go to plan", "Inception": "Where am I, really", "Jaws": "Made people think twice about a swim", "Frozen": "Parents heard the soundtrack a lot", "Avatar": "A long visit somewhere very colourful", "Jurassic Park": "Some things should stay in the past", "The Matrix": "Questions what is real", "Shrek": "Loners can find company", "Rocky": "Getting up again matters", "Gladiator": "Performing for a roaring crowd", "Toy Story": "What happens when you leave the room", "Up": "Adventure has no age limit", "The Lion King": "A young heir has growing to do", "Finding Nemo": "A worried parent goes a long way", "Star Wars": "Family drama on a huge scale", "Home Alone": "A holiday with a missing person", "Basketball": "Squeaky shoes and last second drama", "Hockey": "Cold, fast and a bit rough", "Rugby": "Muddy and proud of it", "Cricket": "Can take days and include tea", "Baseball": "Long waits, then sudden noise", "Bowling": "Rented footwear is involved", "Archery": "Calm breathing pays off", "Wrestling": "Getting very close to your rival", "Badminton": "Looks gentle until someone smashes", "Gymnastics": "Landings decide everything", "Table Tennis": "Big rivalry on a small surface", "Cycling": "Legs do all the arguing", "Japan": "Old traditions beside bright screens", "Brazil": "Known for rhythm and green", "France": "Lingering meals are a point of pride", "Egypt": "Very old stories in the sand", "Canada": "Famous for politeness and cold", "India": "Colour, spice and crowds", "Italy": "Hands join every conversation", "Mexico": "Bright festivals and bold flavour", "Australia": "The wildlife keeps you alert", "Kenya": "Famous for long distance runners", "Norway": "Long winter nights by deep water", "Thailand": "Temples, markets and warm seas", "Spain": "Dinner starts very late", "Greece": "Whitewashed walls and old ideas", "China": "Home to a fifth of dinner tables or so", "Iceland": "Hot water under cold ground", "Artist": "Sees something in a blank space", "Plumber": "Called when things will not stop running", "Lawyer": "Chooses every word with care", "Barista": "Learns your morning mood", "Nurse": "Comforts on long shifts", "Police Officer": "People slow down when they see one", "Librarian": "Knows where everything belongs", "Electrician": "Respects what cannot be seen", "Scientist": "Asks why for a living", "Photographer": "Always telling people to hold still", "Mechanic": "Listens to strange noises", "Judge": "The room rises for this person", "Superman": "A mild day job hides a lot", "Batman": "Money and gadgets do the heavy lifting", "Spider-Man": "Great with heights and homework worries", "Iron Man": "Brought his own engineering", "Wonder Woman": "A warrior raised far from here", "Hulk": "Temper changes everything", "Thor": "Family from somewhere higher up", "The Flash": "Never late, in theory", "Black Panther": "Duty to a hidden homeland", "Aquaman": "At home where others hold their breath", "Minecraft": "Hours vanish while you build", "Fortnite": "Last one standing, then dance", "Tetris": "Tidying that never ends", "Pac-Man": "Always hungry, always chased", "Mario": "A rescue with a lot of jumping", "Zelda": "Explore first, ask later", "Pokemon": "Collecting is the whole point", "Among Us": "Trust nobody in the group", "Roblox": "Countless worlds made by players", "Sonic": "Standing still is not the style", "Rocket League": "A ball game with engines", "Wii Sports": "Living room furniture was at risk", "Blender": "Loud, then smooth", "Vacuum": "Pets often disapprove", "Couch": "Swallows coins and remotes", "Alarm Clock": "Least loved when it does its job", "Doorbell": "Sends the dog into action", "Fan": "Spins to keep tempers cool", "Remote Control": "Missing exactly when wanted", "Washing Machine": "Where socks go to disappear", "Bathtub": "A place to soak and think", "Lamp": "A small sun you can switch off", "Backpack": "Heavier than it should be", "Homework": "Follows you out the door", "Chalkboard": "Dusty hands and a squeak", "Locker": "A tiny private space in a busy hall", "Recess": "The best part of the timetable", "Principal": "A visit to the office is rarely casual", "Cafeteria": "Trays, noise and seating politics", "Textbook": "Expensive, heavy and highlighted", "Pencil": "Mistakes are allowed", "Exam": "Silence with a clock", "School Bus": "A noisy yellow morning", "Detention": "Time you did not volunteer for", "Report Card": "Some hide it, some frame it", "Graduation": "Hats in the air", "Saxophone": "Smooth late night mood", "Ukulele": "Small, cheerful and beachy", "Cello": "Hugged while it sings", "Accordion": "Breathes as it plays", "Banjo": "Twang from the porch", "Tambourine": "Anyone can join in with this", "Church": "Quiet seats and echoing voices", "Desert": "Lots of nothing under a hot sky", "Cinema": "Sticky floors and shared silence", "Gym": "January gets crowded here", "Bakery": "You smell it before you arrive", "Amusement Park": "Long queues for short thrills", "Aquarium": "Blue light and slow watchers", "Hotel": "Home for a few nights", "Farm": "Early mornings and muddy boots", "Supermarket": "You leave with more than planned", "Dragon": "Guards treasure with a warm temper", "Unicorn": "Rare, pure and popular on stickers", "Mermaid": "Longs for one shore or the other", "Phoenix": "Endings are only a beginning", "Werewolf": "Check the calendar", "Vampire": "Needs an invitation and hates mornings", "Zombie": "Slow, hungry and hard to discourage", "Ghost": "Leaves a chill behind", "Fairy": "Tiny helper with a sparkle", "Yeti": "Footprints but no good photo", "Centaur": "Two natures, four hooves", "Goblin": "Small troublemaker who likes shiny things", "Griffin": "A noble mix of two hunters", "Troll": "Expects a toll", "Kraken": "Sailors hoped never to meet it", "Genie": "Read the fine print on your wish", "Happy": "Hard to keep off your face", "Angry": "Heat rises fast", "Nervous": "Fluttering before the moment", "Jealous": "Watching what someone else has", "Excited": "Cannot sit still", "Embarrassed": "Wishing the floor would open", "Confused": "Nothing adds up yet", "Proud": "Standing a little taller", "Bored": "The clock barely moves", "Curious": "Must know what is inside", "Anxious": "The mind runs ahead", "Grateful": "Wanting to say thanks", "Dancing": "The body answers the beat", "Cooking": "Tasting as you go", "Painting": "Cover a surface with a mood", "Fishing": "Patience by the water", "Camping": "Comfort is optional", "Yoga": "Breathe and bend", "Skateboarding": "Scraped knees build skill", "Gardening": "Slow rewards and dirty nails", "Knitting": "Loops that turn into warmth", "Juggling": "Keep more going than you have hands", "Birdwatching": "Binoculars and whispers", "Woodworking": "Measure twice", "Photography": "Saving a moment", "Baking": "Precision with a sweet reward", "Chess Club": "Quiet rivals meet weekly", "Hiking": "The view is the payment", "Christmas": "Waiting up is part of it", "Halloween": "Strangers hand out sweets", "Thanksgiving": "Seconds are expected", "Valentine's Day": "Cards, flowers and some pressure", "New Year's Eve": "Counting out loud together", "Easter": "Searching the garden", "Independence Day": "Loud skies and outdoor food", "Hanukkah": "One more light each night", "Diwali": "Homes glow and sweets are shared", "Lunar New Year": "Red envelopes and fresh starts", "Birthday Party": "One person gets all the singing", "Wedding": "Happy tears and a long speech", "April Fools": "Believe nothing before noon", "Mother's Day": "Breakfast may arrive early", "Eiffel Tower": "Once disliked, now adored", "Great Wall of China": "A very long line of defence", "Statue of Liberty": "A greeting with a raised arm", "Pyramids of Giza": "Ancient points in the sand", "Big Ben": "People check their watches against it", "Taj Mahal": "A monument built from love", "Mount Rushmore": "Very large faces that never blink", "Sydney Opera House": "Shapes like sails by the harbour", "Colosseum": "Crowds once cheered grim shows", "Stonehenge": "Nobody is fully sure why", "Niagara Falls": "Bring a raincoat to look", "Mount Everest": "The top of bucket lists", "Golden Gate Bridge": "Often hiding in fog", "Leaning Tower of Pisa": "Famous for a building mistake", "Blizzard": "Everything turns white and loud", "Tornado": "A spinning visitor you hide from", "Hurricane": "Gets a first name", "Fog": "The world shrinks to a few steps", "Heatwave": "Everyone complains and seeks shade", "Drought": "Waiting a very long time for a drop", "Lightning": "Bright, quick and unpredictable", "Hailstorm": "Drumming on the car roof", "Sunset": "A daily show in warm colours", "Snowfall": "Hushes the whole street", "Albert Einstein": "Messy hair, tidy equations", "Leonardo da Vinci": "Too many talents to list", "Cleopatra": "Charm was part of statecraft", "Abraham Lincoln": "Tall hat, heavy times", "Julius Caesar": "Should have been wary of friends", "Amelia Earhart": "Flew toward a lasting mystery", "William Shakespeare": "Students still wrestle with the lines", "Marie Curie": "Curiosity with a glowing cost", "Christopher Columbus": "Ended up somewhere unplanned", "Genghis Khan": "Built something enormous on horseback", "Isaac Newton": "A falling snack got him thinking", "Nelson Mandela": "Patience outlasted the walls", "Chess": "Think several turns ahead", "Monopoly": "Friendships are tested", "Jenga": "Hold your breath on your turn", "Legos": "Painful underfoot", "Rubik’s Cube": "Twist until it matches", "Yo-yo": "Always comes back", "Kite": "Needs a good breeze", "Jigsaw Puzzle": "One is always missing", "Dominoes": "One push starts a chain", "Checkers": "Hop your way across", "Trampoline": "Up is the easy part", "Playing Cards": "A pocket full of games", "Scrabble": "Arguments about whether that counts", "Twister": "Personal space disappears", "Bicycle": "You never quite forget how", "Airplane": "Small snacks, big distances", "Submarine": "Windows are a luxury", "Hot Air Balloon": "Drifts where the wind decides", "Train": "Sticks to its path", "Sailboat": "Weather is the engine", "Motorcycle": "Helmet hair guaranteed", "Helicopter": "Hovers and makes a racket", "Rocket": "Leaves with a countdown", "Skateboard": "Rolls under one confident foot", "Canoe": "Paddle and try not to tip", "Scooter": "Zips through short errands", "Tractor": "Slow queue on a country road", "Ambulance": "Everyone moves aside", "Frying Pan": "Sizzles when busy", "Toaster": "Pops up with a surprise noise", "Refrigerator": "Opened repeatedly in hope", "Oven Mitt": "A thick handshake with heat", "Cutting Board": "Covered in little scars", "Whisk": "Turns effort into fluff", "Kettle": "Announces when it is ready", "Microwave": "Hot outside, cold middle", "Colander": "Keeps the good part, lets the rest go", "Rolling Pin": "Flattens things with purpose", "Can Opener": "Unsung until you lack one", "Spatula": "Master of the flip", "Time Travel": "Careful what you change", "Black Hole": "Nothing comes back out", "Alien": "Not from around here", "Robot": "Follows instructions very literally", "Spaceship": "Home between the stars", "Portal": "Step in here, step out there", "Invisibility": "Present but unnoticed", "Teleportation": "Skips the commute entirely", "Parallel Universe": "Another you made other choices", "Cyborg": "Upgraded with spare parts", "Magic Wand": "A flick does the work", "Superpower": "What you would pick if you could", "Coral Reef": "A busy city underwater", "Geyser": "Punctual hot outbursts", "Avalanche": "A quiet slope suddenly moves", "Meadow": "Soft grass and buzzing", "Northern Lights": "Stay up late somewhere cold", "Island": "Surrounded and a bit cut off", "Juggler": "Never drops the act, hopefully", "Tightrope": "One careful step after another", "Magician": "Watch the other hand", "Clown": "Big shoes and mixed reviews", "Acrobat": "Bends and flies", "Ventriloquist": "Two voices, one mouth", "Fire Breather": "Do not try this at home", "Trapeze": "Let go and trust the catch", "Ringmaster": "Runs the show in a tall hat", "Puppet": "Someone else pulls the strings", "Sneezing": "Someone usually blesses you", "Yawning": "Catches across a room", "Whispering": "Meant for one pair of ears", "Tiptoeing": "Trying not to wake anyone", "Shivering": "The body shakes for warmth", "Laughing": "Sometimes hard to stop", "Hiccuping": "Friends offer odd cures", "Stretching": "Feels great after sitting", "Blinking": "You do it without noticing", "Snoring": "The sleeper is the last to know", "Sleepwalking": "Goes on trips with eyes shut", "High Five": "Awkward if left hanging", "WiFi": "Guests ask for it early", "Password": "Easy to forget, rude to share", "Emoji": "A feeling in one tap", "Selfie": "Arm out, best angle", "Livestream": "No chance to edit", "Hashtag": "Gathers talk under one label", "Meme": "A joke that keeps mutating", "Podcast": "Company for long drives", "Software Update": "Remind me later, again", "Computer Virus": "Spreads without a cough", "Headphones": "A polite do not disturb sign", "Phone Charger": "Borrowed and never returned", "Planet": "Goes round and round", "Comet": "Returns trailing a glow", "Meteor": "A brief streak worth a wish", "Galaxy": "More dots than you can count", "Satellite": "Quietly circling and passing messages", "Space Station": "A lab with no up or down", "Space Suit": "Your own portable air", "Telescope": "Brings the distant close", "Solar Eclipse": "Day turns strange for minutes", "Shooting Star": "Make it quick and wish", "Moon": "Changes shape through the month", "Astronaut Food": "Dinner from a pouch", "Coffee": "Many refuse to speak before it", "Tea": "Steeped in manners", "Lemonade": "Sour made cheerful", "Smoothie": "Breakfast through a straw", "Hot Chocolate": "Winter in a mug", "Milkshake": "Too thick at first", "Soda": "Burps may follow", "Orange Juice": "Sunny morning glass", "Water": "You should probably have more", "Bubble Tea": "Chewing while sipping", "Cupcake": "A party for one", "Brownie": "The corner piece has fans", "Donut": "Famous for what is missing", "Cheesecake": "Rich and divides opinion on toppings", "Apple Pie": "Smells like a grandparent's kitchen", "Cookie": "Dunk if you dare", "Cotton Candy": "Vanishes on your tongue", "Chocolate": "A common apology gift", "Jelly": "Wobbles when nervous", "Macaron": "Tiny, pretty and pricey", "Banana": "Comes with its own wrapper", "Watermelon": "Seeds and sticky chins", "Pineapple": "Rough outside, sweet inside", "Strawberry": "Wears its seeds outside", "Avocado": "Ripe for about an hour", "Carrot": "Said to help your eyes", "Broccoli": "A childhood negotiation", "Onion": "Makes cooks cry", "Pumpkin": "Gets a face once a year", "Corn": "Stuck in your teeth", "Mango": "Messy but worth it", "Potato": "Endlessly reinvented", "Socks": "Often single", "Hoodie": "Comfort you can hide in", "Jeans": "Go with almost anything", "Sunglasses": "Cool even indoors, allegedly", "Scarf": "A hug for the neck", "Gloves": "Make phones hard to use", "Sneakers": "Kept clean or not at all", "Tuxedo": "Only for big nights", "Pajamas": "Official weekend uniform", "Raincoat": "Crinkles in the drizzle", "Belt": "Holds it all together", "Crown": "Heavy responsibility on top", "Hammer": "Watch your thumb", "Screwdriver": "Righty tighty", "Saw": "Back and forth until it gives", "Drill": "Neighbours hear your weekend", "Wrench": "Grips stubborn things", "Shovel": "Makes a hole, fills a hole", "Tape Measure": "Snaps back at you", "Paintbrush": "Leaves its mark in strokes", "Flashlight": "Friend during a power cut", "Glue": "Fingers stick together first", "Elbow": "Not so funny when bumped", "Knee": "Predicts rain for some", "Eyebrow": "Says a lot by lifting", "Tongue": "Tied when nervous", "Thumb": "Gives a verdict", "Heart": "Keeps time without being asked", "Brain": "Doing this thinking right now", "Belly Button": "Collects lint", "Ankle": "Twists at bad moments", "Nose": "Always in your own view", "Jellyfish": "Drifts with no brain to worry it", "Starfish": "Grows back what it loses", "Crab": "Sideways is the way", "Lobster": "Fancy dinner with claws", "Seahorse": "The dads carry the babies", "Whale": "Songs travel far", "Sea Turtle": "Returns to its birth beach", "Stingray": "Shuffle your feet nearby", "Clownfish": "Lives among stingers", "Seal": "Clumsy on land, graceful in water", "Tent": "Easier to unpack than repack", "Campfire": "Smoke follows you", "Sleeping Bag": "A cocoon with a zip", "Marshmallow": "Golden or on fire", "Compass": "Always has a favourite direction", "Binoculars": "Far looks near", "Hammock": "Getting out is the hard bit", "Lantern": "A portable glow", "Mosquito": "Tiny guest nobody invited", "Picnic": "Ants are interested"};
   function computeWordHints(word){ return [CLUES[word] ? 'Clue: '+CLUES[word] : 'No clue for this word yet']; }
 
   var P={back:'M19 12H5m6-6-6 6 6 6',close:'M6 6l12 12M18 6L6 18',check:'M4 13l5 5L20 6',clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l3 2',crown:'M3 8l4 4 5-7 5 7 4-4-2 11H5z',help:'M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 4v.1',sound:'M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6',mute:'M4 9h4l5-4v14l-5-4H4zM16 9l5 6m0-6l-5 6',gear:'M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4',phone:'M7 3h10v18H7zM11 18h2',globe:'M12 3a9 9 0 1 0 .1 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',mask:'M3 7q9-4 18 0-1 12-6 10l-3-3-3 3Q4 19 3 7M7 11h2m6 0h2',
-  'Animals':'M8 17q4-8 8 0 1 4-4 2-5 2-4-2M5 10v1M9 5v1M15 5v1M19 10v1','Food':'M3 7q9-6 18 0L12 21zM10 9v.1M13 14v.1','Movies':'M3 10h18v10H3zM3 10l2-5 16 3M9 6l3 4','Sports':'M12 3a9 9 0 1 0 .1 0M12 8l4 3-2 5h-4l-2-5z','Countries':'M5 21V4h13l-3 4 3 4H5','Jobs':'M3 8h18v12H3zM9 8V4h6v4','Superheroes':'M13 2L5 14h6l-1 8 9-13h-6z','Video Games':'M4 8h16l1 10-4-3H7l-4 3zM8 10v3M6.500 11.500h3M16 11v.1','Household':'M3 11l9-8 9 8M6 10v10h12V10','School':'M2 9l10-5 10 5-10 5zM6 12v5q6 4 12 0v-5','Music':'M9 18V5l11-2v13M9 18a3 2 0 1 1-.1-.1M20 16a3 2 0 1 1-.1-.1','Places':'M12 22Q3 12 7 6q5-7 10 0 4 6-5 16M12 8v3','Mythical Creatures':'M4 20q0-10 8-12l-1-5 5 5 5 2-3 4-5-1q-2 3 1 7','Emotions':'M12 3a9 9 0 1 0 .1 0M8 14q4 4 8 0M9 9v1M15 9v1','Hobbies':'M4 20l9-9m-1-4q5-7 9-3t-3 9z','Holidays':'M4 21l5-13 7 7zM14 7l3-3M17 11h4M11 5V2','Landmarks':'M3 21h18M5 21V10m7 11V10m7 11V10M2 9l10-6 10 6z','Weather':'M7 15a4 4 0 0 1 0-8q5-7 9 1 6 0 3 7zM9 18l-1 3m7-3l-1 3','Historical Figures':'M7 3h10M7 21h10M7 3q0 6 5 9-5 3-5 9m10-18q0 6-5 9 5 3 5 9','Board Games & Toys':'M4 4h16v16H4zM8 8v.1M12 12v.1M16 16v.1','Transportation':'M3 16v-5l3-5h12l3 5v5zM6 16v3m12-3v3M3 11h18','Kitchen Items':'M3 10h13v3q-6 8-13 0zM16 11h6','Sci-Fi & Fantasy':'M12 2q7 7 3 16H9Q5 9 12 2M9 14l-4 6m10-6l4 6M12 8v2','Nature Wonders':'M2 20L9 6l4 8 3-4 6 10z','Circus & Performance':'M3 11l9-8 9 8M5 11v10h14V11M12 11l-3 10m3-10l3 10','Silly Actions':'M4 8l5 3-5 3M20 8l-5 3 5 3M8 18q4 4 8 0','Internet & Tech':'M5 5h14v11H5zM2 20h20','Space':'M12 7a5 5 0 1 0 .1 0M4 17q-6 2 8-4t8-6'};
+  'Animals':'M8 17q4-8 8 0 1 4-4 2-5 2-4-2M5 10v1M9 5v1M15 5v1M19 10v1','Food':'M3 7q9-6 18 0L12 21zM10 9v.1M13 14v.1','Movies':'M3 10h18v10H3zM3 10l2-5 16 3M9 6l3 4','Sports':'M12 3a9 9 0 1 0 .1 0M12 8l4 3-2 5h-4l-2-5z','Countries':'M5 21V4h13l-3 4 3 4H5','Jobs':'M3 8h18v12H3zM9 8V4h6v4','Superheroes':'M13 2L5 14h6l-1 8 9-13h-6z','Video Games':'M4 8h16l1 10-4-3H7l-4 3zM8 10v3M6.500 11.500h3M16 11v.1','Household':'M3 11l9-8 9 8M6 10v10h12V10','School':'M2 9l10-5 10 5-10 5zM6 12v5q6 4 12 0v-5','Music':'M9 18V5l11-2v13M9 18a3 2 0 1 1-.1-.1M20 16a3 2 0 1 1-.1-.1','Places':'M12 22Q3 12 7 6q5-7 10 0 4 6-5 16M12 8v3','Mythical Creatures':'M4 20q0-10 8-12l-1-5 5 5 5 2-3 4-5-1q-2 3 1 7','Emotions':'M12 3a9 9 0 1 0 .1 0M8 14q4 4 8 0M9 9v1M15 9v1','Hobbies':'M4 20l9-9m-1-4q5-7 9-3t-3 9z','Holidays':'M4 21l5-13 7 7zM14 7l3-3M17 11h4M11 5V2','Landmarks':'M3 21h18M5 21V10m7 11V10m7 11V10M2 9l10-6 10 6z','Weather':'M7 15a4 4 0 0 1 0-8q5-7 9 1 6 0 3 7zM9 18l-1 3m7-3l-1 3','Historical Figures':'M7 3h10M7 21h10M7 3q0 6 5 9-5 3-5 9m10-18q0 6-5 9 5 3 5 9','Board Games & Toys':'M4 4h16v16H4zM8 8v.1M12 12v.1M16 16v.1','Transportation':'M3 16v-5l3-5h12l3 5v5zM6 16v3m12-3v3M3 11h18','Kitchen Items':'M3 10h13v3q-6 8-13 0zM16 11h6','Sci-Fi & Fantasy':'M12 2q7 7 3 16H9Q5 9 12 2M9 14l-4 6m10-6l4 6M12 8v2','Nature Wonders':'M2 20L9 6l4 8 3-4 6 10z','Circus & Performance':'M3 11l9-8 9 8M5 11v10h14V11M12 11l-3 10m3-10l3 10','Silly Actions':'M4 8l5 3-5 3M20 8l-5 3 5 3M8 18q4 4 8 0','Internet & Tech':'M5 5h14v11H5zM2 20h20','Drinks':'M5 7h12l-2 14H7zM11 7l2-5h4','Desserts':'M5 12h14l-2 9H7zM5 12q0-7 7-7t7 7M12 5V2','Fruits & Vegetables':'M12 7q-8-3-8 5t8 9q8-1 8-9t-8-5M12 7q0-4 4-4','Clothing':'M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4q-4 4-8 0','Tools':'M14 6a4 4 0 0 0 5 5L9 21l-4-4zM14 6l3-3','Body Parts':'M7 13V6h3v6-8h3v8-7h3v8-5h3v8q0 7-6 6t-9-9z','Ocean Life':'M3 12q6-9 14 0-8 9-14 0M17 12l4-5v10zM7 10v.1','Camping & Outdoors':'M2 20L12 4l10 16zM12 12l-4 8m4-8l4 8','Space':'M12 7a5 5 0 1 0 .1 0M4 17q-6 2 8-4t8-6'};
   function icon(n){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(P[n]||P.mask)+'"/></svg>'; }
   function loading(){
     var l=document.getElementById('loading'); l.classList.add('show');
-    clearTimeout(loading.t); loading.t=setTimeout(function(){ l.classList.remove('show'); },1800);
+    clearTimeout(loading.t); loading.t=setTimeout(function(){ l.classList.remove('show'); },500);
   }
   function paintIcons(){
     function put(sel,n){ [].forEach.call(document.querySelectorAll(sel),function(e){ e.innerHTML=icon(n); }); }
-    put('#btn-settings,#btn-settings-2','gear'); put('#btn-home','back'); put('#btn-reveal-close','close'); put('#btn-sound-reveal','sound'); put('#loading i','mask');
+    put('#btn-settings,#btn-settings-2,#btn-settings-0','gear'); put('#btn-home','back'); put('#btn-reveal-close','close'); put('#btn-sound-reveal','sound'); put('#loading i','mask');
     put('.discuss-badge,.warn-icon','mask');
     [['#mode-pass','phone'],['#mode-online','globe']].forEach(function(x){ document.querySelector(x[0]).insertAdjacentHTML('afterbegin',icon(x[1])); });
   }
@@ -1177,10 +1207,82 @@
   fitDesktop();
   function wideLobby(){ return !IS_MOBILE && innerWidth >= 1000; }
 
+  // ---------- Personal settings (this device only) ----------
+  var DEFAULTS = { accent:'#ccff00', size:1, anim:true, contrast:false, confetti:true, volume:1, awake:true, hold:450, theme:-1, timer:0, name:'' };
+  var prefs = {};
+  function loadPrefs(){
+    var v = {}; try { v = JSON.parse(localStorage.getItem('iw-prefs')) || {}; } catch(e){}
+    Object.keys(DEFAULTS).forEach(function(k){ prefs[k] = v[k] === undefined ? DEFAULTS[k] : v[k]; });
+  }
+  function applyPrefs(){
+    var h = document.documentElement;
+    h.style.setProperty('--lime', prefs.accent); h.style.setProperty('--ts', prefs.size);
+    h.classList.toggle('calm', !prefs.anim); h.classList.toggle('contrast', prefs.contrast);
+    if (!prefs.awake && wake){ wake.release(); wake = null; }
+  }
+  function setPref(k, v){
+    prefs[k] = v; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){}
+    applyPrefs(); renderPrefs(); sfxTap();
+  }
+  function cardTheme(){ return CARD_THEMES[prefs.theme] || CARD_THEMES[Math.floor(Math.random() * CARD_THEMES.length)]; }
+  function renderPrefs(){
+    var box = document.getElementById('prefs'); box.textContent = '';
+    function pref(title, note, kids){ box.appendChild(el('div','pref',null,[el('b',null,title), note ? el('small',null,note) : null, el('div','chips',null,kids)])); }
+    function choose(title, note, k, options){
+      pref(title, note, options.map(function(o){
+        var b = el('button','chip' + (prefs[k] === o[1] ? ' on' : ''), o[0]); b.setAttribute('aria-pressed', prefs[k] === o[1]);
+        b.onclick = function(){ setPref(k, o[1]); }; return b;
+      }));
+    }
+    function swatches(title, k, list){
+      pref(title, null, list.map(function(o){
+        var b = el('button','swatch' + (prefs[k] === o[1] ? ' on' : '')); b.style.background = o[2]; b.setAttribute('aria-label', o[0]);
+        b.onclick = function(){ setPref(k, o[1]); }; return b;
+      }));
+    }
+    var onoff = [['On',true],['Off',false]];
+    box.appendChild(el('div','section-title','Look'));
+    swatches('Accent colour','accent',[['Lime','#ccff00','#ccff00'],['Sky','#5ec8ff','#5ec8ff'],['Pink','#ff7a91','#ff7a91'],['Orange','#ffb066','#ffb066'],['Purple','#c3a6ff','#c3a6ff'],['Mint','#57d6a2','#57d6a2']]);
+    choose('Text and button size', null, 'size', [['Small',0.9],['Normal',1],['Large',1.15],['Huge',1.3]]);
+    swatches('Card colour','theme',[['Random',-1,'conic-gradient(#ffd400,#ff7a91,#ab84ff,#3fb6ff,#57d6a2,#ffd400)']].concat(CARD_THEMES.map(function(t,i){ return ['Colour ' + (i+1), i, t.hiddenA]; })));
+    choose('Animations', 'The end reveal keeps its suspense either way.', 'anim', onoff);
+    choose('Confetti', null, 'confetti', onoff);
+    choose('High contrast', null, 'contrast', onoff);
+    box.appendChild(el('div','section-title','Sound and play'));
+    choose('Volume', null, 'volume', [['Quiet',0.4],['Normal',1],['Loud',2]]);
+    choose('Keep screen awake', null, 'awake', onoff);
+    choose('Discussion timer', 'A countdown on this device while everyone gives clues.', 'timer', [['Off',0],['1 min',1],['2 min',2],['3 min',3],['5 min',5]]);
+    choose('Hold to reveal', 'Pass the phone mode.', 'hold', [['Quick',200],['Normal',450],['Long',900]]);
+    var name = el('input','name-input'); name.placeholder = 'Your name for online games'; name.maxLength = 16; name.value = prefs.name;
+    name.style.width = '100%'; name.oninput = function(){ prefs.name = name.value; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){} };
+    box.appendChild(el('div','pref',null,[el('b',null,'My name'), name]));
+    var tools = [];
+    function chip(text, fn){ var b = el('button','chip',text); b.onclick = fn; tools.push(b); }
+    if (document.documentElement.requestFullscreen) chip('Full screen on/off', function(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); });
+    chip('Reset played words', function(){ try { localStorage.removeItem('iw-used'); } catch(e){} showToast('Words reset'); });
+    chip('Restore defaults', function(){ try { localStorage.removeItem('iw-prefs'); } catch(e){} loadPrefs(); applyPrefs(); renderPrefs(); });
+    pref('Tools', null, tools);
+  }
+
+  // ---------- Discussion timer ----------
+  function timerEl(end){
+    var t = el('div','timer'); t.dataset.end = end; paintTimer(t); return t;
+  }
+  function paintTimer(t){
+    var left = Math.max(0, Math.ceil((t.dataset.end - Date.now()) / 1000));
+    t.textContent = left ? Math.floor(left/60) + ':' + ('0' + left % 60).slice(-2) : 'Time’s up!';
+    if (!left && !t.classList.contains('done')){ t.classList.add('done'); if (t.offsetParent){ sfxAnswer(); vibrate([100,60,100]); } }
+  }
+  setInterval(function(){ [].forEach.call(document.querySelectorAll('.timer:not(.done)'), paintTimer); }, 500);
+  function passTimer(){
+    var box = document.getElementById('pass-timer'); box.textContent = '';
+    if (prefs.timer) box.appendChild(timerEl(Date.now() + prefs.timer * 60000));
+  }
+
   // ---------- Keep the screen awake during a game ----------
   var wake = null, wakeBusy = false;
   function keepAwake(){
-    if (!navigator.wakeLock || wake || wakeBusy || document.hidden) return;
+    if (!prefs.awake || !navigator.wakeLock || wake || wakeBusy || document.hidden) return;
     wakeBusy = true;
     navigator.wakeLock.request('screen').then(function(w){ wake = w; wakeBusy = false; w.addEventListener('release', function(){ wake = null; }); }, function(){ wakeBusy = false; });
   }
@@ -1191,12 +1293,14 @@
   function closeOverlay(){
     ovTimers.forEach(clearTimeout); ovTimers = [];
     if (ov){ ov.remove(); ov = null; }
+    document.getElementById('app').inert = false;
     [].forEach.call(document.querySelectorAll('.confetti'), function(c){ c.remove(); });
   }
   function openOverlay(label){
     closeOverlay();
     ov = el('div','ov'); ov.setAttribute('role','dialog'); ov.setAttribute('aria-label',label);
     var box = el('div','ov-in'); ov.appendChild(box); document.body.appendChild(ov);
+    document.getElementById('app').inert = true;
     return box;
   }
   function confetti(){
@@ -1218,8 +1322,8 @@
     var lead = d.players.filter(function(p){ return top > 0 && p.votes === top; });
     var imps = d.players.filter(function(p){ return p.imposter; });
     var caught = lead.length === 1 && lead[0].imposter;
-    var head = el('div'), body = el('div','col'), skip = btn('Skip animation', function(){ finish(); }, 'ghost');
-    box.appendChild(head); box.appendChild(body); box.appendChild(skip);
+    var head = el('div'), body = el('div','col');
+    box.appendChild(head); box.appendChild(body);
     var rows = [];
     function title(kicker, big){
       head.textContent = '';
@@ -1270,11 +1374,12 @@
         body.appendChild(el('div','tally' + (p.imposter?' imp':''),null,[el('div','top',null,[el('span',null,p.name + (p.imposter?' (imposter)':'')), el('span',null,p.votes + (p.votes===1?' vote':' votes'))]),
           p.by && p.by.length ? el('small',null,'Voted by ' + p.by.join(', ')) : null]));
       });
-      skip.textContent = 'Continue'; skip.className = 'btn btn-primary'; skip.onclick = closeOverlay;
+      box.appendChild(btn('Continue', closeOverlay, 'primary'));
       sfxAnswer(); vibrate([20,40,20]);
-      if (!d.note) confetti();
+      if (!d.note && prefs.confetti) confetti();
     }
-    function finish(){ if (done) return; done = true; ovTimers.forEach(clearTimeout); ovTimers = []; finale(); }
+    function finish(){ if (done) return; // only the timeline calls this: nobody can jump ahead
+ done = true; ovTimers.forEach(clearTimeout); ovTimers = []; finale(); }
     at(t, finish);
   }
 
@@ -1327,7 +1432,7 @@
       osc.type = type || 'sine';
       osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.0001, ctxA.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.16, ctxA.currentTime + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.16 * prefs.volume, ctxA.currentTime + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, ctxA.currentTime + dur);
       osc.connect(gain); gain.connect(ctxA.destination);
       osc.start();
@@ -1476,6 +1581,7 @@
   function openModal(el){ el.classList.add('show'); }
   function closeModal(el){ el.classList.remove('show'); }
   btnSettings.addEventListener('click', function(){ openModal(modalSettings); });
+  document.getElementById('btn-settings-0').addEventListener('click', function(){ openModal(modalSettings); });
   btnSettings2.addEventListener('click', function(){ openModal(modalSettings); });
   btnCloseSettings.addEventListener('click', function(){ closeModal(modalSettings); });
   modalSettings.addEventListener('click', function(e){ if (e.target === modalSettings) closeModal(modalSettings); });
@@ -1647,7 +1753,7 @@
   function holdFrame(ts){
     if (!holdActive) return;
     var elapsed = ts - holdStartTs;
-    var pct = Math.min(1, elapsed / HOLD_DURATION);
+    var pct = Math.min(1, elapsed / prefs.hold);
     fillRing.style.height = (pct * 100) + '%';
     if (pct >= 1){
       holdActive = false;
@@ -1771,6 +1877,7 @@
 
   function resetDiscussScreen(){
     lastReveal = null;
+    passTimer();
     answerHiddenCard.style.display = 'block';
     wordRevealCard.style.display = 'none';
     postAnswerActions.style.display = 'none';
@@ -1850,6 +1957,7 @@
       try{ localStorage.setItem('iw-local',JSON.stringify({players:players,names:names,imps:imposterCountSetting,chaos:chaosMode,cats:selectedCategories,sound:soundOn,haptics:hapticsOn,catHint:catHintOn,hint:wordHintLevel,person:personModeOn,game:game,screen:currentScreen})); }catch(e){}
     });
   }
+  loadPrefs();
   var saved=null; try{ saved=JSON.parse(localStorage.getItem('iw-local')); }catch(e){}
   if(saved){
     players=saved.players; names=saved.names; imposterCountSetting=saved.imps; chaosMode=saved.chaos; selectedCategories=saved.cats;
@@ -1860,11 +1968,12 @@
   [[switchChaos,chaosMode],[switchSound,soundOn],[switchHaptics,hapticsOn],[switchCatHint,catHintOn],[switchPersonMode,personModeOn]].forEach(function(x){ x[0].classList.toggle('on',!!x[1]); });
   paintIcons();
   btnSoundReveal.innerHTML = icon(soundOn ? 'sound' : 'mute');
+  applyPrefs(); renderPrefs();
 
   // ---------- Online mode ----------
   var API='https://eoybilsdojjpanozxifo.supabase.co/rest/v1/rpc/', KEY='sb_publishable_CgpUP_HEZ-mkjeWe0pPVIQ_RVMacqWB';
   var token=sessionStorage.getItem('iw'), S=null, last='', pick=null, theme=CARD_THEMES[0];
-  var animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
+  var talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
   var olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
   screens.mode=document.getElementById('screen-mode'); screens.online=olScreen;
   async function rpc(fn,body){
@@ -1873,20 +1982,47 @@
     if(!r.ok) throw Error((d&&d.message)||'Something went wrong');
     return d;
   }
-  async function run(f){ try{ await f(); await sync(); }catch(e){ showToast(e.message); } }
+  async function run(f){ try{ await f(); ping(); await sync(); }catch(e){ showToast(e.message); } }
+  // Realtime only carries an empty "something changed" nudge; the data still comes from get_state.
+  var sock=null, room='', joined=false, owe=false, tried=0;
+  function send(topic,event,payload){ sock.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:String(Date.now())})); }
+  function flush(){ if(owe&&joined&&sock&&sock.readyState===1){ owe=false; send('realtime:iw-'+room,'broadcast',{type:'broadcast',event:'ping',payload:{}}); } }
+  function ping(){ owe=true; flush(); }
+  function unlive(){ joined=false; room=''; if(sock){ var w=sock; sock=null; w.onclose=null; w.close(); } }
+  function live(code){
+    if(!window.WebSocket||(sock&&room===code)||Date.now()-tried<3000&&room===code) return;
+    var keep=owe; unlive(); owe=keep; room=code; tried=Date.now();
+    try{ sock=new WebSocket(API.replace('https:','wss:').replace('/rest/v1/rpc/','/realtime/v1/websocket')+'?apikey='+KEY+'&vsn=1.0.0'); }catch(e){ sock=null; return; }
+    sock.onopen=function(){ send('realtime:iw-'+code,'phx_join',{config:{broadcast:{self:false},private:false}}); };
+    sock.onmessage=function(e){
+      var m; try{ m=JSON.parse(e.data); }catch(x){ return; }
+      if(m.event==='phx_reply'&&m.topic==='realtime:iw-'+code&&m.payload.status==='ok'){ joined=true; flush(); sync().catch(function(){}); }
+      else if(m.event==='broadcast') sync().catch(function(){});
+    };
+    sock.onclose=function(){ sock=null; joined=false; };
+  }
+  setInterval(function(){ if(sock&&sock.readyState===1) send('phoenix','heartbeat',{}); },25000);
   function act(a,d){ sfxTap(); return run(function(){ return rpc('act',{p_token:token,p_action:a,p_data:d||{}}); }); }
   function seat(){ try{ return JSON.parse(localStorage.getItem('iw-seat')); }catch(e){ return null; } }
   function remember(v){ try{ v?localStorage.setItem('iw-seat',JSON.stringify(v)):localStorage.removeItem('iw-seat'); }catch(e){} }
-  function forget(){ var st=seat(); if(st&&st.token===token) remember(null); token=S=null; last=''; sessionStorage.removeItem('iw'); closeOverlay(); render(); }
-  async function sync(){
+  function forget(){ var st=seat(); if(st&&st.token===token) remember(null); token=S=null; last=''; unlive(); sessionStorage.removeItem('iw'); closeOverlay(); render(); }
+  var busy=null, again=false;
+  function sync(){
+    if(busy){ again=true; return busy; }
+    busy=(async function(){ do{ again=false; await pull(); }while(again); })().finally(function(){ busy=null; });
+    return busy;
+  }
+  async function pull(){
     if(!token) return;
-    var s=await rpc('get_state',{p_token:token});
+    var mine=token, s=await rpc('get_state',{p_token:mine});
+    if(mine!==token) return;
+    if(s&&!s.kicked) live(s.code);
     if(!s||s.kicked){ var why=s?'kicked':'lost'; forget(); gone=why; switchScreen('online'); return render(); }
     var j=JSON.stringify(s); if(j===last||(holding&&s.phase==='play')) return;
     if(S&&(S.phase==='lobby'||S.phase==='result')&&s.phase==='play') loading();
-    fresh=!!S&&S.phase!=='result'&&s.phase==='result';
+    fresh=(!S||S.phase!=='result')&&s.phase==='result';
     if(!S||S.phase!==s.phase){
-      pick=null; hideRole=false; draft=''; theme=CARD_THEMES[Math.floor(Math.random()*CARD_THEMES.length)];
+      pick=null; hideRole=false; draft=''; theme=cardTheme(); talkEnd=(s.phase==='talk'&&prefs.timer)?Date.now()+prefs.timer*60000:0;
       if(s.phase!=='result') closeOverlay();
       animateNext=true;
     }
@@ -1908,11 +2044,12 @@
     ol.classList.toggle('enter',animateNext); animateNext=false;
     olScreen.classList.toggle('light',!!S&&['play','talk','vote'].indexOf(S.phase)>-1);
     var back=el('button','icon-btn'); back.innerHTML=icon('back'); back.setAttribute('aria-label','Leave');
-    back.onclick=function(){ if(!token){ joinCode=null; return switchScreen('mode'); } if(confirm('Leave this room?')) act('leave').then(forget); };
+    back.onclick=function(){ if(!token){ joinCode=null; return switchScreen('mode'); } if(confirm('Leave this room?')) rpc('act',{p_token:token,p_action:'leave',p_data:{}}).then(function(){ ping(); setTimeout(forget,150); token=null; sessionStorage.removeItem('iw'); var st=seat(); if(st&&S&&st.code===S.code) remember(null); },function(e){ showToast(e.message); }); };
     var snd=el('button','icon-btn',''); snd.onclick=function(){ btnSoundReveal.click(); render(); };
     var help=el('button','icon-btn'); help.onclick=function(){ openModal(modalHtp); };
     snd.innerHTML=icon(soundOn?'sound':'mute'); help.innerHTML=icon('help'); help.setAttribute('aria-label','How to play');
-    add(el('div','topbar',null,[back,el('div',null,null,[]),help,snd]));
+    var gear=el('button','icon-btn'); gear.innerHTML=icon('gear'); gear.setAttribute('aria-label','Settings'); gear.onclick=function(){ openModal(modalSettings); };
+    add(el('div','topbar',null,[back,gear,help,snd]));
     add(el('h1','title','IMPOSTER WHO?'));
     if(S) keepAwake();
     olScreen.dataset.phase=S?S.phase:'';
@@ -1944,7 +2081,7 @@
         btn('Create room',function(){ joinCode=''; render(); }));
       return;
     }
-    var name=input('Your name',16);
+    var name=input('Your name',16,prefs.name);
     var ok=btn(joinCode?'Join':'Create room',function(){ joinCode?enter('join_room',{p_code:joinCode,p_name:name.value}):enter('create_room',{p_name:name.value}); },'primary');
     submit(name,ok);
     add(el('p','subtitle',joinCode?'Joining room '+joinCode:'You are the host.'),name,ok,
@@ -2060,6 +2197,7 @@
         host?btn('Skip waiting',function(){ act('force_talk'); },'ghost'):null);
     } else if(S.phase==='talk'){
       var first=ps.find(function(p){return p.id===S.starter;})||ps[0];
+      if(talkEnd) add(timerEl(talkEnd));
       add(el('div','word-reveal-card',null,[el('div','label2','Goes first'),el('div','big-word',first.id===S.me?'You!':first.name)]),rolePanel(),
         el('p','reveal-warn','Give one clue each on your call. Don’t say the word.'),
         host?btn('Open voting',function(){ act('open_vote'); },'primary'):el('p','reveal-warn','The host opens voting.'));
@@ -2105,6 +2243,8 @@
       right.appendChild(btn('Start next round',function(){ act('start'); },'primary',ready<ps.length||ps.length<3));
       right.appendChild(btn('Change settings',function(){ act('lobby'); },'ghost'));
     }
+    var scored=ps.filter(function(p){return p.score!=null;});
+    if(scored.length) left.appendChild(el('div','card',null,[el('div','group-title','Scoreboard')].concat(scored.sort(function(a,b){return b.score-a.score;}).map(function(p){ return el('div','set-row',null,[el('b',null,p.name),el('span',null,p.score+' pts')]); }))));
     add(el('div','cols',null,[left,right])); fresh=false;
   }
   function goOnline(){ switchScreen('online'); render(); }
@@ -2122,7 +2262,7 @@
   addEventListener('resize',function(){ clearTimeout(resizeT); resizeT=setTimeout(function(){ fitDesktop(); if(wideLobby()!==wasWide){ wasWide=wideLobby(); if(S&&S.phase==='lobby') render(); } },150); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden&&(S||game)) keepAwake(); });
   document.getElementById('btn-home').onclick=function(){ switchScreen('mode'); };
-  (async function loop(){ try{ await sync(); }catch(e){} setTimeout(loop,1500); })();
+  (async function loop(){ try{ await sync(); }catch(e){} setTimeout(loop,1000); })();
   var invited=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
   if(invited) history.replaceState(null,'',location.pathname);
   if(token) goOnline();
