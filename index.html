@@ -673,6 +673,17 @@
   .tile.ready{border-color:var(--lime);} .tile small{color:var(--sub);}
   @media (pointer:coarse){ input{font-size:16px!important;} button.chip,.icon-btn{min-height:44px;min-width:44px;} }
   @media (max-width:360px){ .screen{padding-left:12px;padding-right:12px;} .title{font-size:28px;} }
+  .rel{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;}
+  .rel:first-child{border-color:var(--lime);}
+  .li{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;}
+  .tag{font-size:10px;font-weight:900;text-transform:uppercase;border-radius:8px;padding:3px 0;width:62px;flex-shrink:0;text-align:center;background:var(--border);}
+  .tag.new{background:var(--lime);color:#0a0a0a;}
+  .pfp{width:38px;height:38px;font-size:22px;}
+  .qr{background:#fff;padding:14px;border-radius:14px;align-self:center;color:#000;}
+  .photo{display:inline-block;width:44px;height:44px;border-radius:50%;background:var(--border) center/cover;}
+  .photo-pick{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;}
+  .steps{display:flex;gap:6px;justify-content:center;} .steps i{width:26px;height:5px;border-radius:4px;background:var(--border);} .steps i.on{background:var(--lime);}
+  .practice{min-height:140px;touch-action:none;}
 </style>
 </head>
 <body>
@@ -955,15 +966,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <div style="max-height:55vh;overflow-y:auto">
-    <b>Version 2.1 · December 2026</b>
-    <p><b>2.1</b></p><ul><li>New host controls with tabs</li><li>New waiting room, tap the code to copy it</li><li>Better layout on phones</li><li>Categories grouped by theme, with new icons</li><li>Report a bad clue after a round</li><li>Clearer, less repeated clues</li><li>Accounts removed: just type your name</li></ul>
-    <b>2.0</b>
-    <p><b>New</b></p><ul><li>Room scoreboard: 1 point for each win</li><li>8 new categories and more words</li><li>Tutorial you can skip</li><li>Pop-up when a new update is out</li></ul>
-    <p><b>Changed</b></p><ul><li>A wrong guess knocks out only the guesser while other imposters remain</li><li>“I know the word” is easier to find</li><li>Leaving mid-round counts as a played game and ends your streak</li></ul>
-    <p><b>Fixed</b></p><ul><li>The guess box stays open when voting starts</li></ul>
-    <b>Earlier</b><ul><li>Public notes and word guessing</li><li>Host transfer</li></ul>
-    </div>
+    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -1083,7 +1086,11 @@
     { hiddenA: '#7de3b8', hiddenB: '#57d6a2', revealedA: '#d3f7e8', revealedB: '#aef0d3' },
     { hiddenA: '#c3a6ff', hiddenB: '#ab84ff', revealedA: '#ece0ff', revealedB: '#d9c2ff' },
     { hiddenA: '#ffb066', hiddenB: '#ff9838', revealedA: '#ffe0b8', revealedB: '#ffcb8a' },
-    { hiddenA: '#5fd8d0', hiddenB: '#38c3ba', revealedA: '#c7f5f1', revealedB: '#98ecE4' }
+    { hiddenA: '#5fd8d0', hiddenB: '#38c3ba', revealedA: '#c7f5f1', revealedB: '#98ecE4' },
+    { name:'Gold', need:5, hiddenA:'#ffe27a', hiddenB:'#d4a017', revealedA:'#fff1b8', revealedB:'#ffd95e' },
+    { name:'Ice', need:10, hiddenA:'#ffffff', hiddenB:'#a9d8f5', revealedA:'#ffffff', revealedB:'#d8f0ff' },
+    { name:'Toxic', need:20, hiddenA:'#39ff14', hiddenB:'#b026ff', revealedA:'#c9ffbf', revealedB:'#8dff76' },
+    { name:'Sunset', need:40, hiddenA:'#ff4e50', hiddenB:'#f9d423', revealedA:'#ffd0a8', revealedB:'#ffe98a' }
   ];
   function applyRandomCardTheme(){
     var t = cardTheme();
@@ -1285,7 +1292,7 @@
   function wideLobby(){ return !IS_MOBILE && innerWidth >= 1000; }
 
   // ---------- Personal settings (this device only) ----------
-  var DEFAULTS = { accent:'#ccff00', size:1, anim:true, contrast:false, confetti:true, volume:1, awake:true, hold:450, theme:-1, timer:0, name:'' };
+  var DEFAULTS = { accent:'#ccff00', size:1, anim:true, contrast:false, confetti:true, volume:1, awake:true, hold:450, theme:-1, timer:0, name:'', avatar:'' };
   var prefs = {};
   function loadPrefs(){
     var v = {}; try { v = JSON.parse(localStorage.getItem('iw-prefs')) || {}; } catch(e){}
@@ -1301,7 +1308,39 @@
     prefs[k] = v; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){}
     applyPrefs(); renderPrefs(); sfxTap();
   }
-  function cardTheme(){ return CARD_THEMES[prefs.theme] || CARD_THEMES[Math.floor(Math.random() * CARD_THEMES.length)]; }
+  function cardTheme(){ var open = CARD_THEMES.filter(function(t){ return !t.need || rounds() >= t.need; });
+    return open.indexOf(CARD_THEMES[prefs.theme]) > -1 ? CARD_THEMES[prefs.theme] : open[Math.floor(Math.random() * open.length)]; }
+  var pics={};
+  function myPhoto(){ return String(prefs.avatar).indexOf('data:image/jpeg')===0?prefs.avatar:''; }
+  function face(p){
+    var e=el('span','name-badge pfp',p.name.charAt(0).toUpperCase()), h=p.avatar;
+    function show(){ if(pics[h]){ e.textContent=''; e.style.background='url('+pics[h]+') center/cover'; } }
+    if(h){ if(h in pics) show(); else { pics[h]=''; rpc('get_avatar',{p_token:token,p_id:p.id}).then(function(d){ pics[h]=d||''; render(); },function(){ delete pics[h]; }); } }
+    return e;
+  }
+  function sendPhoto(t){ return rpc('set_avatar',{p_token:t,p_avatar:myPhoto()}); }
+  function avatarPicker(){
+    var view=el('span','photo'), input=el('input'), box=el('label','chip photo-pick',null,[view,el('span',null,'Upload photo'),input]);
+    function show(){ view.style.backgroundImage=myPhoto()?'url('+myPhoto()+')':''; }
+    input.type='file'; input.accept='image/*'; input.hidden=true; show();
+    input.onchange=function(){
+      var f=input.files[0]; if(!f) return;
+      var img=new Image(), url=URL.createObjectURL(f);
+      img.onerror=function(){ URL.revokeObjectURL(url); showToast('Couldn’t read that picture'); };
+      img.onload=function(){
+        var c=document.createElement('canvas'), m=Math.min(img.width,img.height); c.width=c.height=96;
+        c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,96,96); URL.revokeObjectURL(url);
+        prefs.avatar=c.toDataURL('image/jpeg',0.7); show();
+        try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){ showToast('Couldn’t save the picture on this device'); }
+        if(token) sendPhoto(token).then(function(){ ping(); return sync(); }).catch(function(e){ showToast(e.message); });
+      };
+      img.src=url;
+    };
+    return box;
+  }
+  function rounds(){ try{ return +localStorage.getItem('iw-rounds')||0; }catch(e){ return 0; } }
+  function addRound(){ var n=rounds()+1; try{ localStorage.setItem('iw-rounds',n); }catch(e){}
+    CARD_THEMES.forEach(function(t){ if(t.need===n) showToast('New card unlocked: '+t.name); }); }
   function renderPrefs(){
     var box = document.getElementById('prefs'); box.textContent = '';
     function pref(title, note, kids){ box.appendChild(el('div','pref',null,[el('b',null,title), note ? el('small',null,note) : null, el('div','chips',null,kids)])); }
@@ -1313,8 +1352,9 @@
     }
     function swatches(title, k, list){
       pref(title, null, list.map(function(o){
-        var b = el('button','swatch' + (prefs[k] === o[1] ? ' on' : '')); b.style.background = o[2]; b.setAttribute('aria-label', o[0]);
-        b.onclick = function(){ setPref(k, o[1]); }; return b;
+        var t = k === 'theme' && CARD_THEMES[o[1]], locked = t && t.need > rounds();
+        var b = el('button','swatch' + (prefs[k] === o[1] ? ' on' : ''), locked ? '🔒' : null); b.style.background = o[2]; b.setAttribute('aria-label', locked ? t.name + ', locked' : o[0]);
+        b.onclick = function(){ if (locked) return showToast(t.name + ' unlocks after ' + t.need + ' rounds (' + rounds() + ' so far)'); setPref(k, o[1]); }; return b;
       }));
     }
     var onoff = [['On',true],['Off',false]];
@@ -1331,7 +1371,8 @@
     choose('Discussion timer', 'A countdown on this device while everyone gives clues.', 'timer', [['Off',0],['1 min',1],['2 min',2],['3 min',3],['5 min',5]]);
     choose('Hold to reveal', 'Pass the phone mode.', 'hold', [['Quick',200],['Normal',450],['Long',900]]);
     var name = el('input','name-input'); name.placeholder = 'Your name for online games'; name.maxLength = 16; name.value = prefs.name;
-    name.style.width = '100%'; name.oninput = function(){ prefs.name = name.value; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){} };
+    name.style.width = '100%';
+    box.appendChild(el('div','pref',null,[el('b',null,'My picture'), avatarPicker()])); name.oninput = function(){ prefs.name = name.value; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){} };
     box.appendChild(el('div','pref',null,[el('b',null,'My name'), name]));
     var tools = [];
     function chip(text, fn){ var b = el('button','chip',text); b.onclick = fn; tools.push(b); }
@@ -2100,6 +2141,7 @@
       category: game.isPersonRound ? 'Special Round: Describe a Player' : 'Category: ' + game.category };
     game.done = lastReveal = d;
     showAnswer(d);
+    addRound();
     showReveal(d);
     saveLocal();
   }
@@ -2228,7 +2270,7 @@
     var showNow=fresh, nextRound=!!S&&s.phase==='talk'&&s.round>S.round&&!!s.last;
     S=s; last=j; render(); paintNotes();
     if(nextRound&&!(ov&&ov.dataset.keep)) showNextRound();
-    if(showNow) showReveal(onlineReveal(s.result));
+    if(showNow){ var mine2=s.players.find(function(p){return p.id===s.me;}); if(!mine2.waiting) addRound(); showReveal(onlineReveal(s.result)); }
   }
   function showNextRound(){
     var box=openOverlay('Vote result'), me=S.players.find(function(p){return p.id===S.me;});
@@ -2295,6 +2337,12 @@
       return;
     }
     if(!S) return welcome();
+    if(inRound()&&S.players.some(function(p){return p.id===S.me&&p.waiting;})){
+      olScreen.classList.remove('light');
+      add(el('div','card',null,[el('div','group-title','You’re in!'),el('p','subtitle','A round is being played. You’ll join the next one.')]),
+        el('div','tiles',null,S.players.map(function(p){ return el('div','tile',null,[face(p),el('b',null,p.name)]); })));
+      return;
+    }
     ({lobby:lobby,play:play,talk:play,vote:play,result:result})[S.phase]();
     if(typing&&document.getElementById('chat-in')) document.getElementById('chat-in').focus();
     if(searching&&document.getElementById('lobby-search')) document.getElementById('lobby-search').focus();
@@ -2302,7 +2350,7 @@
   }
   function welcome(){
     function input(ph,max,val){ var i=el('input','name-input'); i.placeholder=ph; i.maxLength=max; i.value=val||''; i.style.flex='none'; return i; }
-    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; prefs.name=body.p_name.trim(); try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} renderPrefs(); animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
+    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; prefs.name=body.p_name.trim(); try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} renderPrefs(); if(myPhoto()) await sendPhoto(d.token).catch(function(){}); animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
     function submit(i,b){ i.onkeydown=function(e){ if(e.key==='Enter') b.click(); }; }
     if(joinCode===null){
       var st=seat();
@@ -2320,7 +2368,7 @@
     var name=input('Your name',16,prefs.name);
     var ok=btn(joinCode?'Join':'Create room',function(){ if(!name.value.trim()) return showToast('Enter your name first'); joinCode?enter('join_room',{p_code:joinCode,p_name:name.value}):enter('create_room',{p_name:name.value}); },'primary');
     submit(name,ok);
-    add(el('p','subtitle',joinCode?'Joining room '+joinCode:'You are the host.'),name,ok,
+    add(el('p','subtitle',joinCode?'Joining room '+joinCode:'You are the host.'),name,el('p','subtitle','Your picture (optional)'),avatarPicker(),ok,
       btn('Back',function(){ joinCode=null; render(); },'ghost'));
     name.focus();
   }
@@ -2331,12 +2379,12 @@
     var me=ps.find(function(p){return p.id===S.me;}), ready=ps.filter(function(p){return p.ready;}).length, max=Math.max(1,Math.min(ps.length-2,4)), num=Math.min(s.imposters,max);
     var code=el('button','roomcode',null,[el('small',null,'ROOM CODE · TAP TO COPY'),el('b',null,S.code)]); code.onclick=copyCode;
     var tiles=el('div','tiles',null,ps.map(function(p){
-      var t=el('div','tile'+(p.ready?' ready':''),null,[el('span','name-badge',p.name.charAt(0).toUpperCase()),el('b',null,p.name+(p.id===S.me?' (you)':'')),el('small',null,(p.id===S.host?'Host · ':'')+(p.ready?'Ready':'Not ready'))]);
+      var t=el('div','tile'+(p.ready?' ready':''),null,[face(p),el('b',null,p.name+(p.id===S.me?' (you)':'')),el('small',null,(p.id===S.host?'Host · ':'')+(p.ready?'Ready':'Not ready'))]);
       if(host&&p.id!==S.me){ var x=el('button','chip','Remove'); x.onclick=function(){ act('kick',{id:p.id}); }; t.appendChild(x); }
       return t;
     }));
     var readyBtn=btn(me.ready?'Ready ✓ (tap to undo)':'I’m ready',function(){ act('ready'); },me.ready?'secondary':'primary');
-    add(code,btn('Share invite link',invite));
+    add(code,btn('Share invite link',invite),btn('Show QR code',showQR,'ghost'));
     if(!host){
       var rules=[s.chaos?'Chaos: 1 or 2 imposters':num+(num>1?' imposters':' imposter'),s.categories.length+' categories',s.catHint&&'Category hint',s.wordHint&&'Word clue',s.troll&&'Troll mode',s.person&&'Describe a player',s.chat&&'Imposter chat'].filter(Boolean);
       add(el('p','subtitle',ready+' of '+ps.length+' ready'),tiles,
@@ -2377,6 +2425,14 @@
     }
     add(el('div','dock',null,[el('p','subtitle',ps.length<3?'Waiting for at least 3 players.':!s.categories.length?'Pick at least one category.':ready+' of '+ps.length+' ready'),readyBtn,
       btn('Start game',function(){ act('start',{v:2}); },'primary',ready<ps.length||ps.length<3||!s.categories.length)]));
+  }
+  function showQR(){
+    var url=location.origin+location.pathname+'?room='+S.code, box=openOverlay('QR code'), q=el('div','qr');
+    box.appendChild(el('div','ov-big','Scan to join')); box.appendChild(q); box.appendChild(el('p','subtitle','Room '+S.code)); box.appendChild(btn('Close',closeOverlay,'primary'));
+    function draw(){ new QRCode(q,{text:url,width:220,height:220}); }
+    if(window.QRCode) return draw();
+    var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload=draw; sc.onerror=function(){ q.textContent='Couldn’t load the QR code. Use the room code.'; }; document.head.appendChild(sc);
   }
   function invite(){
     var url=location.origin+location.pathname+'?room='+S.code;
@@ -2513,7 +2569,7 @@
       var bar=el('div','meter',null,[el('span')]); bar.firstChild.style.width=(100*done/alive.length)+'%';
       var grid=el('div','vgrid',null,alive.filter(function(p){return p.id!==S.me;}).map(function(p){
         var chosen=sel.indexOf(p.id)>-1;
-        var b=el('button','vcard'+(chosen?' on':''),null,[el('span','name-badge',p.name.charAt(0).toUpperCase()),el('b',null,p.name),
+        var b=el('button','vcard'+(chosen?' on':''),null,[face(p),el('b',null,p.name),
           el('small',null,live?p.votes+(p.votes===1?' vote':' votes'):(p.voted?'Has voted':'Deciding'))]);
         b.setAttribute('aria-pressed',chosen); b.disabled=me.out;
         b.onclick=function(){ var n=sel.slice(), k=n.indexOf(p.id); if(k>-1) n.splice(k,1); else { n.push(p.id); if(n.length>max) n.shift(); } picks=n; render(); }; return b;
@@ -2563,19 +2619,40 @@
   }
   rpc('word_list',{}).then(function(d){ if(!d) return; try{ localStorage.setItem('iw-words',JSON.stringify(d)); }catch(e){} applyWords(d); renderCategoryGrid(); }).catch(function(){});
 
-  var TUT=[['Welcome','Everyone gets the same secret word, except the imposter.'],['Peek at your card','Hold it to see your role. Don’t let anyone else look.'],['Give a clue','Take turns. Hint at the word without saying it.'],['Vote','Talk it over, then pick who is bluffing.'],['Imposter’s last trick','Work out the word and tap “I know the word” to win.']];
+  var TUT=[['Spot the faker','Everyone gets the same secret word, except the imposter.'],
+    ['Try it: hold the card','Press and hold. Let go to hide it.'],
+    ['Your turn: pick a clue','The word is Pizza. Which clue is best?'],
+    ['Now vote','Sam said “cheesy”. Alex said “round”. Jo said “I love it, very nice”. Who is bluffing?'],
+    ['You’re ready','If you’re the imposter, listen closely. Work out the word and tap “I know the word”.']];
   function tutorial(i){
     var box=openOverlay('Tutorial'), last=i===TUT.length-1;
     function done(){ try{ localStorage.setItem('iw-tut','1'); }catch(e){} closeOverlay(); }
-    box.appendChild(el('div','ov-kicker',(i+1)+' of '+TUT.length));
+    var next=btn(last?'Start playing':'Next',function(){ last?done():tutorial(i+1); },'primary',i>0&&!last);
+    box.appendChild(el('div','steps',null,TUT.map(function(x,n){ return el('i',n<=i?'on':''); })));
     box.appendChild(el('div','ov-big',TUT[i][0])); box.appendChild(el('p','subtitle',TUT[i][1]));
-    box.appendChild(btn(last?'Start playing':'Next',function(){ last?done():tutorial(i+1); },'primary'));
+    var note=el('p','subtitle','');
+    function quiz(options){
+      options.forEach(function(o){ box.appendChild(btn(o[0],function(){ note.textContent=o[1]; if(o[2]) next.disabled=false; })); });
+      box.appendChild(note);
+    }
+    if(i===1){
+      var card=el('button','btn btn-primary practice','HOLD ME');
+      card.onpointerdown=function(){ card.textContent='Your word: Pizza'; next.disabled=false; };
+      card.onpointerup=card.onpointerleave=card.onpointercancel=function(){ card.textContent='HOLD ME'; };
+      card.onclick=function(e){ if(!e.detail){ card.textContent='Your word: Pizza'; next.disabled=false; } };
+      card.oncontextmenu=function(e){ e.preventDefault(); };
+      box.appendChild(card);
+    }
+    if(i===2) quiz([['Italian cheese circle','Too obvious. The imposter would guess it.'],['Friday night','Nice. It shows you know, without giving it away.',true],['Thing','Too vague. People will suspect you.']]);
+    if(i===3) quiz([['Sam','“Cheesy” fits Pizza. Try again.'],['Alex','“Round” fits Pizza. Try again.'],['Jo','Right. That clue fits anything, so Jo is bluffing.',true]]);
+    box.appendChild(next);
+    if(i>0) box.appendChild(btn('Back',function(){ tutorial(i-1); },'ghost'));
     if(!last) box.appendChild(btn('Skip tutorial',done,'ghost'));
   }
   document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
 
   // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
-  var VERSION='2.1', updating=false;
+  var VERSION='2.3', updating=false;
   function checkUpdate(){
     if(updating||document.hidden) return;
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
