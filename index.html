@@ -698,6 +698,9 @@
   [data-os=android] .card{border-radius:12px;}
   [data-os=android] .tabs{gap:0;border-bottom:1px solid var(--border);} [data-os=android] .tabs .chip{border-radius:0;border-width:0 0 3px;background:none;color:var(--text);} [data-os=android] .tabs .chip.on{border-color:var(--lime);}
   .ov.calm{animation:calm .6s ease;} @keyframes calm{from{opacity:0}to{opacity:1}}
+  .status::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#22c55e;}
+  .status.away::before{background:#f59e0b;} .status.off::before{background:#ef4444;}
+  .netbar{position:fixed;left:0;right:0;top:0;z-index:4000;background:#f59e0b;color:#000;font-weight:800;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;}
 </style>
 </head>
 <body>
@@ -970,6 +973,7 @@
     </div>
 
     <div class="modal-close-row">
+      <p class="subtitle"><b>Online:</b> pick a private or public room. You can join mid-round and play the next one. Switching devices? Ask the host to tap “Let back in”. If everyone agrees, the word and roles can change once per round.</p>
       <button class="btn btn-ghost" id="btn-tutorial">Play the tutorial</button>
       <button class="btn btn-secondary" id="btn-close-htp">Close</button>
     </div>
@@ -980,7 +984,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
+    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 2.7</b><div class="li"><span class="tag new">New</span>Everyone can vote to change a bad word</div><div class="li"><span class="tag new">New</span>Report and unban</div><div class="li"><span class="tag">Better</span>Safer public rooms</div><div class="li"><span class="tag">Fixed</span>Disconnected players no longer stall votes</div></div><div class="rel"><b>Version 2.6</b><div class="li"><span class="tag new">New</span>Player status: online, away, disconnected</div><div class="li"><span class="tag new">New</span>Hosts can ban, even mid-game</div><div class="li"><span class="tag">Fixed</span>Nobody can take your seat by copying your name</div></div><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -2228,10 +2232,18 @@
   var AWAY_GRACE=20000, peek=false, catQ='', catTop=0, picks=[], noteDraft='', wasAway=false, talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
   var modalNotes=document.getElementById('modal-notes'), noteIn=document.getElementById('note-in'), olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
   screens.mode=document.getElementById('screen-mode'); screens.online=olScreen;
+  var netBar=null;
+  function net(down){
+    if(down&&!netBar){ netBar=el('div','netbar','Reconnecting…'); netBar.setAttribute('role','status'); document.body.appendChild(netBar); }
+    else if(!down&&netBar){ netBar.remove(); netBar=null; }
+  }
+  window.addEventListener('offline',function(){ if(token) net(true); });
+  window.addEventListener('online',function(){ if(token) sync().then(function(){ net(false); },function(){}); else net(false); });
   async function rpc(fn,body){
     var r,d;
     try{ r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); }
-    catch(e){ throw Error('Can’t reach the game server. Check your internet and try again.'); }
+    catch(e){ net(true); throw Error('Can’t reach the game server. Check your internet and try again.'); }
+    net(false);
     try{ var t=await r.text(); d=t?JSON.parse(t):null; }catch(e){ throw Error('The server sent a bad reply. Try again in a moment.'); }
     if(r.status===429) throw Error('Too many requests. Wait a few seconds.');
     if(!r.ok) throw Error(r.status>=500?'The game server has a problem. Try again in a moment.':(d&&d.message)||'That didn’t work. Refresh and try again.');
@@ -2281,6 +2293,8 @@
       if(s.phase!=='result'&&!(ov&&ov.dataset.keep&&(s.phase==='talk'||s.phase==='vote'))) closeOverlay();
       animateNext=true;
     }
+    if(S&&S.code===s.code&&S.host!==s.host){ var h=s.players.find(function(p){return p.id===s.host;}); if(h) showToast(h.id===s.me?'You’re the host now':h.name+' is the host now'); }
+    if(S&&s.rerolled&&!S.rerolled){ hideRole=true; closeOverlay(); showToast('Everyone agreed: new word and new roles'); }
     var showNow=fresh, nextRound=!!S&&s.phase==='talk'&&s.round>S.round&&!!s.last;
     S=s; last=j; render(); paintNotes();
     if(nextRound&&!(ov&&ov.dataset.keep)) showNextRound();
@@ -2333,6 +2347,7 @@
     var back=el('button','icon-btn'); back.innerHTML=icon('back'); back.setAttribute('aria-label','Leave');
     back.onclick=function(){ if(!token){ joinCode=null; return switchScreen('mode'); } var box=openOverlay('Leave room');
       box.appendChild(el('div','ov-big','Leave this room?'));
+      box.appendChild(el('p','subtitle','You’ll lose your seat and your score in this room.'));
       box.appendChild(btn('Leave',function(){ var code=S&&S.code; closeOverlay(); rpc('act',{p_token:token,p_action:'leave',p_data:{}}).then(function(){ ping(); setTimeout(forget,150); token=null; sessionStorage.removeItem('iw'); var st=seat(); if(st&&st.code===code) remember(null); },function(e){ showToast(e.message); }); },'danger'));
       box.appendChild(btn('Stay',closeOverlay,'ghost')); };
     var snd=el('button','icon-btn',''); snd.onclick=function(){ btnSoundReveal.click(); render(); };
@@ -2354,17 +2369,23 @@
     if(inRound()&&S.players.some(function(p){return p.id===S.me&&p.waiting;})){
       olScreen.classList.remove('light');
       add(el('div','card',null,[el('div','group-title','You’re in!'),el('p','subtitle','A round is being played. You’ll join the next one.')]),
-        el('div','tiles',null,S.players.map(function(p){ return el('div','tile',null,[face(p),el('b',null,p.name)]); })));
+        el('div','tiles',null,S.players.map(function(p){ return el('div','tile',null,[face(p),el('b',null,p.name),status(p)]); })),btn('Players and status',showPlayers,'ghost'));
       return;
     }
     ({lobby:lobby,play:play,talk:play,vote:play,result:result})[S.phase]();
+    var mine=S.players.find(function(p){return p.id===S.me;});
+    if((S.phase==='play'||S.phase==='talk')&&!S.rerolled&&mine&&!mine.out){
+      var live=S.players.filter(function(p){return !p.out&&p.idle<60;}), yes=live.filter(function(p){return p.wantNew;}).length;
+      add(btn((mine.wantNew?'Cancel change request':'Bad word? Ask to change it')+' ('+yes+'/'+live.length+')',function(){ rpc('reroll',{p_token:token}).then(function(){ ping(); return sync(); }).catch(function(e){ showToast(e.message); }); },'ghost'));
+    }
+    var pb=btn('Players and status',showPlayers,'ghost'); add(pb); pb.parentNode.insertBefore(pb,pb.parentNode.firstChild);
     if(typing&&document.getElementById('chat-in')) document.getElementById('chat-in').focus();
     if(searching&&document.getElementById('lobby-search')) document.getElementById('lobby-search').focus();
     if(!S||S.phase!=='lobby') peek=false;
   }
   function welcome(){
     function input(ph,max,val){ var i=el('input','name-input'); i.placeholder=ph; i.maxLength=max; i.value=val||''; i.style.flex='none'; return i; }
-    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; prefs.name=body.p_name.trim(); try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} renderPrefs(); if(myPhoto()) await sendPhoto(d.token).catch(function(){}); if(makePublic&&fn==='create_room') await rpc('set_public',{p_token:d.token,p_public:true}).catch(function(e){ showToast(e.message); }); animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
+    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; prefs.name=body.p_name.trim(); try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} renderPrefs(); await rpc('set_device',{p_token:d.token,p_device:deviceId()}).catch(function(){}); if(myPhoto()) await sendPhoto(d.token).catch(function(){}); if(makePublic&&fn==='create_room') await rpc('set_public',{p_token:d.token,p_public:true}).catch(function(e){ showToast(e.message); }); animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
     function submit(i,b){ i.onkeydown=function(e){ if(e.key==='Enter') b.click(); }; }
     if(joinCode===null){
       var st=seat();
@@ -2382,7 +2403,7 @@
       return;
     }
     var name=input('Your name',16,prefs.name);
-    var ok=btn(joinCode?'Join':'Create room',function(){ if(!name.value.trim()) return showToast('Enter your name first'); joinCode?enter('join_room',{p_code:joinCode,p_name:name.value}):enter('create_room',{p_name:name.value}); },'primary');
+    var ok=btn(joinCode?'Join':'Create room',function(){ if(!name.value.trim()) return showToast('Enter your name first'); joinCode?enter('join_room',{p_code:joinCode,p_name:name.value,p_device:deviceId()}):enter('create_room',{p_name:name.value}); },'primary');
     submit(name,ok);
     add(el('p','subtitle',joinCode?'Joining room '+joinCode:'You are the host.'),name,el('p','subtitle','Your picture (optional)'),avatarPicker(),ok,
       btn('Back',function(){ joinCode=null; render(); },'ghost'));
@@ -2395,7 +2416,7 @@
     var me=ps.find(function(p){return p.id===S.me;}), ready=ps.filter(function(p){return p.ready;}).length, max=Math.max(1,Math.min(ps.length-2,4)), num=Math.min(s.imposters,max);
     var code=el('button','roomcode',null,[el('small',null,'ROOM CODE · TAP TO COPY'),el('b',null,S.code)]); code.onclick=copyCode;
     var tiles=el('div','tiles',null,ps.map(function(p){
-      var t=el('div','tile'+(p.ready?' ready':''),null,[face(p),el('b',null,p.name+(p.id===S.me?' (you)':'')),el('small',null,(p.id===S.host?'Host · ':'')+(p.ready?'Ready':'Not ready'))]);
+      var t=el('div','tile'+(p.ready?' ready':''),null,[face(p),el('b',null,p.name+(p.id===S.me?' (you)':'')),el('small',null,(p.id===S.host?'Host · ':'')+(p.ready?'Ready':'Not ready')),status(p)]);
       if(host&&p.id!==S.me){ var x=el('button','chip','Remove'); x.onclick=function(){ act('kick',{id:p.id}); }; t.appendChild(x); }
       return t;
     }));
@@ -2668,7 +2689,7 @@
   document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
 
   // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
-  var VERSION='2.5', updating=false;
+  var VERSION='2.7', updating=false;
   function checkUpdate(){
     if(updating||document.hidden) return;
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
@@ -2687,12 +2708,42 @@
   document.addEventListener('visibilitychange',checkUpdate);
 
   var makePublic=false;
+  function deviceId(){
+    var id; try{ id=localStorage.getItem('iw-device'); }catch(e){}
+    if(!id){ id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12); try{ localStorage.setItem('iw-device',id); }catch(e){} }
+    return id;
+  }
+  function status(p){
+    var t=p.idle<8?['on','Online']:p.idle<30?['away','Away']:['off','Disconnected'];
+    return el('small','status '+t[0],t[1]+(p.out?(p.waiting?' · Watching':' · Out'):''));
+  }
+  function showPlayers(){
+    var box=openOverlay('Players'), list=el('div','chips rooms'), host=S.me===S.host;
+    box.appendChild(el('div','ov-big','Players')); box.appendChild(list); box.appendChild(btn('Close',closeOverlay,'primary'));
+    function call(fn,p,msg){ rpc(fn,{p_token:token,p_id:p.id}).then(function(){ showToast(msg); ping(); return sync(); }).then(draw,function(e){ showToast(e.message); }); }
+    function draw(){
+      list.textContent='';
+      S.players.forEach(function(p){
+        var row=el('div','tile',null,[face(p),el('b',null,p.name+(p.id===S.me?' (you)':'')),status(p)]);
+        if(host&&p.id!==S.me){
+          if(p.idle>=20){ var a=el('button','chip','Let back in'); a.onclick=function(){ call('allow_rejoin',p,p.name+' has 3 minutes to rejoin'); }; row.appendChild(a); }
+          var b=el('button','chip','Ban'); b.onclick=function(){ if(b.textContent==='Ban'){ b.textContent='Tap again to ban'; return; } call('ban_player',p,p.name+' is banned'); }; row.appendChild(b);
+        }
+        if(S.public&&p.id!==S.me){ var rp=el('button','chip','Report'); rp.onclick=function(){ call('report_player',p,'Report sent'); }; row.appendChild(rp); }
+        list.appendChild(row);
+      });
+    }
+    if(host){ var banned=el('div','chips rooms'); box.insertBefore(banned,list.nextSibling);
+      var loadBans=function(){ rpc('list_bans',{p_token:token}).then(function(n){ banned.textContent=''; n.forEach(function(name){ banned.appendChild(btn('Unban '+name,function(){ rpc('unban',{p_token:token,p_name:name}).then(loadBans,function(e){ showToast(e.message); }); },'ghost')); }); },function(){}); };
+      loadBans(); list.addEventListener('click',function(){ setTimeout(loadBans,800); }); }
+    draw(); var timer=setInterval(function(){ if(!list.isConnected) return clearInterval(timer); if(!list.querySelector('button.armed')&&list.textContent.indexOf('Tap again')<0) draw(); },2000);
+  }
   function showPublic(){
     var box=openOverlay('Public rooms'), list=el('div','chips rooms');
     function load(){ if(!list.children.length) list.textContent='Looking for rooms…'; rpc('public_rooms').then(function(rooms){
       if(!list.isConnected) return; setTimeout(function(){ if(list.isConnected) load(); },5000);
       list.textContent=''; if(!rooms.length) list.textContent='No public rooms right now. Create one!';
-      rooms.forEach(function(x){ list.appendChild(btn(x.host+'’s room · '+x.players+'/10 · '+(x.phase==='lobby'?'waiting':'playing'),function(){ location.href=location.pathname+'?room='+encodeURIComponent(x.code); })); });
+      rooms.forEach(function(x){ list.appendChild(btn(x.host+'’s room · '+x.players+'/10 · '+(x.phase==='lobby'?'waiting':'playing')+' · '+(x.chaos?'Chaos':x.imposters+' imposter'+(x.imposters>1?'s':''))+(x.troll?' · Troll':'')+(x.clue?' · Word clue':''),function(){ location.href=location.pathname+'?room='+encodeURIComponent(x.code); })); });
     },function(e){ list.textContent=e.message; }); }
     box.appendChild(el('div','ov-big','Public rooms')); box.appendChild(list);
     box.appendChild(btn('Close',closeOverlay,'primary')); load();
