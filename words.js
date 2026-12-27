@@ -58,10 +58,10 @@ IW_ADD("Bathroom", {
   "Sink": "Used many times a day",
   "Sponge": "Soaks things up",
   "Towel": "Always within reach",
+  "Shower": "Where solo concerts happen",
   "Comb": "Small and tidy",
   "Razor": "Handle with care",
   "Scale": "Numbers involved",
-  "Shower": "Part of a routine",
   "Soap": "Gets used up",
   "Toilet Paper": "Always stocked, hopefully",
   "Toothpaste": "Fresh feeling"
@@ -100,7 +100,7 @@ IW_ADD("Board Games & Toys", {
   "Playing Cards": "Endless options",
   "Scrabble": "Makes you think",
   "Trampoline": "Up is the easy part",
-  "Chess": "Takes patience",
+  "Chess": "Think several steps ahead",
   "Dominoes": "Small pieces",
   "Jenga": "Tense moments",
   "Jigsaw Puzzle": "Takes patience",
@@ -112,6 +112,7 @@ IW_ADD("Board Games & Toys", {
 });
 IW_ADD("Body Parts", {
   "Eyelash": "Wish on a stray one",
+  "Eyebrow": "Raises questions without speaking",
   "Elbow": "Not so funny when bumped",
   "Knee": "Predicts rain for some",
   "Tongue": "Tied when nervous",
@@ -120,17 +121,16 @@ IW_ADD("Body Parts", {
   "Nose": "Always in your own view",
   "Belly Button": "Everyone has one",
   "Brain": "Very important",
-  "Eyebrow": "Expressive",
   "Heart": "Never takes a break"
 });
 IW_ADD("Brands", {
   "Samsung": "Often in your pocket",
+  "Lego": "Painful to find barefoot",
   "Adidas": "Sporty",
   "Apple": "Sleek",
   "Coca-Cola": "Refreshing",
   "Disney": "Nostalgic",
   "IKEA": "Practical",
-  "Lego": "Creative",
   "McDonald's": "Familiar everywhere",
   "Nike": "Motivating",
   "PlayStation": "Entertainment",
@@ -266,6 +266,7 @@ IW_ADD("Dinosaurs", {
   "Paleontologist": "Patient digger"
 });
 IW_ADD("Drinks", {
+  "Hot Chocolate": "A mug for cold hands",
   "Lemonade": "Sour made cheerful",
   "Smoothie": "Breakfast through a straw",
   "Milkshake": "Too thick at first",
@@ -273,7 +274,6 @@ IW_ADD("Drinks", {
   "Water": "You should probably have more",
   "Bubble Tea": "Trendy",
   "Coffee": "A daily habit",
-  "Hot Chocolate": "Comforting",
   "Orange Juice": "Often early in the day",
   "Tea": "Calming"
 });
@@ -377,7 +377,8 @@ IW_ADD("Food", {
   "Sandwich": "Easy to pack",
   "Soup": "Warming",
   "Sushi": "Made with care",
-  "Waffles": "A sweet start",
+  "Waffles": "Little pockets for syrup at breakfast",
+  "Ramen": "Slurping is encouraged",
   "Burger": "Filling",
   "Burrito": "Handheld",
   "Hot Dog": "Quick bite",
@@ -385,10 +386,10 @@ IW_ADD("Food", {
   "Lasagna": "Hearty",
   "Nachos": "Good for sharing",
   "Pancakes": "Comforting",
-  "Ramen": "Warming",
   "Tacos": "Can get messy"
 });
 IW_ADD("Fruits & Vegetables", {
+  "Watermelon": "Summer you can slice",
   "Pineapple": "Rough outside, sweet inside",
   "Broccoli": "A childhood negotiation",
   "Corn": "Stuck in your teeth",
@@ -399,8 +400,7 @@ IW_ADD("Fruits & Vegetables", {
   "Carrot": "Crunchy",
   "Onion": "Strong",
   "Pumpkin": "Seasonal",
-  "Strawberry": "Sweet and bright",
-  "Watermelon": "Refreshing"
+  "Strawberry": "Sweet and bright"
 });
 IW_ADD("Garden", {
   "Lawn Mower": "Weekend noise",
@@ -550,6 +550,7 @@ IW_ADD("Kitchen Items", {
 });
 IW_ADD("Landmarks", {
   "Stonehenge": "Nobody is fully sure why",
+  "Taj Mahal": "A love letter in marble",
   "Big Ben": "City icon",
   "Colosseum": "Very old",
   "Eiffel Tower": "Tourist favourite",
@@ -561,8 +562,7 @@ IW_ADD("Landmarks", {
   "Niagara Falls": "Powerful sight",
   "Pyramids of Giza": "Ancient mystery",
   "Statue of Liberty": "A symbol",
-  "Sydney Opera House": "Striking design",
-  "Taj Mahal": "Elegant"
+  "Sydney Opera House": "Striking design"
 });
 IW_ADD("Magic & Illusion", {
   "Wand": "A stick with ambitions",
@@ -661,7 +661,6 @@ IW_ADD("Nature Wonders", {
 IW_ADD("Night Time", {
   "Pillow Fight": "Playful chaos",
   "Dream": "Hard to remember",
-  "Nightlight": "Comforting",
   "Flashlight Tag": "Hide and be found",
   "Midnight Snack": "A secret treat",
   "Bedtime Story": "Winding down",
@@ -672,7 +671,8 @@ IW_ADD("Night Time", {
   "Teddy Bear": "Trusted friend",
   "Sleepover": "Little sleep",
   "Curtains": "Closed for calm",
-  "Lullaby": "Soothing"
+  "Lullaby": "Soothing",
+  "Nightlight": "A tiny guard against the dark"
 });
 IW_ADD("Ocean Life", {
   "Jellyfish": "Drifts with no brain to worry it",
@@ -680,11 +680,11 @@ IW_ADD("Ocean Life", {
   "Whale": "Songs travel far",
   "Stingray": "Shuffle your feet nearby",
   "Seal": "Clumsy on land, graceful in water",
-  "Clownfish": "Colourful",
   "Crab": "Hard outside",
   "Sea Turtle": "Long lived",
-  "Seahorse": "Unusual",
-  "Starfish": "Often admired"
+  "Starfish": "Often admired",
+  "Clownfish": "Striped tenant among stingers",
+  "Seahorse": "Dads do the carrying"
 });
 IW_ADD("Office", {
   "Stapler": "Keeps things together",
@@ -751,7 +751,7 @@ IW_ADD("Places", {
   "Amusement Park": "Long queues for short thrills",
   "Hotel": "Home for a few nights",
   "Farm": "Early mornings and muddy boots",
-  "Gym": "Takes effort",
+  "Gym": "Busy in January",
   "Airport": "Busy and transitional",
   "Castle": "Grand",
   "Cinema": "A night out",
@@ -770,8 +770,8 @@ IW_ADD("Playground", {
   "Marbles": "Tiny glass rivals",
   "Seesaw": "About balance",
   "Slide": "Quick fun",
-  "Swing": "Back and forth",
-  "Tag": "Lots of running"
+  "Tag": "Lots of running",
+  "Swing": "Higher with every push"
 });
 IW_ADD("Road Things", {
   "Traffic Light": "Everyone obeys, mostly",
@@ -965,9 +965,9 @@ IW_ADD("Transportation", {
   "Airplane": "Long distance",
   "Ambulance": "Urgent",
   "Bicycle": "Good exercise",
-  "Rocket": "Very powerful",
   "Submarine": "Out of sight",
-  "Train": "Carries many"
+  "Train": "Carries many",
+  "Rocket": "Leaves with a countdown"
 });
 IW_ADD("Travel", {
   "Map": "Never folds back right",
@@ -1005,11 +1005,11 @@ IW_ADD("Villains", {
   "Bowser": "Big and bossy",
   "Captain Hook": "Holds a grudge",
   "Darth Vader": "Intimidating",
-  "Grinch": "Grumpy",
   "Joker": "Chaotic",
   "Loki": "Tricky",
   "Thanos": "Very powerful",
-  "Voldemort": "Feared"
+  "Voldemort": "Feared",
+  "Grinch": "Holiday spirit not included"
 });
 IW_ADD("Weather", {
   "Thunderstorm": "Counting seconds after the flash",
@@ -1019,11 +1019,11 @@ IW_ADD("Weather", {
   "Heatwave": "Everyone complains and seeks shade",
   "Drought": "Waiting a very long time for a drop",
   "Hailstorm": "Drumming on the car roof",
-  "Sunset": "Calming",
-  "Lightning": "Sudden",
+  "Sunset": "The sky clocks off",
   "Rainbow": "Cheerful sight",
   "Snowfall": "Peaceful",
-  "Tornado": "Destructive"
+  "Tornado": "Destructive",
+  "Lightning": "Gone before the grumble arrives"
 });
 IW_ADD("Winter Fun", {
   "Sled": "Downhill without brakes",
