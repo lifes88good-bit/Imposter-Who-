@@ -932,10 +932,11 @@
 
     <div class="htp-step">
       <div class="htp-num">8</div>
-      <div class="htp-text">An imposter who works out the word can guess it, once. Right means imposters win. Wrong reveals them and civilians win. Online, tap Show my role to find the button.</div>
+      <div class="htp-text">An imposter who works out the word can guess it, once. Right means imposters win. Online, a wrong guess knocks out only the guesser while other imposters remain. Otherwise civilians win.</div>
     </div>
 
     <div class="modal-close-row">
+      <button class="btn btn-ghost" id="btn-tutorial">Play the tutorial</button>
       <button class="btn btn-secondary" id="btn-close-htp">Close</button>
     </div>
   </div>
@@ -945,8 +946,13 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <b>New</b><ul><li>Accounts, profile, stats and badges</li><li>10 new categories and fewer repeated words</li><li>Imposters can guess the word to win</li><li>Vaguer online hints</li><li>Public notes during online rounds</li><li>Vote results pop up, with your new word</li><li>See who everyone is waiting for</li><li>Quick app checks no longer count as cheating</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
-    <b>Fixes</b><ul><li>Your role stays hidden until you tap to show it</li><li>Quit button on the discussion screen</li><li>Pass-the-phone votes survive a reload</li></ul>
+    <div style="max-height:55vh;overflow-y:auto">
+    <b>Version 2.0 · December 2026</b>
+    <p><b>New</b></p><ul><li>Room scoreboard: 1 point for each win</li><li>8 new categories and more words</li><li>Tutorial you can skip</li><li>Pop-up when a new update is out</li></ul>
+    <p><b>Changed</b></p><ul><li>A wrong guess knocks out only the guesser while other imposters remain</li><li>“I know the word” is easier to find</li><li>Leaving mid-round counts as a played game and ends your streak</li></ul>
+    <p><b>Fixed</b></p><ul><li>The guess box stays open when voting starts</li></ul>
+    <b>Earlier</b><ul><li>Accounts, stats and badges</li><li>Public notes and word guessing</li><li>Host transfer</li></ul>
+    </div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -2190,12 +2196,12 @@
     fresh=(!S||S.phase!=='result')&&s.phase==='result';
     if(!S||S.phase!==s.phase){
       picks=[]; hideRole=true; draft=''; if(s.phase!=='talk'&&s.phase!=='vote'){ noteDraft=''; closeModal(modalNotes); } theme=cardTheme(); talkEnd=(s.phase==='talk'&&prefs.timer)?Date.now()+prefs.timer*60000:0;
-      if(s.phase!=='result') closeOverlay();
+      if(s.phase!=='result'&&!(ov&&ov.dataset.keep&&(s.phase==='talk'||s.phase==='vote'))) closeOverlay();
       animateNext=true;
     }
     var showNow=fresh, nextRound=!!S&&s.phase==='talk'&&s.round>S.round&&!!s.last;
     S=s; last=j; render(); paintNotes();
-    if(nextRound) showNextRound();
+    if(nextRound&&!(ov&&ov.dataset.keep)) showNextRound();
     if(showNow) showReveal(onlineReveal(s.result));
   }
   function showNextRound(){
@@ -2405,8 +2411,8 @@
       if(r.hint) box.appendChild(el('div',null,'Clue: '+r.hint));
     }
     var mine=S.players.find(function(p){return p.id===S.me;});
-    if(!hideRole&&!out&&r.type==='imposter'&&mine&&(S.phase==='talk'||S.phase==='vote'))
-      box.appendChild(btn('I know the word',function(){ askGuess(function(word){ act('guess',{word:word}); }); },'danger'));
+    if(!out&&mine&&(S.phase==='talk'||S.phase==='vote'))
+      box.appendChild(btn('I know the word',function(){ if(r.type!=='imposter') return showToast('Only an imposter can guess'); askGuess(function(word){ act('guess',{word:word}); }); },'danger'));
     box.style.textAlign='center';
     if(!out) box.appendChild(btn(hideRole?'Show my role':'Hide',function(){ hideRole=!hideRole; render(); },'ghost'));
     return box;
@@ -2422,9 +2428,9 @@
     return el('div','card',null,[el('div','group-title','Imposter chat'),el('div',null,'Imposters: '+S.mates.join(', ')),log,i,btn('Send',send)]);
   }
   function askGuess(done){
-    var box=openOverlay('Guess the word');
+    var box=openOverlay('Guess the word'); ov.dataset.keep='1';
     box.appendChild(el('div','ov-big','Guess the word'));
-    box.appendChild(el('p','subtitle','One chance. Right: imposters win. Wrong: your role is revealed and civilians win.'));
+    box.appendChild(el('p','subtitle','One chance. Right: imposters win. Wrong: you’re out, and if no imposters are left, civilians win.'));
     var i=el('input','name-input'); i.placeholder='Type the word'; i.maxLength=40; i.style.flex='none';
     function go(){ var w=i.value.trim(); if(!w) return showToast('Type your guess first'); closeOverlay(); done(w); }
     i.onkeydown=function(e){ if(e.key==='Enter') go(); };
@@ -2585,6 +2591,35 @@
   accountLabel();
   rpc('word_list',{}).then(function(d){ if(!d) return; try{ localStorage.setItem('iw-words',JSON.stringify(d)); }catch(e){} applyWords(d); renderCategoryGrid(); }).catch(function(){});
 
+  var TUT=[['Welcome','Everyone gets the same secret word, except the imposter.'],['Peek at your card','Hold it to see your role. Don’t let anyone else look.'],['Give a clue','Take turns. Hint at the word without saying it.'],['Vote','Talk it over, then pick who is bluffing.'],['Imposter’s last trick','Work out the word and tap “I know the word” to win.']];
+  function tutorial(i){
+    var box=openOverlay('Tutorial'), last=i===TUT.length-1;
+    function done(){ try{ localStorage.setItem('iw-tut','1'); }catch(e){} closeOverlay(); }
+    box.appendChild(el('div','ov-kicker',(i+1)+' of '+TUT.length));
+    box.appendChild(el('div','ov-big',TUT[i][0])); box.appendChild(el('p','subtitle',TUT[i][1]));
+    box.appendChild(btn(last?'Start playing':'Next',function(){ last?done():tutorial(i+1); },'primary'));
+    if(!last) box.appendChild(btn('Skip tutorial',done,'ghost'));
+  }
+  document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
+
+  // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
+  var VERSION='2.0', updating=false;
+  function checkUpdate(){
+    if(updating||document.hidden) return;
+    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.version||d.version===VERSION||updating) return;
+      updating=true; saveLocal();
+      var o=el('div','ov'), go=btn('Update now',function(){ location.replace(location.pathname+'?v='+encodeURIComponent(d.version)); },'primary');
+      o.style.zIndex=3000; o.setAttribute('role','alertdialog');
+      o.appendChild(el('div','ov-in',null,[el('div','ov-big','New update!'),el('p','subtitle','Update to keep playing. Your game, settings and login are saved. In an online room, tap right away to keep your seat.'),go]));
+      document.getElementById('app').inert=true;
+      [].forEach.call(document.body.children,function(n){ if(n.id!=='app') n.inert=true; });
+      document.body.appendChild(o); go.focus();
+    }).catch(function(){});
+  }
+  checkUpdate(); setInterval(checkUpdate,60000);
+  document.addEventListener('visibilitychange',checkUpdate);
+
   function goOnline(){ switchScreen('online'); render(); }
   document.getElementById('mode-online').onclick=goOnline;
   var passBtn=document.getElementById('mode-pass');
@@ -2614,6 +2649,8 @@
     if((saved.screen==='reveal'||saved.screen==='discuss')&&game){ switchScreen(saved.screen); if(saved.screen==='reveal') renderRevealCurrent(); else resetDiscussScreen(); }
     else if(saved.screen==='setup') switchScreen('setup');
   }
+  var seen; try{ seen=localStorage.getItem('iw-tut'); }catch(e){}
+  if(!seen&&!token&&!invited&&!game) tutorial(0);
   document.addEventListener('click',saveLocal); document.addEventListener('input',saveLocal);
 })();
 </script>
