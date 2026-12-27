@@ -1039,3 +1039,143 @@ IW_ADD("Winter Fun", {
   "Reindeer": "Holiday association",
   "Snowman": "Seasonal creation"
 });
+IW_ADD("Cities", {
+  "Paris": "Romance by reputation",
+  "London": "Queues and grey skies",
+  "New York": "Never seems to sleep",
+  "Tokyo": "Neon and punctual",
+  "Rome": "Old stones on every corner",
+  "Dubai": "Built tall in a hurry",
+  "Venice": "Wet streets by design",
+  "Las Vegas": "Bright lights, thin wallets",
+  "Sydney": "Harbour mornings",
+  "Cairo": "Old neighbours in the sand",
+  "Amsterdam": "Watch for bells behind you",
+  "Hollywood": "Where dreams audition"
+});
+IW_ADD("Furniture", {
+  "Bookshelf": "Holds other lives",
+  "Wardrobe": "Where choices hang",
+  "Bunk Bed": "Someone gets the top",
+  "Rocking Chair": "Sitting that moves",
+  "Bean Bag": "Easy in, hard out",
+  "Coffee Table": "Shin height trouble",
+  "Dresser": "Stacked secrets",
+  "Recliner": "Feet go up",
+  "Desk Chair": "Spins when bored",
+  "Nightstand": "Keeps midnight things",
+  "Stool": "No back to speak of",
+  "Crib": "Bars for the very small"
+});
+IW_ADD("Ice Cream Flavors", {
+  "Vanilla": "Called plain, loved anyway",
+  "Mint Chip": "Some say toothpaste",
+  "Cookie Dough": "Raw, but allowed",
+  "Rocky Road": "Bumpy going",
+  "Pistachio": "Pale green choice",
+  "Bubblegum": "A colour kids pick",
+  "Neapolitan": "Cannot decide on one",
+  "Butter Pecan": "A grandparent favourite",
+  "Mocha": "Keeps you up",
+  "Coconut": "Tastes like a holiday",
+  "Rainbow Sherbet": "Sharp and swirly",
+  "Birthday Cake": "A party in a scoop"
+});
+IW_ADD("Pirates", {
+  "Treasure Map": "A mark shows where",
+  "Parrot Perch": "A seat for a chatty friend",
+  "Eye Patch": "Half the view",
+  "Peg Leg": "Knocks on the deck",
+  "Anchor": "Stays put when dropped",
+  "Plank": "A short walk",
+  "Cannon": "Loud argument",
+  "Spyglass": "Land ahead, maybe",
+  "Hook Hand": "Awkward handshake",
+  "Gold Coin": "Bitten to be sure",
+  "Jolly Roger": "Bad news on a pole",
+  "Shipwreck": "Resting far below"
+});
+IW_ADD("Wild West", {
+  "Cowboy": "Long days in a saddle",
+  "Sheriff": "A shiny point of authority",
+  "Saloon": "Doors that swing",
+  "Lasso": "A loop with a purpose",
+  "Horseshoe": "Luck nailed up",
+  "Tumbleweed": "Rolls through the silence",
+  "Cactus": "Do not hug",
+  "Wanted Poster": "Fame nobody asked for",
+  "Stagecoach": "Bumpy public transport",
+  "Gold Rush": "Everyone digging at once",
+  "Spurs": "Jingle with each step",
+  "Wagon": "Wheels and canvas"
+});
+IW_ADD("Medieval Times", {
+  "Knight": "Clanks when walking",
+  "Castle Moat": "Unfriendly welcome water",
+  "Catapult": "Special delivery over walls",
+  "Jester": "Paid to be foolish",
+  "Throne": "The best seat there is",
+  "Shield": "Takes the hit",
+  "Drawbridge": "Up means go away",
+  "Dungeon": "Damp and no windows",
+  "Armor": "Heavy outfit",
+  "Jousting": "Charge and hope",
+  "Scroll": "Unroll to read",
+  "Torch": "Flickering guide"
+});
+IW_ADD("Art Supplies", {
+  "Crayon": "Snaps when pressed",
+  "Easel": "Three legs holding ideas",
+  "Palette": "A messy rainbow",
+  "Clay": "Shaped by thumbs",
+  "Glitter": "Never fully leaves",
+  "Marker": "Dries out without its lid",
+  "Eraser": "Shrinks with mistakes",
+  "Canvas": "Blank and intimidating",
+  "Charcoal": "Smudges everywhere",
+  "Stencil": "Tracing made easy",
+  "Sketchbook": "Private first drafts",
+  "Ruler": "Keeps you straight"
+});
+IW_ADD("Hospital", {
+  "Stethoscope": "Cold hello on your chest",
+  "Wheelchair": "A ride down the hallway",
+  "Bandage": "Covers the sore spot",
+  "Syringe": "Look away now",
+  "X-ray": "Sees through you",
+  "Crutches": "Temporary extra legs",
+  "Waiting Room": "Old magazines",
+  "Surgeon": "Steady under bright lights",
+  "Cast": "Friends sign it",
+  "Pharmacy": "Collect and follow directions",
+  "Stretcher": "Carried lying down",
+  "Blood Pressure Cuff": "A squeeze on the arm"
+});
+IW_ADD("Restaurant", {
+  "Waiter": "Asks while your mouth is full",
+  "Menu": "Too many choices",
+  "Tip": "Extra at the end",
+  "Napkin": "Lap protector",
+  "Reservation": "A table with your name",
+  "Buffet": "Plates piled high",
+  "Chopsticks": "Practice makes dinner",
+  "Bill": "The quiet moment after",
+  "Kitchen Door": "Swings with a warning",
+  "Candlelight": "Makes it a date",
+  "Appetizer": "The opening act",
+  "Leftovers Box": "Tomorrow's lunch"
+});
+IW_ADD("Construction Site", {
+  "Crane": "Lifts with a long neck",
+  "Hard Hat": "Head first safety",
+  "Bulldozer": "Pushes its way through",
+  "Cement Mixer": "Keeps turning on the go",
+  "Scaffolding": "A temporary skeleton",
+  "Jackhammer": "Morning wake up for the street",
+  "Brick": "One of thousands",
+  "Blueprint": "The plan on paper",
+  "Traffic Cone": "Orange and in the way",
+  "Safety Vest": "Hard to miss on purpose",
+  "Excavator": "A giant scoop",
+  "Ladder Truck": "Reaches upper floors"
+});
