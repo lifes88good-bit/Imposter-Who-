@@ -661,6 +661,8 @@
   .wait-names span{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:700}
   .wait-names span.me{border-color:var(--lime);color:var(--lime)}
   .fullwait .dots::after{content:none}
+  #screen-online.light .btn-ghost{color:#3a3a3c}
+  .notes-log{max-height:180px;overflow-y:auto;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 </style>
 </head>
 <body>
@@ -784,7 +786,7 @@
   <!-- ============ DISCUSSION / ANSWER SCREEN ============ -->
   <div class="screen" id="screen-discuss">
     <div class="topbar" style="padding:0 0 6px;">
-      <div></div>
+      <button class="icon-btn" id="btn-quit-discuss" aria-label="Quit game">←</button>
       <button class="icon-btn" id="btn-settings-2" aria-label="Settings"></button>
     </div>
     <div class="discuss-wrap">
@@ -936,9 +938,20 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <b>New</b><ul><li>16 new categories</li><li>Category search</li><li>Every host setting now explains itself</li><li>Clear error messages</li></ul>
-    <b>Changes</b><ul><li>Cleaner full-screen waiting room for players</li><li>Smaller, scrollable category list</li></ul>
+    <b>New</b><ul><li>Public notes during online rounds</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
+    <b>Fixes</b><ul><li>Your role stays hidden until you tap to show it</li><li>Quit button on the discussion screen</li><li>Pass-the-phone votes survive a reload</li></ul>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-notes">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Public notes</div>
+    <div class="notes-log" id="note-log"></div>
+    <input class="name-input" id="note-in" maxlength="120" placeholder="e.g. Sam said it is round" style="width:100%;margin:12px 0 8px">
+    <button class="btn btn-primary" id="btn-note-send">Add note</button>
+    <div class="modal-close-row"><button class="btn btn-secondary" id="btn-note-close">Close</button></div>
   </div>
 </div>
 
@@ -1172,12 +1185,12 @@
   var soundOn = true;
   var hapticsOn = true;
   var catHintOn = true;
-  var wordHintLevel = 0; // 0-6 computed hints shown to imposter
+  var wordHintLevel = 1; // 0-6 computed hints shown to imposter
   var personModeOn = false;
   var trollOn = true, antiOn = true, voteStyle = 'all', nextWord = 'same';
   var TROLL_CHANCE = 0.1;
   var PERSON_ROUND_CHANCE = 0.3;
-  var currentScreen = 'setup';
+  var currentScreen = 'mode';
 
   var game = null; // { word, category, imposters:Set-like obj, revealIndex, impCountActual, isPersonRound }
   var cardRevealedFlag = false;
@@ -1418,21 +1431,21 @@
 
   // ---------- Pass-the-phone voting ----------
   function passVote(){
-    var votes = [], voters = aliveList(), at = 0;
+    var b0 = game.ballot || (game.ballot = { votes: [], at: 0 }), votes = b0.votes, voters = aliveList(), at = b0.at;
     function handoff(){
       var box = openOverlay('Voting');
       box.appendChild(el('div','ov-kicker','Vote ' + (at+1) + ' of ' + voters.length));
       box.appendChild(el('div','ov-big',pname(voters[at])));
       box.appendChild(el('p','subtitle','Take the phone. Don’t let anyone see your vote.'));
       box.appendChild(btn('I’m ' + pname(voters[at]), ballot, 'primary'));
-      box.appendChild(btn('Cancel voting', closeOverlay, 'ghost'));
+      box.appendChild(btn('Cancel voting', function(){ delete game.ballot; closeOverlay(); voteLabel(); saveLocal(); }, 'ghost'));
     }
     function ballot(){
       var box = openOverlay('Ballot'), voter = voters[at], picks = [], cards = [];
       box.appendChild(el('div','ov-kicker',pname(voter)));
       box.appendChild(el('h2',null, game.picks > 1 ? 'Pick up to ' + game.picks + ' imposters' : 'Who is the imposter?'));
       var grid = el('div','vgrid enter'), lock = btn('Lock in vote', function(){
-        votes[voter] = picks; at++; sfxTap();
+        votes[voter] = picks; at++; b0.at = at; sfxTap(); voteLabel(); saveLocal();
         if (at < voters.length) handoff(); else { closeOverlay(); resolveVotes(votes); }
       }, 'primary', true);
       voters.forEach(function(i){
@@ -1450,6 +1463,8 @@
     }
     handoff();
   }
+
+  function voteLabel(){ document.getElementById('btn-vote').textContent = game && game.ballot && game.ballot.at ? 'RESUME VOTING' : 'VOTE ON THIS PHONE'; }
 
   // ---------- Sound / haptics ----------
   var audioCtx = null;
@@ -1724,7 +1739,7 @@
   function buildRoundContent(){
     if (personModeOn && Math.random() < PERSON_ROUND_CHANCE){
       var targetIdx = Math.floor(Math.random() * players);
-      var targetName = names[targetIdx] || ('Player ' + (targetIdx + 1));
+      var targetName = pname(targetIdx);
       return { category: 'Mystery Player', word: targetName, isPersonRound: true, target: targetIdx };
     }
     var wc = pickWordAndCategory();
@@ -1928,6 +1943,7 @@
     openModal2(quitConfirmOverlay);
   });
   function openModal2(el){ el.classList.add('show'); }
+  document.getElementById('btn-quit-discuss').addEventListener('click', function(){ openModal2(quitConfirmOverlay); });
   btnQuitCancel.addEventListener('click', function(){ quitConfirmOverlay.classList.remove('show'); });
   btnQuitConfirm.addEventListener('click', function(){
     quitConfirmOverlay.classList.remove('show');
@@ -1945,6 +1961,7 @@
     if (prefs.timer && !game.done){ if (!game.timerEnd) game.timerEnd = Date.now() + prefs.timer * 60000; box.appendChild(timerEl(game.timerEnd)); }
     document.getElementById('left-note').textContent = antiOn && game.leaves ? 'The app was left ' + game.leaves + '× during this round.' : '';
     answerHiddenCard.style.display = 'block';
+    voteLabel();
     wordRevealCard.style.display = 'none';
     postAnswerActions.style.display = 'none';
     discussSub.textContent = (game.last ? lastText(game.last) + ' ' : '') + pname(game.starter) + ' goes first. ' + (game.isPersonRound ? DISCUSS_SUB_PERSON : DISCUSS_SUB_WORD);
@@ -1970,6 +1987,7 @@
   }
   // Mirrors the online rules: the top picks are voted out; a tie at the cut-off removes nobody from the tie.
   function resolveVotes(votes){
+    delete game.ballot;
     var list = tallyList(votes);
     var counts = list.map(function(p){ return p.votes; }).sort(function(a,b){ return b - a; });
     var cut = counts[game.picks] || 0;
@@ -2008,6 +2026,7 @@
     postAnswerActions.style.display = 'block';
   }
   function revealAnswer(votes, winner, accused){
+    delete game.ballot;
     var d = { players: tallyList(votes), word: game.word, voted: !!votes, winner: winner, accused: accused, troll: game.troll,
       category: game.isPersonRound ? 'Special Round: Describe a Player' : 'Category: ' + game.category };
     game.done = lastReveal = d;
@@ -2079,8 +2098,8 @@
   // ---------- Online mode ----------
   var API='https://eoybilsdojjpanozxifo.supabase.co/rest/v1/rpc/', KEY='sb_publishable_CgpUP_HEZ-mkjeWe0pPVIQ_RVMacqWB';
   var token=sessionStorage.getItem('iw'), S=null, last='', theme=CARD_THEMES[0];
-  var peek=false, catQ='', catTop=0, picks=[], wasAway=false, talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
-  var olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
+  var peek=false, catQ='', catTop=0, picks=[], noteDraft='', wasAway=false, talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
+  var modalNotes=document.getElementById('modal-notes'), noteIn=document.getElementById('note-in'), olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
   screens.mode=document.getElementById('screen-mode'); screens.online=olScreen;
   async function rpc(fn,body){
     var r,d;
@@ -2114,7 +2133,7 @@
   function act(a,d){ sfxTap(); return run(function(){ return rpc('act',{p_token:token,p_action:a,p_data:d||{}}); }); }
   function seat(){ try{ return JSON.parse(localStorage.getItem('iw-seat')); }catch(e){ return null; } }
   function remember(v){ try{ v?localStorage.setItem('iw-seat',JSON.stringify(v)):localStorage.removeItem('iw-seat'); }catch(e){} }
-  function forget(){ var st=seat(); if(st&&st.token===token) remember(null); token=S=null; last=''; unlive(); sessionStorage.removeItem('iw'); closeOverlay(); render(); }
+  function forget(){ var st=seat(); if(st&&st.token===token) remember(null); token=S=null; last=''; closeModal(modalNotes); unlive(); sessionStorage.removeItem('iw'); closeOverlay(); render(); }
   var busy=null, again=false;
   function sync(){
     if(busy){ again=true; return busy; }
@@ -2131,12 +2150,12 @@
     if(S&&(S.phase==='lobby'||S.phase==='result')&&s.phase==='play') loading();
     fresh=(!S||S.phase!=='result')&&s.phase==='result';
     if(!S||S.phase!==s.phase){
-      picks=[]; hideRole=false; draft=''; theme=cardTheme(); talkEnd=(s.phase==='talk'&&prefs.timer)?Date.now()+prefs.timer*60000:0;
+      picks=[]; hideRole=true; draft=''; if(s.phase!=='talk'&&s.phase!=='vote'){ noteDraft=''; closeModal(modalNotes); } theme=cardTheme(); talkEnd=(s.phase==='talk'&&prefs.timer)?Date.now()+prefs.timer*60000:0;
       if(s.phase!=='result') closeOverlay();
       animateNext=true;
     }
     var showNow=fresh;
-    S=s; last=j; render();
+    S=s; last=j; render(); paintNotes();
     if(showNow) showReveal(onlineReveal(s.result));
   }
   function onlineReveal(r){
@@ -2226,7 +2245,7 @@
       sw.onclick=function(){ var c={}; c[k]=!s[k]; set(c); };
       return el('div','set-row',null,[el('div','toggle-text',null,[el('div','t1',t),el('div','t2',d)]),sw]);
     }
-    function step(t,d,off){ var b=el('button','counter-btn mini-counter-btn',t); b.disabled=off||!host; b.onclick=function(){ set({imposters:s.imposters+d}); }; return b; }
+    function step(t,d,off){ var b=el('button','counter-btn mini-counter-btn',t); b.disabled=off||!host; b.onclick=function(){ set({imposters:Math.min(s.imposters,max)+d}); }; return b; }
     function group(t,kids){ return el('div','card',null,[el('div','group-title',t)].concat(kids)); }
     function choice(k,options){
       return el('div','opts',null,[el('div','chips',null,options.map(function(o){
@@ -2250,7 +2269,7 @@
       if(host&&p.id!==S.me){ var x=el('button','icon-btn'); x.innerHTML=icon('close'); x.setAttribute('aria-label','Remove '+p.name); x.onclick=function(){ act('kick',{id:p.id}); }; right.appendChild(x); }
       var r=row(i+1,p.name,right); if(!seenIds[p.id]){ seenIds[p.id]=1; r.classList.add('joined'); } if(p.id===S.host){ var c=el('span','right'); c.innerHTML=icon('crown'); r.children[1].appendChild(c); } return r;
     });
-    var cats=CATEGORY_KEYS.filter(function(k){ return S.categories.indexOf(k)>-1; });
+    var cats=S.categories.slice().sort();
     var grid=el('div','cat-grid',null,cats.map(function(c){
       var on=s.categories.indexOf(c)>-1, p=el('button','cat-pill'+(on?' selected':''));
       p.innerHTML='<span class="emoji">'+icon(c)+'</span>'; p.appendChild(el('span',null,c)); p.disabled=!host;
@@ -2260,10 +2279,10 @@
     var search=el('input','name-input cat-search'); search.placeholder='Search categories'; search.id='lobby-search'; search.value=catQ; search.oninput=function(){ catQ=search.value; filterGrid(grid,catQ); }; filterGrid(grid,catQ); grid.onscroll=function(){ catTop=grid.scrollTop; };
     var left=el('div','col',null,[el('div','code',S.code), el('p','subtitle','Friends enter this code to join.'),
       btn('Share invite link',invite,'secondary'),
-      group('Players '+ps.length+'/10',players)]), right=el('div','col',null,[
+      group('Players '+ps.length+'/10',players), host&&ps.length>1?btn('Transfer host',transferHost,'ghost'):null]), right=el('div','col',null,[
       host?el('p','subtitle','You control the settings below.'):el('div','locked','View only. Only the host can change these settings.'),
       group('Imposters',[
-        el('div','set-row',null,[el('div','t1',s.chaos?'Secretly 1 or 2':'How many'),s.chaos?null:el('div','stepper',null,[step('−',-1,s.imposters<=1),el('b',null,Math.min(s.imposters,max)),step('+',1,s.imposters>=max)])]),
+        el('div','set-row',null,[el('div','t1',s.chaos?'Secretly 1 or 2':'How many'),s.chaos?null:el('div','stepper',null,[step('−',-1,Math.min(s.imposters,max)<=1),el('b',null,Math.min(s.imposters,max)),step('+',1,s.imposters>=max)])]),
         toggle('chaos','Chaos mode',ps.length<4?'Secretly picks 1 or 2 imposters. Needs 4+ players.':'Secretly picks 1 or 2 imposters. Nobody knows which.'),
         toggle('chat','Imposter chat','With 2 or more imposters, they see each other and can message privately.'),
         toggle('troll','Troll Mode','A rare surprise: everyone is the imposter and nobody gets the word.')]),
@@ -2342,6 +2361,42 @@
     setTimeout(function(){ log.scrollTop=log.scrollHeight; });
     return el('div','card',null,[el('div','group-title','Imposter chat'),el('div',null,'Imposters: '+S.mates.join(', ')),log,i,btn('Send',send)]);
   }
+  function transferHost(){
+    var box=openOverlay('Transfer host');
+    box.appendChild(el('div','ov-big','Who should host?'));
+    S.players.filter(function(p){return p.id!==S.me&&!p.gone;}).forEach(function(p){
+      box.appendChild(btn(p.name,function(){ closeOverlay(); act('host',{id:p.id}); }));
+    });
+    box.appendChild(btn('Cancel',closeOverlay,'ghost'));
+  }
+  function noteRows(){
+    var list=S.notes||[];
+    if(!list.length) return [el('div','settings-sub','No notes yet. Write down who said what.')];
+    return list.map(function(n){ return el('div',null,n.from+': '+n.body); });
+  }
+  function paintNotes(){
+    if(!S||!modalNotes.classList.contains('show')) return;
+    var log=document.getElementById('note-log'); log.textContent='';
+    noteRows().forEach(function(n){ log.appendChild(n); });
+  }
+  function openNotes(){
+    openModal(modalNotes); paintNotes(); noteIn.value=noteDraft; noteIn.focus();
+    var log=document.getElementById('note-log'); log.scrollTop=log.scrollHeight;
+  }
+  function sendNote(){
+    var body=noteIn.value.trim(); if(!body) return;
+    noteIn.value=noteDraft=''; act('note',{body:body}).then(function(){ var log=document.getElementById('note-log'); log.scrollTop=log.scrollHeight; });
+  }
+  noteIn.oninput=function(){ noteDraft=noteIn.value; };
+  noteIn.onkeydown=function(e){ if(e.key==='Enter') sendNote(); };
+  document.getElementById('btn-note-send').onclick=sendNote;
+  document.getElementById('btn-note-close').onclick=function(){ closeModal(modalNotes); };
+  modalNotes.onclick=function(e){ if(e.target===modalNotes) closeModal(modalNotes); };
+  function notesCard(out){
+    var log=el('div','notes-log',null,noteRows());
+    setTimeout(function(){ log.scrollTop=log.scrollHeight; });
+    return el('div','card',null,[el('div','group-title','Public notes'),log,out?null:btn('Add a note',openNotes)]);
+  }
   function play(){
     var ps=S.players, host=S.me===S.host, me=ps.find(function(p){return p.id===S.me;});
     if(S.phase==='play'){
@@ -2355,8 +2410,11 @@
       if(S.last) add(el('div','card',null,[el('div','group-title','Last vote'),el('div',null,lastText(S.last)),el('div','settings-sub',S.last.newWord?'New word, same roles.':'Same word, same roles.')]));
       if(me.out) add(el('div','locked','You were voted out. Watch without giving clues.'));
       add(el('div','word-reveal-card',null,[el('div','label2','Goes first'),el('div','big-word',first.id===S.me?'You!':first.name)]),rolePanel(),
-        leftList(ps), el('p','reveal-warn','Give one clue each on your call. Don’t say the word.'),
-        host?btn('Open voting',function(){ act('open_vote'); },'primary'):el('p','reveal-warn','The host opens voting.'));
+        notesCard(me.out), leftList(ps), el('p','reveal-warn','Give one clue each on your call. Don’t say the word.'));
+      var voters=ps.filter(function(p){return !p.out;}), wants=voters.filter(function(p){return p.wants;}).length, need=Math.floor(voters.length/2)+1;
+      add(me.out?null:btn(me.wants?'Waiting for others (tap to undo)':'I want to vote',function(){ act('want_vote'); },me.wants?'secondary':'primary'),
+        el('p','reveal-warn',wants+' of '+need+' needed to open voting'),
+        host?btn('Open voting now',function(){ act('open_vote'); },'ghost'):null);
     } else {
       var alive=ps.filter(function(p){return !p.out;});
       var done=alive.filter(function(p){return p.voted;}).length, live=S.settings.showVotes, max=S.picks||1, mine=S.myVotes||[];
@@ -2373,8 +2431,10 @@
         el('p','reveal-warn',done+' of '+alive.length+' voted. You can change yours until the last vote.'),
         me.out?null:btn(mine.length?(changed?'Change vote':'Vote locked'):'Lock in vote',function(){ act('vote',{ids:sel}); },'primary',!changed),
         host?btn('End voting now',function(){ act('end_vote'); },'ghost'):null);
+      add(notesCard(me.out));
     }
-    if(S.mates&&!me.out) add(chat());
+    if(host) add(btn('Transfer host',transferHost,'ghost'));
+    if(S.mates&&!me.out&&!hideRole) add(chat());
   }
   function result(){
     var r=S.result, ps=S.players, host=S.me===S.host, me=ps.find(function(p){return p.id===S.me;});
@@ -2386,7 +2446,7 @@
       c.style.animationDelay=delay+'s'; return c;
     }
     var left=el('div','col',null,[
-      stage(0,'Most votes'+(top?' ('+top+')':''),top?lead.map(function(p){return p.name;}).join(', '):'Nobody'),
+      r.v2&&S.last&&!r.note?stage(0,'Voted out',S.last.out.map(function(p){return p.name;}).join(', ')||'Nobody'):stage(0,'Most votes'+(top?' ('+top+')':''),top?lead.map(function(p){return p.name;}).join(', '):'Nobody'),
       stage(0,'The imposters were',r.troll?'Everyone!':imps||'Nobody left',r.troll?'Troll round':null),
       stage(0,r.note?'Round ended early':r.troll?'Nobody had the word':caught?'Civilians win':'Imposters win',r.word,r.note||r.category),
       btn('Replay reveal',function(){ showReveal(onlineReveal(r)); },'ghost'), leftList(r.players)]);
@@ -2396,12 +2456,13 @@
       right.appendChild(el('div','card'+(p.imposter?' imp':''),null,[el('div','set-row',null,[el('b',null,p.name+(p.imposter?' (imposter)':'')),el('span',null,p.votes+(p.votes===1?' vote':' votes'))]),bar,
         p.by?el('small',null,'Voted by '+p.by.join(', ')):null]));
     });
-    var ready=ps.filter(function(p){return p.ready;}).length;
+    var here=ps.filter(function(p){return !p.gone;}), ready=here.filter(function(p){return p.ready;}).length;
     right.appendChild(btn(me.ready?'Ready for another (tap to undo)':'Play again',function(){ act('ready'); },me.ready?'secondary':'primary'));
-    right.appendChild(el('p','subtitle',ready+' of '+ps.length+' ready'+(host?'':'. The host starts the next round.')));
+    right.appendChild(el('p','subtitle',ready+' of '+here.length+' ready'+(here.length<ps.length?' ('+(ps.length-here.length)+' disconnected)':'')+(host?'':'. The host starts the next round.')));
     if(host){
-      right.appendChild(btn('Start next round',function(){ act('start',{v:2}); },'primary',ready<ps.length||ps.length<3));
+      right.appendChild(btn('Start next round',function(){ act('start',{v:2}); },'primary',ready<here.length||here.length<3));
       right.appendChild(btn('Change settings',function(){ act('lobby'); },'ghost'));
+      right.appendChild(btn('Transfer host',transferHost,'ghost'));
     }
     var scored=ps.filter(function(p){return p.score!=null;});
     if(scored.length) left.appendChild(el('div','card',null,[el('div','group-title','Scoreboard')].concat(scored.sort(function(a,b){return b.score-a.score;}).map(function(p){ return el('div','set-row',null,[el('b',null,p.name),el('span',null,p.score+' pts')]); }))));
