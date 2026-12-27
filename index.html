@@ -675,6 +675,7 @@
     <p class="subtitle">How do you want to play?</p>
     <button class="card mode" id="mode-pass"><b>Pass the phone</b><small>One phone, everyone together</small></button>
     <button class="card mode" id="mode-online"><b>Play online</b><small>Everyone on their own device</small></button>
+    <button class="btn btn-ghost" id="btn-account" style="margin-top:18px;grid-column:1/-1">Guest · Log in</button>
   </div>
   <div class="screen" id="screen-online"><div id="ol"></div></div>
   <div class="screen" id="screen-setup">
@@ -944,7 +945,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <b>New</b><ul><li>Imposters can guess the word to win</li><li>Vaguer online hints</li><li>Public notes during online rounds</li><li>Vote results pop up, with your new word</li><li>See who everyone is waiting for</li><li>Quick app checks no longer count as cheating</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
+    <b>New</b><ul><li>Accounts, profile, stats and badges</li><li>10 new categories and fewer repeated words</li><li>Imposters can guess the word to win</li><li>Vaguer online hints</li><li>Public notes during online rounds</li><li>Vote results pop up, with your new word</li><li>See who everyone is waiting for</li><li>Quick app checks no longer count as cheating</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
     <b>Fixes</b><ul><li>Your role stays hidden until you tap to show it</li><li>Quit button on the discussion screen</li><li>Pass-the-phone votes survive a reload</li></ul>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
@@ -991,6 +992,12 @@
   var CATEGORIES = {}, CLUES = {};
   Object.keys(window.IW_DATA).forEach(function(c){ var w = window.IW_DATA[c]; CATEGORIES[c] = { words: Object.keys(w) }; Object.keys(w).forEach(function(k){ CLUES[k] = w[k]; }); });
   var CATEGORY_KEYS = Object.keys(CATEGORIES);
+  function applyWords(data){
+    if (!data) return;
+    Object.keys(data).forEach(function(c){ var w = data[c]; CATEGORIES[c] = { words: Object.keys(w) }; Object.keys(w).forEach(function(k){ CLUES[k] = w[k]; }); });
+    CATEGORY_KEYS = Object.keys(CATEGORIES);
+  }
+  try { applyWords(JSON.parse(localStorage.getItem('iw-words'))); } catch(e){}
 
   var FLAVOR_LINES = [
     'Did you catch them?',
@@ -1419,6 +1426,7 @@
       if (d.note){
         title('Round over', d.note);
         if (d.winner === 'civilians' || d.winner === 'imposters') body.appendChild(el('div','ov-big', d.winner === 'civilians' ? 'Civilians win!' : 'Imposters win!'));
+        if (d.troll) body.appendChild(el('div','ov-big', 'Troll round: everyone was the imposter!'));
       }
       else if (d.troll) title('Troll round!', 'Everyone was the imposter');
       else {
@@ -2262,7 +2270,7 @@
   }
   function welcome(){
     function input(ph,max,val){ var i=el('input','name-input'); i.placeholder=ph; i.maxLength=max; i.value=val||''; i.style.flex='none'; return i; }
-    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
+    function enter(fn,body){ run(async function(){ var d=await rpc(fn,body); token=d.token; joinCode=null; prefs.name=body.p_name.trim(); try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} if(session()) await rpc('link_account',{p_token:token,p_session:session().id}).catch(function(){}); renderPrefs(); animateNext=true; sessionStorage.setItem('iw',token); remember({token:d.token,code:d.code,name:body.p_name.trim()}); }); }
     function submit(i,b){ i.onkeydown=function(e){ if(e.key==='Enter') b.click(); }; }
     if(joinCode===null){
       var st=seat();
@@ -2277,7 +2285,7 @@
         btn('Create room',function(){ joinCode=''; render(); }));
       return;
     }
-    var name=input('Your name',16,prefs.name);
+    var name=input('Your name',16,prefs.name||(session()&&session().name));
     var ok=btn(joinCode?'Join':'Create room',function(){ if(!name.value.trim()) return showToast('Enter your name first'); joinCode?enter('join_room',{p_code:joinCode,p_name:name.value}):enter('create_room',{p_name:name.value}); },'primary');
     submit(name,ok);
     add(el('p','subtitle',joinCode?'Joining room '+joinCode:'You are the host.'),name,ok,
@@ -2315,7 +2323,7 @@
     var players=ps.map(function(p,i){
       var right=el('span','right'); right.innerHTML=icon(p.ready?'check':'clock');
       if(host&&p.id!==S.me){ var x=el('button','icon-btn'); x.innerHTML=icon('close'); x.setAttribute('aria-label','Remove '+p.name); x.onclick=function(){ act('kick',{id:p.id}); }; right.appendChild(x); }
-      var r=row(i+1,p.name,right); if(!seenIds[p.id]){ seenIds[p.id]=1; r.classList.add('joined'); } if(p.id===S.host){ var c=el('span','right'); c.innerHTML=icon('crown'); r.children[1].appendChild(c); } return r;
+      var r=row(i+1,p.name,right); if(p.title) r.children[1].appendChild(el('small','right',p.title)); if(!seenIds[p.id]){ seenIds[p.id]=1; r.classList.add('joined'); } if(p.id===S.host){ var c=el('span','right'); c.innerHTML=icon('crown'); r.children[1].appendChild(c); } return r;
     });
     var cats=S.categories.slice().sort();
     var grid=el('div','cat-grid',null,cats.map(function(c){
@@ -2537,6 +2545,46 @@
     if(scored.length) left.appendChild(el('div','card',null,[el('div','group-title','Scoreboard')].concat(scored.sort(function(a,b){return b.score-a.score;}).map(function(p){ return el('div','set-row',null,[el('b',null,p.name),el('span',null,p.score+' pts')]); }))));
     add(el('div','cols',null,[left,right])); fresh=false;
   }
+  // ---------- Accounts and profile ----------
+  function session(){ try{ return JSON.parse(localStorage.getItem('iw-session')); }catch(e){ return null; } }
+  function setSession(v){ try{ v?localStorage.setItem('iw-session',JSON.stringify(v)):localStorage.removeItem('iw-session'); }catch(e){} accountLabel(); }
+  function accountLabel(){ document.getElementById('btn-account').textContent=session()?'Profile · '+session().name:'Guest · Log in'; }
+  var BADGES=[['First Win','Win 1 game',function(p){return p.wins>=1;}],['Regular','Play 10 games',function(p){return p.games>=10;}],
+    ['Veteran','Win 10 games',function(p){return p.wins>=10;}],['Master of Disguise','Win 5 times as imposter',function(p){return p.impWins>=5;}],
+    ['Detective','Win 10 times as civilian',function(p){return p.civWins>=10;}],['Mind Reader','Guess the word as imposter',function(p){return p.guesses>=1;}],
+    ['On Fire','Win 3 in a row',function(p){return p.best>=3;}],['Unstoppable','Win 5 in a row',function(p){return p.best>=5;}]];
+  function loginScreen(){
+    var box=openOverlay('Account');
+    box.appendChild(el('div','ov-big','Your account'));
+    box.appendChild(el('p','subtitle','Save your name, wins and badges from online games. There is no password reset, so remember it.'));
+    function field(ph,type,max){ var i=el('input','name-input'); i.placeholder=ph; i.type=type; i.maxLength=max; i.style.flex='none'; i.autocapitalize='none'; box.appendChild(i); return i; }
+    var u=field('Username','text',16), pw=field('Password (6+ characters)','password',72);
+    function go(fn){ rpc(fn,{p_username:u.value,p_password:pw.value}).then(function(d){
+      if(d.error) return showToast(d.error);
+      setSession({id:d.session,name:d.username}); prefs.name=d.username; try{ localStorage.setItem('iw-prefs',JSON.stringify(prefs)); }catch(e){} renderPrefs(); profileScreen();
+    },function(e){ showToast(e.message); }); }
+    box.appendChild(btn('Log in',function(){ go('login'); },'primary'));
+    box.appendChild(btn('Create account',function(){ go('register'); }));
+    box.appendChild(btn('Keep playing as guest',closeOverlay,'ghost'));
+  }
+  function profileScreen(){
+    var me=session(); if(!me) return loginScreen();
+    rpc('profile',{p_session:me.id}).then(function(p){
+      if(!p){ setSession(null); return loginScreen(); }
+      var box=openOverlay('Profile');
+      box.appendChild(el('div','ov-kicker','Profile')); box.appendChild(el('div','ov-big',p.username));
+      var rows=[['Games played',p.games],['Wins',p.wins],['Win rate',p.games?Math.round(100*p.wins/p.games)+'%':'-'],['Wins as imposter',p.impWins],['Wins as civilian',p.civWins],['Words guessed',p.guesses],['Current streak',p.streak],['Best streak',p.best]];
+      box.appendChild(el('div','card',null,rows.map(function(r){ return el('div','set-row',null,[el('span',null,r[0]),el('b',null,String(r[1]))]); })));
+      box.appendChild(el('div','ov-kicker','Badges'));
+      BADGES.forEach(function(b){ var got=b[2](p); var c=el('div','tally',null,[el('div','top',null,[el('span',null,b[0]),el('span',null,got?'Earned':'Locked')]),el('small',null,b[1])]); c.style.opacity=got?1:.45; box.appendChild(c); });
+      box.appendChild(btn('Close',closeOverlay,'primary'));
+      box.appendChild(btn('Log out',function(){ rpc('logout',{p_session:me.id}).catch(function(){}); setSession(null); closeOverlay(); },'ghost'));
+    },function(e){ showToast(e.message); });
+  }
+  document.getElementById('btn-account').onclick=profileScreen;
+  accountLabel();
+  rpc('word_list',{}).then(function(d){ if(!d) return; try{ localStorage.setItem('iw-words',JSON.stringify(d)); }catch(e){} applyWords(d); renderCategoryGrid(); }).catch(function(){});
+
   function goOnline(){ switchScreen('online'); render(); }
   document.getElementById('mode-online').onclick=goOnline;
   var passBtn=document.getElementById('mode-pass');
