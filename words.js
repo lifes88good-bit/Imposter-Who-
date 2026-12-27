@@ -1,257 +1,282 @@
-// Animals: one "Word": "Clue" per line
 IW_ADD("Animals", {
-  "Lion": "Rules without ever being elected",
-  "Elephant": "Never travels light, rarely forgets",
-  "Penguin": "Dressed formally for a cold commute",
-  "Giraffe": "Gets the view others miss",
-  "Kangaroo": "Carries the kids along for the ride",
-  "Octopus": "Could do several chores at once",
-  "Dolphin": "Clever company out in the waves",
-  "Tiger": "No two wear the same pattern",
-  "Panda": "Spends most of the day snacking",
-  "Owl": "Keeps the night shift",
-  "Shark": "A fin is enough to clear the water",
-  "Flamingo": "Balance looks effortless here",
-  "Koala": "A professional napper",
-  "Hedgehog": "Hugs require caution",
-  "Zebra": "Dressed in contrast",
-  "Sloth": "Deadlines mean nothing",
-  "Wolf": "Family matters and so does the night",
-  "Camel": "Packed for a long dry trip",
-  "Frog": "Changes a lot while growing up",
-  "Bat": "Sees the world by listening"
+  "Panda": "Gentle and popular",
+  "Sloth": "Very relaxed",
+  "Wolf": "Loyal to its own",
+  "Kangaroo": "Full of energy",
+  "Penguin": "Handles harsh places",
+  "Bat": "Not a daytime type",
+  "Camel": "Built to endure",
+  "Dolphin": "Known for being smart",
+  "Elephant": "Hard to overlook",
+  "Flamingo": "Stands out in a crowd",
+  "Frog": "Comfortable in two places",
+  "Giraffe": "Has a different viewpoint",
+  "Hedgehog": "Small and defensive",
+  "Koala": "Not in any hurry",
+  "Lion": "Commands respect",
+  "Octopus": "Very flexible",
+  "Owl": "Has a reputation for wisdom",
+  "Shark": "Makes people cautious",
+  "Tiger": "Bold looking",
+  "Zebra": "Easy to pick out"
 });
-// Food: one "Word": "Clue" per line
-IW_ADD("Food", {
-  "Pizza": "Often shared, rarely in equal happiness",
-  "Sushi": "Small, neat and carefully arranged",
-  "Tacos": "Tilt your head and hope nothing falls",
-  "Pasta": "Comes in many shapes, same idea",
-  "Burger": "Stacked higher than your mouth opens",
-  "Ice Cream": "A race against the sun",
-  "Pancakes": "A slow weekend morning",
-  "Curry": "Warmth that lingers",
-  "Ramen": "Comfort you can slurp",
-  "Burrito": "Everything wrapped up tight",
-  "Waffles": "Built to hold onto the sweet stuff",
-  "Dumplings": "A little surprise tucked inside",
-  "Lasagna": "Worth the wait, layer by layer",
-  "Salad": "What you order when being good",
-  "Steak": "Everyone has a preference for how long",
-  "Soup": "Blow before you try",
-  "Sandwich": "Lunch with a lid",
-  "Fried Chicken": "Crunch first, napkins after",
-  "Nachos": "The best piece is always fought over",
-  "Hot Dog": "A ballpark companion"
+IW_ADD("Apps & Websites", {
+  "Instagram": "Lunch must look good first",
+  "Spotify": "Knows your mood by ear",
+  "Google": "Settles most arguments",
+  "Discord": "Friends with headsets on",
+  "Amazon": "Convenient",
+  "Netflix": "Hard to stop",
+  "Snapchat": "Quick moments",
+  "TikTok": "Short attention",
+  "WhatsApp": "Keeps people in touch",
+  "Wikipedia": "A group effort",
+  "YouTube": "Something for everyone",
+  "Zoom": "Faces from afar"
 });
-// Movies: one "Word": "Clue" per line
-IW_ADD("Movies", {
-  "Titanic": "A trip that did not go to plan",
-  "Inception": "Where am I, really",
-  "Jaws": "Made people think twice about a swim",
-  "Frozen": "Parents heard the soundtrack a lot",
-  "Avatar": "A long visit somewhere very colourful",
-  "Jurassic Park": "Some things should stay in the past",
-  "The Matrix": "Questions what is real",
-  "Shrek": "Loners can find company",
-  "Rocky": "Getting up again matters",
-  "Gladiator": "Performing for a roaring crowd",
-  "Toy Story": "What happens when you leave the room",
-  "Up": "Adventure has no age limit",
-  "The Lion King": "A young heir has growing to do",
-  "Finding Nemo": "A worried parent goes a long way",
-  "Star Wars": "Family drama on a huge scale",
-  "Home Alone": "A holiday with a missing person"
+IW_ADD("Around the World", {
+  "Pyramid": "Pointed and very patient",
+  "Safari": "Look, but stay in the car",
+  "Canal": "A street you cannot walk",
+  "Market Stall": "Haggle under a canopy"
 });
-// Sports: one "Word": "Clue" per line
-IW_ADD("Sports", {
-  "Soccer": "The whole world argues about it",
-  "Basketball": "Squeaky shoes and last second drama",
-  "Tennis": "A polite crowd and a lot of back and forth",
-  "Swimming": "Quiet for the one doing it",
-  "Golf": "A long walk with occasional frustration",
-  "Boxing": "A conversation without words",
-  "Surfing": "Mostly waiting, then a thrill",
-  "Volleyball": "Do not let it touch down",
-  "Hockey": "Cold, fast and a bit rough",
-  "Rugby": "Muddy and proud of it",
-  "Cricket": "Can take days and include tea",
-  "Skiing": "Gravity does much of the work",
-  "Baseball": "Long waits, then sudden noise",
-  "Bowling": "Rented footwear is involved",
-  "Archery": "Calm breathing pays off",
-  "Wrestling": "Getting very close to your rival",
-  "Badminton": "Looks gentle until someone smashes",
-  "Gymnastics": "Landings decide everything",
-  "Table Tennis": "Big rivalry on a small surface",
-  "Cycling": "Legs do all the arguing"
+IW_ADD("At the Airport", {
+  "Boarding Pass": "Checked more than once before you sit",
+  "Runway": "A long road to leaving it",
+  "Security Line": "Shoes off, pockets empty",
+  "Gate": "Where the waiting settles",
+  "Luggage Belt": "Round and round until you spot yours",
+  "Duty Free": "Perfume on the way through",
+  "Control Tower": "Watches everyone from above",
+  "Window Seat": "A view and something to lean on",
+  "Layover": "Stuck in the middle",
+  "Turbulence": "Bumps with no road"
 });
-// Countries: one "Word": "Clue" per line
+IW_ADD("Bathroom", {
+  "Hair Dryer": "Speeds things up",
+  "Shampoo": "Part of a routine",
+  "Sink": "Used many times a day",
+  "Sponge": "Soaks things up",
+  "Towel": "Always within reach",
+  "Comb": "Small and tidy",
+  "Razor": "Handle with care",
+  "Scale": "Numbers involved",
+  "Shower": "Part of a routine",
+  "Soap": "Gets used up",
+  "Toilet Paper": "Always stocked, hopefully",
+  "Toothpaste": "Fresh feeling"
+});
+IW_ADD("Beach Day", {
+  "Beach Ball": "Light and hard to catch",
+  "Bucket": "Simple container",
+  "Flip-Flops": "Casual choice",
+  "Parasol": "Offers relief",
+  "Sunburn": "A lesson learned",
+  "Surfboard": "Needs balance",
+  "Swimsuit": "Seasonal wear",
+  "Lifeguard": "Stays alert",
+  "Sandcastle": "Does not last",
+  "Seagull": "Bold visitor",
+  "Seashell": "A keepsake",
+  "Sunscreen": "A precaution"
+});
+IW_ADD("Birds", {
+  "Eagle": "Sharp eyes, proud pose",
+  "Chicken": "Early riser's family",
+  "Duck": "Calm on top, paddling below",
+  "Swan": "Graceful and grumpy",
+  "Pigeon": "City crumb inspector",
+  "Ostrich": "Runs instead of flying",
+  "Hummingbird": "Blink and it moved",
+  "Crow": "Clever in black",
+  "Parrot": "Full of personality",
+  "Peacock": "Likes attention",
+  "Turkey": "Seasonal fame",
+  "Woodpecker": "Persistent"
+});
+IW_ADD("Board Games & Toys", {
+  "Checkers": "Two players",
+  "Legos": "Imagination needed",
+  "Playing Cards": "Endless options",
+  "Scrabble": "Makes you think",
+  "Trampoline": "Up is the easy part",
+  "Chess": "Takes patience",
+  "Dominoes": "Small pieces",
+  "Jenga": "Tense moments",
+  "Jigsaw Puzzle": "Takes patience",
+  "Kite": "Needs the right day",
+  "Monopoly": "Can run long",
+  "Rubik’s Cube": "A challenge",
+  "Twister": "Gets awkward",
+  "Yo-yo": "Takes practice"
+});
+IW_ADD("Body Parts", {
+  "Eyelash": "Wish on a stray one",
+  "Elbow": "Not so funny when bumped",
+  "Knee": "Predicts rain for some",
+  "Tongue": "Tied when nervous",
+  "Thumb": "Gives a verdict",
+  "Ankle": "Twists at bad moments",
+  "Nose": "Always in your own view",
+  "Belly Button": "Everyone has one",
+  "Brain": "Very important",
+  "Eyebrow": "Expressive",
+  "Heart": "Never takes a break"
+});
+IW_ADD("Brands", {
+  "Samsung": "Often in your pocket",
+  "Adidas": "Sporty",
+  "Apple": "Sleek",
+  "Coca-Cola": "Refreshing",
+  "Disney": "Nostalgic",
+  "IKEA": "Practical",
+  "Lego": "Creative",
+  "McDonald's": "Familiar everywhere",
+  "Nike": "Motivating",
+  "PlayStation": "Entertainment",
+  "Starbucks": "Daily habit for some",
+  "Tesla": "Modern"
+});
+IW_ADD("Bugs", {
+  "Ant": "Tiny but never alone",
+  "Ladybug": "Polka dots and luck",
+  "Grasshopper": "Big jumps, loud legs",
+  "Cockroach": "Survives almost anything",
+  "Dragonfly": "Hovers like a tiny chopper",
+  "Worm": "Thrives after rain",
+  "Bee": "Has an important role",
+  "Butterfly": "Delicate",
+  "Caterpillar": "Slow mover",
+  "Firefly": "Summer evenings",
+  "Snail": "Slow going",
+  "Spider": "Makes some people jump"
+});
+IW_ADD("Camping & Outdoors", {
+  "Tent": "Easier to unpack than repack",
+  "Binoculars": "Far looks near",
+  "Hammock": "Getting out is the hard bit",
+  "Lantern": "A portable glow",
+  "Mosquito": "Tiny guest nobody invited",
+  "Picnic": "Ants are interested",
+  "Campfire": "Gathering spot",
+  "Compass": "Helpful when unsure",
+  "Marshmallow": "Sweet and soft",
+  "Sleeping Bag": "Keeps you snug"
+});
+IW_ADD("Cartoon Characters", {
+  "Tom and Jerry": "A chase that never ends",
+  "Bugs Bunny": "Cheeky",
+  "Donald Duck": "Short tempered",
+  "Dora": "Adventurous",
+  "Elsa": "Has a special gift",
+  "Garfield": "Lazy",
+  "Homer Simpson": "Family figure",
+  "Mickey Mouse": "A classic",
+  "Peppa Pig": "For little viewers",
+  "Pikachu": "Instantly recognisable",
+  "Scooby-Doo": "Solves things, somehow",
+  "SpongeBob": "Always cheerful"
+});
+IW_ADD("Circus & Performance", {
+  "Magician": "Watch the other hand",
+  "Clown": "Big shoes and mixed reviews",
+  "Acrobat": "Bends and flies",
+  "Fire Breather": "Do not try this at home",
+  "Juggler": "Good coordination",
+  "Puppet": "Not as alive as it looks",
+  "Ringmaster": "In charge",
+  "Tightrope": "Requires focus",
+  "Trapeze": "Requires trust",
+  "Ventriloquist": "Clever trick"
+});
+IW_ADD("Clothing", {
+  "Socks": "Often single",
+  "Hoodie": "Comfort you can hide in",
+  "Jeans": "Go with almost anything",
+  "Sunglasses": "Cool even indoors, allegedly",
+  "Scarf": "A hug for the neck",
+  "Gloves": "Make phones hard to use",
+  "Sneakers": "Kept clean or not at all",
+  "Tuxedo": "Only for big nights",
+  "Pajamas": "Official weekend uniform",
+  "Raincoat": "Crinkles in the drizzle",
+  "Belt": "Holds it all together",
+  "Crown": "Heavy responsibility on top"
+});
 IW_ADD("Countries", {
-  "Japan": "Old traditions beside bright screens",
-  "Brazil": "Known for rhythm and green",
-  "France": "Lingering meals are a point of pride",
-  "Egypt": "Very old stories in the sand",
-  "Canada": "Famous for politeness and cold",
   "India": "Colour, spice and crowds",
-  "Italy": "Hands join every conversation",
-  "Mexico": "Bright festivals and bold flavour",
-  "Australia": "The wildlife keeps you alert",
   "Kenya": "Famous for long distance runners",
   "Norway": "Long winter nights by deep water",
   "Thailand": "Temples, markets and warm seas",
-  "Spain": "Dinner starts very late",
   "Greece": "Whitewashed walls and old ideas",
-  "China": "Home to a fifth of dinner tables or so",
-  "Iceland": "Hot water under cold ground"
+  "Iceland": "Hot water under cold ground",
+  "Australia": "Far away for many",
+  "Brazil": "Lively",
+  "Canada": "Spacious",
+  "China": "Huge",
+  "Egypt": "Long history",
+  "France": "Stylish",
+  "Italy": "Passionate",
+  "Japan": "Orderly",
+  "Mexico": "Colourful",
+  "Spain": "Sunny"
 });
-// Jobs: one "Word": "Clue" per line
-IW_ADD("Jobs", {
-  "Doctor": "People tell them what they hide from others",
-  "Teacher": "Shapes the future one morning at a time",
-  "Firefighter": "Heads toward what others flee",
-  "Chef": "Judged one plate at a time",
-  "Pilot": "The office has quite a view",
-  "Farmer": "Watches the sky for a living",
-  "Artist": "Sees something in a blank space",
-  "Plumber": "Called when things will not stop running",
-  "Lawyer": "Chooses every word with care",
-  "Dentist": "Asks questions you cannot answer just then",
-  "Astronaut": "A very long way from the commute",
-  "Barista": "Learns your morning mood",
-  "Nurse": "Comforts on long shifts",
-  "Police Officer": "People slow down when they see one",
-  "Librarian": "Knows where everything belongs",
-  "Electrician": "Respects what cannot be seen",
-  "Scientist": "Asks why for a living",
-  "Photographer": "Always telling people to hold still",
-  "Mechanic": "Listens to strange noises",
-  "Judge": "The room rises for this person"
+IW_ADD("Crime & Mystery", {
+  "Detective": "Notices what you missed",
+  "Fingerprint": "A signature you never meant to leave",
+  "Alibi": "A story of being elsewhere",
+  "Suspect": "Under a raised eyebrow",
+  "Clue": "A crumb on the trail",
+  "Disguise": "Not quite yourself on purpose",
+  "Vault": "A heavy door with secrets",
+  "Heist": "Timing is everything",
+  "Magnifying Glass": "Makes small things confess",
+  "Witness": "Saw it happen",
+  "Handcuffs": "Matching bracelets nobody wants",
+  "Secret Passage": "The bookshelf moves"
 });
-// Superheroes: one "Word": "Clue" per line
-IW_ADD("Superheroes", {
-  "Superman": "A mild day job hides a lot",
-  "Batman": "Money and gadgets do the heavy lifting",
-  "Spider-Man": "Great with heights and homework worries",
-  "Iron Man": "Brought his own engineering",
-  "Wonder Woman": "A warrior raised far from here",
-  "Hulk": "Temper changes everything",
-  "Thor": "Family from somewhere higher up",
-  "The Flash": "Never late, in theory",
-  "Black Panther": "Duty to a hidden homeland",
-  "Aquaman": "At home where others hold their breath"
+IW_ADD("Desserts", {
+  "Pudding": "Wobbles on the spoon",
+  "Waffle": "Little squares that trap syrup",
+  "Cupcake": "A party for one",
+  "Brownie": "The corner piece has fans",
+  "Cheesecake": "Rich and divides opinion on toppings",
+  "Chocolate": "A common apology gift",
+  "Macaron": "Tiny, pretty and pricey",
+  "Apple Pie": "Homely",
+  "Cookie": "Easy to share",
+  "Cotton Candy": "A treat at events",
+  "Donut": "A sweet start",
+  "Jelly": "Kids enjoy it"
 });
-// Video Games: one "Word": "Clue" per line
-IW_ADD("Video Games", {
-  "Minecraft": "Hours vanish while you build",
-  "Fortnite": "Last one standing, then dance",
-  "Tetris": "Tidying that never ends",
-  "Pac-Man": "Always hungry, always chased",
-  "Mario": "A rescue with a lot of jumping",
-  "Zelda": "Explore first, ask later",
-  "Pokemon": "Collecting is the whole point",
-  "Among Us": "Trust nobody in the group",
-  "Roblox": "Countless worlds made by players",
-  "Sonic": "Standing still is not the style",
-  "Rocket League": "A ball game with engines",
-  "Wii Sports": "Living room furniture was at risk"
+IW_ADD("Dinosaurs", {
+  "T-Rex": "The famous one",
+  "Triceratops": "Well protected",
+  "Velociraptor": "Quick and clever",
+  "Stegosaurus": "Unusual outline",
+  "Fossil": "A clue from long ago",
+  "Volcano": "Dramatic backdrop",
+  "Egg": "A beginning",
+  "Pterodactyl": "Had a wide view",
+  "Brontosaurus": "Gentle giant",
+  "Museum Skeleton": "On display",
+  "Asteroid": "A sudden change",
+  "Footprint": "Left behind",
+  "Amber": "Preserves things",
+  "Paleontologist": "Patient digger"
 });
-// Household: one "Word": "Clue" per line
-IW_ADD("Household", {
-  "Toothbrush": "Greets you first and last each day",
-  "Umbrella": "Most often missed when you need it",
-  "Pillow": "Hears nothing, holds your dreams",
-  "Mirror": "Always agrees with your moves",
-  "Candle": "Gets shorter the longer it helps",
-  "Blender": "Loud, then smooth",
-  "Ladder": "Lets you reach your ambitions",
-  "Vacuum": "Pets often disapprove",
-  "Blanket": "A shield on a chilly evening",
-  "Scissors": "Two halves that only work together",
-  "Couch": "Swallows coins and remotes",
-  "Alarm Clock": "Least loved when it does its job",
-  "Doorbell": "Sends the dog into action",
-  "Fan": "Spins to keep tempers cool",
-  "Remote Control": "Missing exactly when wanted",
-  "Washing Machine": "Where socks go to disappear",
-  "Bathtub": "A place to soak and think",
-  "Lamp": "A small sun you can switch off"
+IW_ADD("Drinks", {
+  "Lemonade": "Sour made cheerful",
+  "Smoothie": "Breakfast through a straw",
+  "Milkshake": "Too thick at first",
+  "Soda": "Burps may follow",
+  "Water": "You should probably have more",
+  "Bubble Tea": "Trendy",
+  "Coffee": "A daily habit",
+  "Hot Chocolate": "Comforting",
+  "Orange Juice": "Often early in the day",
+  "Tea": "Calming"
 });
-// School: one "Word": "Clue" per line
-IW_ADD("School", {
-  "Backpack": "Heavier than it should be",
-  "Homework": "Follows you out the door",
-  "Chalkboard": "Dusty hands and a squeak",
-  "Locker": "A tiny private space in a busy hall",
-  "Recess": "The best part of the timetable",
-  "Principal": "A visit to the office is rarely casual",
-  "Cafeteria": "Trays, noise and seating politics",
-  "Textbook": "Expensive, heavy and highlighted",
-  "Pencil": "Mistakes are allowed",
-  "Exam": "Silence with a clock",
-  "School Bus": "A noisy yellow morning",
-  "Detention": "Time you did not volunteer for",
-  "Report Card": "Some hide it, some frame it",
-  "Graduation": "Hats in the air"
-});
-// Music: one "Word": "Clue" per line
-IW_ADD("Music", {
-  "Guitar": "A campfire regular",
-  "Piano": "Black and white, yet colourful",
-  "Drums": "The neighbours know when you practise",
-  "Violin": "Can sound like crying or dancing",
-  "Trumpet": "Announces itself boldly",
-  "Flute": "A light breath becomes a melody",
-  "Saxophone": "Smooth late night mood",
-  "Harp": "Often linked with the heavens",
-  "Ukulele": "Small, cheerful and beachy",
-  "Microphone": "Makes a small voice big",
-  "Cello": "Hugged while it sings",
-  "Accordion": "Breathes as it plays",
-  "Banjo": "Twang from the porch",
-  "Tambourine": "Anyone can join in with this"
-});
-// Places: one "Word": "Clue" per line
-IW_ADD("Places", {
-  "Beach": "You bring some of it home by accident",
-  "Airport": "Goodbyes and long waits live here",
-  "Library": "Where a whisper feels loud",
-  "Hospital": "Many lives begin and get mended here",
-  "Museum": "Look closely but keep your hands back",
-  "Zoo": "A day of peering over railings",
-  "Stadium": "Thousands sharing one mood",
-  "Church": "Quiet seats and echoing voices",
-  "Castle": "Built to keep people out, now invites them in",
-  "Desert": "Lots of nothing under a hot sky",
-  "Cinema": "Sticky floors and shared silence",
-  "Gym": "January gets crowded here",
-  "Bakery": "You smell it before you arrive",
-  "Amusement Park": "Long queues for short thrills",
-  "Aquarium": "Blue light and slow watchers",
-  "Hotel": "Home for a few nights",
-  "Farm": "Early mornings and muddy boots",
-  "Supermarket": "You leave with more than planned"
-});
-// Mythical Creatures: one "Word": "Clue" per line
-IW_ADD("Mythical Creatures", {
-  "Dragon": "Guards treasure with a warm temper",
-  "Unicorn": "Rare, pure and popular on stickers",
-  "Mermaid": "Longs for one shore or the other",
-  "Phoenix": "Endings are only a beginning",
-  "Werewolf": "Check the calendar",
-  "Vampire": "Needs an invitation and hates mornings",
-  "Zombie": "Slow, hungry and hard to discourage",
-  "Ghost": "Leaves a chill behind",
-  "Fairy": "Tiny helper with a sparkle",
-  "Yeti": "Footprints but no good photo",
-  "Centaur": "Two natures, four hooves",
-  "Goblin": "Small troublemaker who likes shiny things",
-  "Griffin": "A noble mix of two hunters",
-  "Troll": "Expects a toll",
-  "Kraken": "Sailors hoped never to meet it",
-  "Genie": "Read the fine print on your wish"
-});
-// Emotions: one "Word": "Clue" per line
 IW_ADD("Emotions", {
   "Happy": "Hard to keep off your face",
   "Angry": "Heat rises fast",
@@ -266,7 +291,147 @@ IW_ADD("Emotions", {
   "Anxious": "The mind runs ahead",
   "Grateful": "Wanting to say thanks"
 });
-// Hobbies: one "Word": "Clue" per line
+IW_ADD("Fairy Tales", {
+  "Cinderella": "A change of fortune",
+  "Snow White": "Found new friends",
+  "Pinocchio": "Learns a lesson",
+  "Big Bad Wolf": "Up to no good",
+  "Glass Slipper": "A perfect fit",
+  "Beanstalk": "Grew overnight",
+  "Gingerbread House": "Too good to be true",
+  "Sleeping Beauty": "A long wait",
+  "Rapunzel": "Kept apart",
+  "Magic Mirror": "Tells the truth",
+  "Fairy Godmother": "Arrives just in time",
+  "Frog Prince": "Looks can fool",
+  "Little Red Riding Hood": "A risky errand",
+  "Three Little Pigs": "Preparation matters"
+});
+IW_ADD("Farm Life", {
+  "Scarecrow": "Stands guard without blinking",
+  "Barn": "A roof for hay and snoring",
+  "Harvest": "Payday for patience",
+  "Rooster": "Never sleeps in",
+  "Haystack": "Good luck finding small things",
+  "Milking": "A morning job with a bucket",
+  "Orchard": "Rows worth climbing",
+  "Sheepdog": "Runs rings around the crowd",
+  "Windmill": "Works when it blows",
+  "Pigsty": "What messy rooms get called",
+  "Plough": "Draws lines before anything grows"
+});
+IW_ADD("Fast Food", {
+  "French Fries": "Often a side",
+  "Chicken Nuggets": "Popular with kids",
+  "Milkshake": "A sweet extra",
+  "Drive-Thru": "No need to get out",
+  "Onion Rings": "An alternative choice",
+  "Pizza Slice": "Grab and go",
+  "Ketchup": "Goes on many things",
+  "Combo Meal": "Good value",
+  "Soft Serve": "Smooth and simple",
+  "Wrap": "A lighter pick",
+  "Taco Bell": "Late night choice",
+  "Straw": "Small but useful",
+  "Tray": "Carries everything",
+  "Menu Board": "Helps you decide"
+});
+IW_ADD("Feelings & Moods", {
+  "Nostalgia": "Warm ache for before",
+  "Awkward": "Silence that itches",
+  "Relief": "The shoulders drop",
+  "Boredom": "The clock seems stuck",
+  "Envy": "Eyes on a neighbour",
+  "Pride": "Chest out, chin up",
+  "Panic": "Thinking leaves the room",
+  "Hope": "Light under the door",
+  "Guilt": "A replay you cannot skip",
+  "Curiosity": "One more peek",
+  "Grumpy": "Do not talk before breakfast",
+  "Giddy": "Light-headed with delight"
+});
+IW_ADD("Fitness", {
+  "Treadmill": "Effort without travel",
+  "Dumbbell": "Simple but tough",
+  "Push-up": "No equipment needed",
+  "Yoga Mat": "Personal space",
+  "Sweat": "Sign of effort",
+  "Coach": "Keeps you going",
+  "Marathon": "Takes endurance",
+  "Water Bottle": "Carried everywhere",
+  "Stopwatch": "Every moment counts",
+  "Locker Room": "Before and after",
+  "Jumping Jacks": "Warm up classic",
+  "Protein Shake": "After the work",
+  "Sit-up": "Feel it later",
+  "Medal": "Recognition"
+});
+IW_ADD("Food", {
+  "Dumplings": "Family favourite",
+  "Pasta": "Comes in many shapes, same idea",
+  "Curry": "Warmth that lingers",
+  "Steak": "Everyone has a preference for how long",
+  "Fried Chicken": "Crunch first, napkins after",
+  "Pizza": "A crowd pleaser",
+  "Salad": "A lighter choice",
+  "Sandwich": "Easy to pack",
+  "Soup": "Warming",
+  "Sushi": "Made with care",
+  "Waffles": "A sweet start",
+  "Burger": "Filling",
+  "Burrito": "Handheld",
+  "Hot Dog": "Quick bite",
+  "Ice Cream": "Treat",
+  "Lasagna": "Hearty",
+  "Nachos": "Good for sharing",
+  "Pancakes": "Comforting",
+  "Ramen": "Warming",
+  "Tacos": "Can get messy"
+});
+IW_ADD("Fruits & Vegetables", {
+  "Pineapple": "Rough outside, sweet inside",
+  "Broccoli": "A childhood negotiation",
+  "Corn": "Stuck in your teeth",
+  "Mango": "Messy but worth it",
+  "Potato": "Endlessly reinvented",
+  "Avocado": "Popular lately",
+  "Banana": "Easy snack",
+  "Carrot": "Crunchy",
+  "Onion": "Strong",
+  "Pumpkin": "Seasonal",
+  "Strawberry": "Sweet and bright",
+  "Watermelon": "Refreshing"
+});
+IW_ADD("Garden", {
+  "Lawn Mower": "Weekend noise",
+  "Watering Can": "Gentle helper",
+  "Sunflower": "Cheerful and tall",
+  "Rose": "Handle carefully",
+  "Weeds": "Unwanted guests",
+  "Seeds": "Full of potential",
+  "Fence": "Marks a boundary",
+  "Gnome": "Silent watcher",
+  "Hose": "Gets tangled",
+  "Compost": "Nothing wasted",
+  "Greenhouse": "Warm inside",
+  "Wheelbarrow": "Saves your back",
+  "Bird Feeder": "Attracts visitors",
+  "Gardening Gloves": "Protection"
+});
+IW_ADD("Historical Figures", {
+  "Genghis Khan": "Built something enormous on horseback",
+  "Nelson Mandela": "Patience outlasted the walls",
+  "Abraham Lincoln": "A leader",
+  "Albert Einstein": "A great mind",
+  "Amelia Earhart": "Daring",
+  "Christopher Columbus": "Travelled far",
+  "Cleopatra": "Powerful",
+  "Isaac Newton": "A thinker",
+  "Julius Caesar": "Ambitious",
+  "Leonardo da Vinci": "Gifted",
+  "Marie Curie": "Groundbreaking",
+  "William Shakespeare": "Way with words"
+});
 IW_ADD("Hobbies", {
   "Dancing": "The body answers the beat",
   "Cooking": "Tasting as you go",
@@ -285,135 +450,200 @@ IW_ADD("Hobbies", {
   "Chess Club": "Quiet rivals meet weekly",
   "Hiking": "The view is the payment"
 });
-// Holidays: one "Word": "Clue" per line
 IW_ADD("Holidays", {
-  "Christmas": "Waiting up is part of it",
-  "Halloween": "Strangers hand out sweets",
-  "Thanksgiving": "Seconds are expected",
-  "Valentine's Day": "Cards, flowers and some pressure",
   "New Year's Eve": "Counting out loud together",
-  "Easter": "Searching the garden",
   "Independence Day": "Loud skies and outdoor food",
-  "Hanukkah": "One more light each night",
   "Diwali": "Homes glow and sweets are shared",
   "Lunar New Year": "Red envelopes and fresh starts",
-  "Birthday Party": "One person gets all the singing",
   "Wedding": "Happy tears and a long speech",
-  "April Fools": "Believe nothing before noon",
-  "Mother's Day": "Breakfast may arrive early"
+  "Mother's Day": "Breakfast may arrive early",
+  "April Fools": "Stay alert",
+  "Birthday Party": "A celebration",
+  "Christmas": "Family time",
+  "Easter": "Seasonal fun",
+  "Halloween": "Dressing up may happen",
+  "Hanukkah": "A warm tradition",
+  "Thanksgiving": "Gathering",
+  "Valentine's Day": "Some love it, some do not"
 });
-// Landmarks: one "Word": "Clue" per line
-IW_ADD("Landmarks", {
-  "Eiffel Tower": "Once disliked, now adored",
-  "Great Wall of China": "A very long line of defence",
-  "Statue of Liberty": "A greeting with a raised arm",
-  "Pyramids of Giza": "Ancient points in the sand",
-  "Big Ben": "People check their watches against it",
-  "Taj Mahal": "A monument built from love",
-  "Mount Rushmore": "Very large faces that never blink",
-  "Sydney Opera House": "Shapes like sails by the harbour",
-  "Colosseum": "Crowds once cheered grim shows",
-  "Stonehenge": "Nobody is fully sure why",
-  "Niagara Falls": "Bring a raincoat to look",
-  "Mount Everest": "The top of bucket lists",
-  "Golden Gate Bridge": "Often hiding in fog",
-  "Leaning Tower of Pisa": "Famous for a building mistake"
+IW_ADD("Household", {
+  "Candle": "Gets shorter the longer it helps",
+  "Ladder": "Lets you reach your ambitions",
+  "Blanket": "A shield on a chilly evening",
+  "Scissors": "Two halves that only work together",
+  "Pillow": "Soft support",
+  "Alarm Clock": "Sets the schedule",
+  "Couch": "Where you unwind",
+  "Lamp": "Sets the mood",
+  "Remote Control": "Often misplaced",
+  "Blender": "Loud, then smooth",
+  "Fan": "Spins to keep tempers cool",
+  "Bathtub": "A place to soak and think",
+  "Doorbell": "Makes a sound",
+  "Mirror": "Looked at daily",
+  "Toothbrush": "Daily routine",
+  "Umbrella": "Just in case",
+  "Vacuum": "Noisy chore",
+  "Washing Machine": "A chore helper"
 });
-// Weather: one "Word": "Clue" per line
-IW_ADD("Weather", {
-  "Thunderstorm": "Counting seconds after the flash",
-  "Rainbow": "Pretty proof the bad part is passing",
-  "Blizzard": "Everything turns white and loud",
-  "Tornado": "A spinning visitor you hide from",
-  "Hurricane": "Gets a first name",
-  "Fog": "The world shrinks to a few steps",
-  "Heatwave": "Everyone complains and seeks shade",
-  "Drought": "Waiting a very long time for a drop",
-  "Lightning": "Bright, quick and unpredictable",
-  "Hailstorm": "Drumming on the car roof",
-  "Sunset": "A daily show in warm colours",
-  "Snowfall": "Hushes the whole street"
+IW_ADD("Internet & Tech", {
+  "Livestream": "No chance to edit",
+  "Meme": "A joke that keeps mutating",
+  "Podcast": "Company for long drives",
+  "Software Update": "Remind me later, again",
+  "Headphones": "A polite do not disturb sign",
+  "Phone Charger": "Borrowed and never returned",
+  "Computer Virus": "Unwanted",
+  "Emoji": "Expressive",
+  "Hashtag": "Online habit",
+  "Password": "Keep it to yourself",
+  "Selfie": "Very common now",
+  "WiFi": "Invisible but wanted"
 });
-// Historical Figures: one "Word": "Clue" per line
-IW_ADD("Historical Figures", {
-  "Albert Einstein": "Messy hair, tidy equations",
-  "Leonardo da Vinci": "Too many talents to list",
-  "Cleopatra": "Charm was part of statecraft",
-  "Abraham Lincoln": "Tall hat, heavy times",
-  "Julius Caesar": "Should have been wary of friends",
-  "Amelia Earhart": "Flew toward a lasting mystery",
-  "William Shakespeare": "Students still wrestle with the lines",
-  "Marie Curie": "Curiosity with a glowing cost",
-  "Christopher Columbus": "Ended up somewhere unplanned",
-  "Genghis Khan": "Built something enormous on horseback",
-  "Isaac Newton": "A falling snack got him thinking",
-  "Nelson Mandela": "Patience outlasted the walls"
+IW_ADD("Jobs", {
+  "Doctor": "People tell them what they hide from others",
+  "Chef": "Judged one plate at a time",
+  "Farmer": "Watches the sky for a living",
+  "Artist": "Sees something in a blank space",
+  "Lawyer": "Chooses every word with care",
+  "Nurse": "Comforts on long shifts",
+  "Librarian": "Knows where everything belongs",
+  "Electrician": "Respects what cannot be seen",
+  "Scientist": "Asks why for a living",
+  "Photographer": "Always telling people to hold still",
+  "Mechanic": "Listens to strange noises",
+  "Judge": "The room rises for this person",
+  "Astronaut": "Rare career",
+  "Barista": "Serves the public",
+  "Dentist": "Some avoid the visit",
+  "Firefighter": "Brave work",
+  "Pilot": "Lots of responsibility",
+  "Plumber": "Fixes problems",
+  "Police Officer": "Wears a uniform",
+  "Teacher": "Patient work"
 });
-// Board Games & Toys: one "Word": "Clue" per line
-IW_ADD("Board Games & Toys", {
-  "Chess": "Think several turns ahead",
-  "Monopoly": "Friendships are tested",
-  "Jenga": "Hold your breath on your turn",
-  "Legos": "Painful underfoot",
-  "Rubik’s Cube": "Twist until it matches",
-  "Yo-yo": "Always comes back",
-  "Kite": "Needs a good breeze",
-  "Jigsaw Puzzle": "One is always missing",
-  "Dominoes": "One push starts a chain",
-  "Checkers": "Hop your way across",
-  "Trampoline": "Up is the easy part",
-  "Playing Cards": "A pocket full of games",
-  "Scrabble": "Arguments about whether that counts",
-  "Twister": "Personal space disappears"
+IW_ADD("Kitchen Actions", {
+  "Chop": "A steady beat on the board",
+  "Knead": "A workout for your supper",
+  "Grate": "Mind your knuckles",
+  "Peel": "Off comes the jacket",
+  "Simmer": "Small bubbles, no hurry",
+  "Fry": "Spitting and sizzling",
+  "Stir": "Keeps things from sticking",
+  "Pour": "Gravity does the serving",
+  "Marinate": "A long soak pays off",
+  "Freeze": "Pause button for leftovers"
 });
-// Transportation: one "Word": "Clue" per line
-IW_ADD("Transportation", {
-  "Bicycle": "You never quite forget how",
-  "Airplane": "Small snacks, big distances",
-  "Submarine": "Windows are a luxury",
-  "Hot Air Balloon": "Drifts where the wind decides",
-  "Train": "Sticks to its path",
-  "Sailboat": "Weather is the engine",
-  "Motorcycle": "Helmet hair guaranteed",
-  "Helicopter": "Hovers and makes a racket",
-  "Rocket": "Leaves with a countdown",
-  "Skateboard": "Rolls under one confident foot",
-  "Canoe": "Paddle and try not to tip",
-  "Scooter": "Zips through short errands",
-  "Tractor": "Slow queue on a country road",
-  "Ambulance": "Everyone moves aside"
-});
-// Kitchen Items: one "Word": "Clue" per line
 IW_ADD("Kitchen Items", {
-  "Frying Pan": "Sizzles when busy",
-  "Toaster": "Pops up with a surprise noise",
-  "Refrigerator": "Opened repeatedly in hope",
+  "Colander": "Has a simple job",
+  "Cutting Board": "Prep work",
+  "Frying Pan": "Gets hot",
+  "Whisk": "Used in baking",
   "Oven Mitt": "A thick handshake with heat",
-  "Cutting Board": "Covered in little scars",
-  "Whisk": "Turns effort into fluff",
-  "Kettle": "Announces when it is ready",
-  "Microwave": "Hot outside, cold middle",
-  "Colander": "Keeps the good part, lets the rest go",
   "Rolling Pin": "Flattens things with purpose",
   "Can Opener": "Unsung until you lack one",
-  "Spatula": "Master of the flip"
+  "Kettle": "Heats things",
+  "Microwave": "Saves time",
+  "Refrigerator": "Always running",
+  "Spatula": "Handy",
+  "Toaster": "Morning helper"
 });
-// Sci-Fi & Fantasy: one "Word": "Clue" per line
-IW_ADD("Sci-Fi & Fantasy", {
-  "Time Travel": "Careful what you change",
-  "Black Hole": "Nothing comes back out",
-  "Alien": "Not from around here",
-  "Robot": "Follows instructions very literally",
-  "Spaceship": "Home between the stars",
-  "Portal": "Step in here, step out there",
-  "Invisibility": "Present but unnoticed",
-  "Teleportation": "Skips the commute entirely",
-  "Parallel Universe": "Another you made other choices",
-  "Cyborg": "Upgraded with spare parts",
-  "Magic Wand": "A flick does the work",
-  "Superpower": "What you would pick if you could"
+IW_ADD("Landmarks", {
+  "Stonehenge": "Nobody is fully sure why",
+  "Big Ben": "City icon",
+  "Colosseum": "Very old",
+  "Eiffel Tower": "Tourist favourite",
+  "Golden Gate Bridge": "Famous view",
+  "Great Wall of China": "Impressive scale",
+  "Leaning Tower of Pisa": "Unusual",
+  "Mount Everest": "A great challenge",
+  "Mount Rushmore": "Carved history",
+  "Niagara Falls": "Powerful sight",
+  "Pyramids of Giza": "Ancient mystery",
+  "Statue of Liberty": "A symbol",
+  "Sydney Opera House": "Striking design",
+  "Taj Mahal": "Elegant"
 });
-// Nature Wonders: one "Word": "Clue" per line
+IW_ADD("Magic & Illusion", {
+  "Wand": "A stick with ambitions",
+  "Top Hat": "Roomier inside than it looks",
+  "Card Trick": "Is this yours",
+  "Vanishing Act": "Here, then not",
+  "Mind Reading": "Claims to know what you think",
+  "Levitation": "Feet forget the floor",
+  "Crystal Ball": "Cloudy view of later",
+  "Potion": "Bubbling and best not sipped",
+  "Spell": "Words with side effects",
+  "Escape Box": "Locks that fail on cue"
+});
+IW_ADD("Morning Routine", {
+  "Snooze Button": "A little bargaining",
+  "Shower Curtain": "A bit of privacy",
+  "Cereal Bowl": "Quick start",
+  "Toast": "Smells familiar",
+  "Commute": "Time in between",
+  "Coffee Mug": "Has favourites",
+  "Slippers": "Comfort first",
+  "Bathrobe": "Not ready yet",
+  "Newspaper": "Old habit",
+  "Hairbrush": "Tidying up",
+  "Car Keys": "Often hunted for",
+  "Lunchbox": "Planned ahead",
+  "Yawn": "Still waking",
+  "Sunrise": "A fresh start"
+});
+IW_ADD("Movies", {
+  "Inception": "Where am I, really",
+  "The Matrix": "Questions what is real",
+  "Shrek": "Loners can find company",
+  "Rocky": "Getting up again matters",
+  "Up": "Adventure has no age limit",
+  "Avatar": "Visually rich",
+  "Finding Nemo": "A journey",
+  "Frozen": "Very popular with kids",
+  "Gladiator": "Epic",
+  "Home Alone": "Seasonal favourite",
+  "Jaws": "Suspenseful",
+  "Jurassic Park": "Big thrills",
+  "Star Wars": "A huge saga",
+  "The Lion King": "Coming of age",
+  "Titanic": "Emotional",
+  "Toy Story": "Friendship"
+});
+IW_ADD("Music", {
+  "Trumpet": "Announces itself boldly",
+  "Flute": "A light breath becomes a melody",
+  "Microphone": "Makes a small voice big",
+  "Drums": "Keeps the rhythm",
+  "Guitar": "Popular to learn",
+  "Harp": "Graceful",
+  "Piano": "Elegant",
+  "Violin": "Takes years",
+  "Saxophone": "Smooth late night mood",
+  "Ukulele": "Small, cheerful and beachy",
+  "Cello": "Hugged while it sings",
+  "Accordion": "Breathes as it plays",
+  "Banjo": "Twang from the porch",
+  "Tambourine": "Anyone can join in with this"
+});
+IW_ADD("Mythical Creatures", {
+  "Zombie": "Slow, hungry and hard to discourage",
+  "Fairy": "Tiny helper with a sparkle",
+  "Centaur": "Two natures, four hooves",
+  "Goblin": "Small troublemaker who likes shiny things",
+  "Griffin": "A noble mix of two hunters",
+  "Kraken": "Sailors hoped never to meet it",
+  "Dragon": "Fearsome",
+  "Genie": "Can be helpful",
+  "Ghost": "Unsettling",
+  "Mermaid": "Enchanting",
+  "Phoenix": "Resilient",
+  "Troll": "Grumpy",
+  "Unicorn": "Magical",
+  "Vampire": "Nocturnal",
+  "Werewolf": "Has two sides",
+  "Yeti": "Elusive"
+});
 IW_ADD("Nature Wonders", {
   "Volcano": "Calm until it very much is not",
   "Waterfall": "You hear it before you see it",
@@ -428,248 +658,197 @@ IW_ADD("Nature Wonders", {
   "Northern Lights": "Stay up late somewhere cold",
   "Island": "Surrounded and a bit cut off"
 });
-// Circus & Performance: one "Word": "Clue" per line
-IW_ADD("Circus & Performance", {
-  "Juggler": "Never drops the act, hopefully",
-  "Tightrope": "One careful step after another",
-  "Magician": "Watch the other hand",
-  "Clown": "Big shoes and mixed reviews",
-  "Acrobat": "Bends and flies",
-  "Ventriloquist": "Two voices, one mouth",
-  "Fire Breather": "Do not try this at home",
-  "Trapeze": "Let go and trust the catch",
-  "Ringmaster": "Runs the show in a tall hat",
-  "Puppet": "Someone else pulls the strings"
+IW_ADD("Night Time", {
+  "Pillow Fight": "Playful chaos",
+  "Dream": "Hard to remember",
+  "Nightlight": "Comforting",
+  "Flashlight Tag": "Hide and be found",
+  "Midnight Snack": "A secret treat",
+  "Bedtime Story": "Winding down",
+  "Owl Hoot": "Heard not seen",
+  "Streetlamp": "Lights the way",
+  "Stars": "Far away",
+  "Alarm": "Unwelcome later",
+  "Teddy Bear": "Trusted friend",
+  "Sleepover": "Little sleep",
+  "Curtains": "Closed for calm",
+  "Lullaby": "Soothing"
 });
-// Silly Actions: one "Word": "Clue" per line
+IW_ADD("Ocean Life", {
+  "Jellyfish": "Drifts with no brain to worry it",
+  "Lobster": "Fancy dinner with claws",
+  "Whale": "Songs travel far",
+  "Stingray": "Shuffle your feet nearby",
+  "Seal": "Clumsy on land, graceful in water",
+  "Clownfish": "Colourful",
+  "Crab": "Hard outside",
+  "Sea Turtle": "Long lived",
+  "Seahorse": "Unusual",
+  "Starfish": "Often admired"
+});
+IW_ADD("Office", {
+  "Stapler": "Keeps things together",
+  "Printer": "Causes frustration",
+  "Meeting": "Could have been shorter",
+  "Deadline": "Adds pressure",
+  "Sticky Note": "A quick reminder",
+  "Coffee Machine": "Popular corner",
+  "Boss": "Makes the calls",
+  "Intern": "Still learning",
+  "Email": "Piles up",
+  "Desk": "Personal territory",
+  "Keyboard": "Gets crumbs",
+  "Calendar": "Keeps you organised",
+  "Elevator": "Small talk spot",
+  "Paper Clip": "Tiny helper"
+});
+IW_ADD("Online Life", {
+  "Group Chat": "Buzzes all night",
+  "Influencer": "Gets paid to be watched",
+  "Screenshot": "Evidence in one press",
+  "Autocorrect": "Helps until it embarrasses",
+  "Spam": "Arrives uninvited, in bulk",
+  "Battery Low": "A red warning and a hunt",
+  "Unfollow": "A quiet goodbye"
+});
+IW_ADD("Party Time", {
+  "Present": "Shaken before opening",
+  "Confetti": "Found weeks later",
+  "Disco Ball": "Spins and sparkles",
+  "Invitation": "Decides who comes",
+  "Party Hat": "Elastic under the chin",
+  "Magic Show": "Where did it go",
+  "Sleepover": "Nobody actually rests",
+  "Balloon": "Festive",
+  "Cake": "The centrepiece",
+  "Candles": "A finishing touch",
+  "Karaoke": "Takes courage",
+  "Pinata": "Group excitement"
+});
+IW_ADD("Pets", {
+  "Goldfish": "Mouth always moving",
+  "Guinea Pig": "Squeaks at the fridge",
+  "Lizard": "Loves a warm rock",
+  "Pony": "Small ride, big attitude",
+  "Puppy": "Chews your shoes",
+  "Kitten": "Attacks your toes",
+  "Dog": "Loyal",
+  "Cat": "Independent",
+  "Hamster": "Small and busy",
+  "Rabbit": "Soft",
+  "Snake": "Not for everyone",
+  "Turtle": "Low key"
+});
+IW_ADD("Places", {
+  "Beach": "You bring some of it home by accident",
+  "Museum": "Look closely but keep your hands back",
+  "Stadium": "Big atmosphere",
+  "Aquarium": "Quiet wonder",
+  "Bakery": "Early opening",
+  "Desert": "Harsh and empty",
+  "Supermarket": "A regular errand",
+  "Church": "Quiet seats and echoing voices",
+  "Amusement Park": "Long queues for short thrills",
+  "Hotel": "Home for a few nights",
+  "Farm": "Early mornings and muddy boots",
+  "Gym": "Takes effort",
+  "Airport": "Busy and transitional",
+  "Castle": "Grand",
+  "Cinema": "A night out",
+  "Hospital": "Serious place",
+  "Library": "Calm",
+  "Zoo": "Family outing"
+});
+IW_ADD("Playground", {
+  "Monkey Bars": "Arms give out halfway",
+  "Sandbox": "Shoes come home full",
+  "Hopscotch": "Chalk and one foot",
+  "Jump Rope": "Trip on the beat",
+  "Hide and Seek": "Counting with eyes shut",
+  "Kickball": "Boot it and run",
+  "Treehouse": "Members only, up high",
+  "Marbles": "Tiny glass rivals",
+  "Seesaw": "About balance",
+  "Slide": "Quick fun",
+  "Swing": "Back and forth",
+  "Tag": "Lots of running"
+});
+IW_ADD("Road Things", {
+  "Traffic Light": "Everyone obeys, mostly",
+  "Stop Sign": "Brief pause",
+  "Roundabout": "Choose your exit",
+  "Speed Bump": "Slows things down",
+  "Gas Station": "A top up",
+  "Seatbelt": "Click first",
+  "Steering Wheel": "In control",
+  "Windshield Wiper": "Used now and then",
+  "Parking Ticket": "Bad surprise",
+  "Tunnel": "Temporary darkness",
+  "Bridge": "Gets you across",
+  "Toll Booth": "Costs a little",
+  "Crosswalk": "Shared space",
+  "Headlights": "Seeing ahead"
+});
+IW_ADD("School", {
+  "Backpack": "Heavier than it should be",
+  "Locker": "A tiny private space in a busy hall",
+  "Recess": "The best part of the timetable",
+  "Principal": "A visit to the office is rarely casual",
+  "Cafeteria": "Trays, noise and seating politics",
+  "Textbook": "Expensive, heavy and highlighted",
+  "Detention": "Time you did not volunteer for",
+  "Report Card": "Some hide it, some frame it",
+  "Chalkboard": "Old fashioned",
+  "Exam": "Stressful",
+  "Graduation": "A milestone",
+  "Homework": "Unpopular",
+  "Pencil": "Basic supply",
+  "School Bus": "Daily ride"
+});
+IW_ADD("Sci-Fi & Fantasy", {
+  "Time Travel": "Careful what you change",
+  "Black Hole": "Nothing comes back out",
+  "Alien": "Not from around here",
+  "Robot": "Follows instructions very literally",
+  "Spaceship": "Home between the stars",
+  "Portal": "Step in here, step out there",
+  "Invisibility": "Present but unnoticed",
+  "Teleportation": "Skips the commute entirely",
+  "Parallel Universe": "Another you made other choices",
+  "Cyborg": "Upgraded with spare parts",
+  "Magic Wand": "A flick does the work",
+  "Superpower": "What you would pick if you could"
+});
+IW_ADD("Science", {
+  "Microscope": "Reveals details",
+  "Magnet": "Invisible pull",
+  "Gravity": "Always at work",
+  "Test Tube": "Lab regular",
+  "Atom": "Building block",
+  "Electricity": "Powers a lot",
+  "Skeleton": "Inner structure",
+  "Battery": "Stored energy",
+  "Thermometer": "Gives a reading",
+  "Laser": "Very focused",
+  "Fossil Fuel": "From the distant past",
+  "Oxygen": "Cannot do without it",
+  "Experiment": "Might go wrong",
+  "Goggles": "Safety first"
+});
 IW_ADD("Silly Actions", {
-  "Sneezing": "Someone usually blesses you",
-  "Yawning": "Catches across a room",
   "Whispering": "Meant for one pair of ears",
   "Tiptoeing": "Trying not to wake anyone",
   "Shivering": "The body shakes for warmth",
   "Laughing": "Sometimes hard to stop",
-  "Hiccuping": "Friends offer odd cures",
   "Stretching": "Feels great after sitting",
   "Blinking": "You do it without noticing",
-  "Snoring": "The sleeper is the last to know",
   "Sleepwalking": "Goes on trips with eyes shut",
-  "High Five": "Awkward if left hanging"
+  "High Five": "Awkward if left hanging",
+  "Hiccuping": "Annoying",
+  "Sneezing": "Sudden",
+  "Snoring": "Bothers others",
+  "Yawning": "Hard to control"
 });
-// Internet & Tech: one "Word": "Clue" per line
-IW_ADD("Internet & Tech", {
-  "WiFi": "Guests ask for it early",
-  "Password": "Easy to forget, rude to share",
-  "Emoji": "A feeling in one tap",
-  "Selfie": "Arm out, best angle",
-  "Livestream": "No chance to edit",
-  "Hashtag": "Gathers talk under one label",
-  "Meme": "A joke that keeps mutating",
-  "Podcast": "Company for long drives",
-  "Software Update": "Remind me later, again",
-  "Computer Virus": "Spreads without a cough",
-  "Headphones": "A polite do not disturb sign",
-  "Phone Charger": "Borrowed and never returned"
-});
-// Space: one "Word": "Clue" per line
-IW_ADD("Space", {
-  "Planet": "Goes round and round",
-  "Comet": "Returns trailing a glow",
-  "Meteor": "A brief streak worth a wish",
-  "Galaxy": "More dots than you can count",
-  "Satellite": "Quietly circling and passing messages",
-  "Space Station": "A lab with no up or down",
-  "Space Suit": "Your own portable air",
-  "Telescope": "Brings the distant close",
-  "Solar Eclipse": "Day turns strange for minutes",
-  "Shooting Star": "Make it quick and wish",
-  "Moon": "Changes shape through the month",
-  "Astronaut Food": "Dinner from a pouch"
-});
-// Drinks: one "Word": "Clue" per line
-IW_ADD("Drinks", {
-  "Coffee": "Many refuse to speak before it",
-  "Tea": "Steeped in manners",
-  "Lemonade": "Sour made cheerful",
-  "Smoothie": "Breakfast through a straw",
-  "Hot Chocolate": "Winter in a mug",
-  "Milkshake": "Too thick at first",
-  "Soda": "Burps may follow",
-  "Orange Juice": "Sunny morning glass",
-  "Water": "You should probably have more",
-  "Bubble Tea": "Chewing while sipping"
-});
-// Desserts: one "Word": "Clue" per line
-IW_ADD("Desserts", {
-  "Cupcake": "A party for one",
-  "Brownie": "The corner piece has fans",
-  "Donut": "Famous for what is missing",
-  "Cheesecake": "Rich and divides opinion on toppings",
-  "Apple Pie": "Smells like a grandparent's kitchen",
-  "Cookie": "Dunk if you dare",
-  "Cotton Candy": "Vanishes on your tongue",
-  "Chocolate": "A common apology gift",
-  "Jelly": "Wobbles when nervous",
-  "Macaron": "Tiny, pretty and pricey"
-});
-// Fruits & Vegetables: one "Word": "Clue" per line
-IW_ADD("Fruits & Vegetables", {
-  "Banana": "Comes with its own wrapper",
-  "Watermelon": "Seeds and sticky chins",
-  "Pineapple": "Rough outside, sweet inside",
-  "Strawberry": "Wears its seeds outside",
-  "Avocado": "Ripe for about an hour",
-  "Carrot": "Said to help your eyes",
-  "Broccoli": "A childhood negotiation",
-  "Onion": "Makes cooks cry",
-  "Pumpkin": "Gets a face once a year",
-  "Corn": "Stuck in your teeth",
-  "Mango": "Messy but worth it",
-  "Potato": "Endlessly reinvented"
-});
-// Clothing: one "Word": "Clue" per line
-IW_ADD("Clothing", {
-  "Socks": "Often single",
-  "Hoodie": "Comfort you can hide in",
-  "Jeans": "Go with almost anything",
-  "Sunglasses": "Cool even indoors, allegedly",
-  "Scarf": "A hug for the neck",
-  "Gloves": "Make phones hard to use",
-  "Sneakers": "Kept clean or not at all",
-  "Tuxedo": "Only for big nights",
-  "Pajamas": "Official weekend uniform",
-  "Raincoat": "Crinkles in the drizzle",
-  "Belt": "Holds it all together",
-  "Crown": "Heavy responsibility on top"
-});
-// Tools: one "Word": "Clue" per line
-IW_ADD("Tools", {
-  "Hammer": "Watch your thumb",
-  "Screwdriver": "Righty tighty",
-  "Saw": "Back and forth until it gives",
-  "Drill": "Neighbours hear your weekend",
-  "Wrench": "Grips stubborn things",
-  "Shovel": "Makes a hole, fills a hole",
-  "Tape Measure": "Snaps back at you",
-  "Paintbrush": "Leaves its mark in strokes",
-  "Flashlight": "Friend during a power cut",
-  "Glue": "Fingers stick together first"
-});
-// Body Parts: one "Word": "Clue" per line
-IW_ADD("Body Parts", {
-  "Elbow": "Not so funny when bumped",
-  "Knee": "Predicts rain for some",
-  "Eyebrow": "Says a lot by lifting",
-  "Tongue": "Tied when nervous",
-  "Thumb": "Gives a verdict",
-  "Heart": "Keeps time without being asked",
-  "Brain": "Doing this thinking right now",
-  "Belly Button": "Collects lint",
-  "Ankle": "Twists at bad moments",
-  "Nose": "Always in your own view"
-});
-// Ocean Life: one "Word": "Clue" per line
-IW_ADD("Ocean Life", {
-  "Jellyfish": "Drifts with no brain to worry it",
-  "Starfish": "Grows back what it loses",
-  "Crab": "Sideways is the way",
-  "Lobster": "Fancy dinner with claws",
-  "Seahorse": "The dads carry the babies",
-  "Whale": "Songs travel far",
-  "Sea Turtle": "Returns to its birth beach",
-  "Stingray": "Shuffle your feet nearby",
-  "Clownfish": "Lives among stingers",
-  "Seal": "Clumsy on land, graceful in water"
-});
-// Camping & Outdoors: one "Word": "Clue" per line
-IW_ADD("Camping & Outdoors", {
-  "Tent": "Easier to unpack than repack",
-  "Campfire": "Smoke follows you",
-  "Sleeping Bag": "A cocoon with a zip",
-  "Marshmallow": "Golden or on fire",
-  "Compass": "Always has a favourite direction",
-  "Binoculars": "Far looks near",
-  "Hammock": "Getting out is the hard bit",
-  "Lantern": "A portable glow",
-  "Mosquito": "Tiny guest nobody invited",
-  "Picnic": "Ants are interested"
-});
-// Cartoon Characters: one "Word": "Clue" per line
-IW_ADD("Cartoon Characters", {
-  "SpongeBob": "Works a grill far below the waves",
-  "Mickey Mouse": "Big ears, bigger business",
-  "Bugs Bunny": "Always chewing while causing trouble",
-  "Homer Simpson": "Never says no to one more",
-  "Pikachu": "Small, yellow and shocking",
-  "Scooby-Doo": "Brave only when fed",
-  "Peppa Pig": "Loves a muddy day",
-  "Tom and Jerry": "A chase that never ends",
-  "Donald Duck": "Hard to understand when upset",
-  "Elsa": "Not bothered by low temperatures",
-  "Dora": "Asks you for directions",
-  "Garfield": "Would rather it were not Monday"
-});
-// Apps & Websites: one "Word": "Clue" per line
-IW_ADD("Apps & Websites", {
-  "YouTube": "One more, then bed",
-  "TikTok": "Thumbs keep flicking upward",
-  "Instagram": "Lunch must look good first",
-  "Snapchat": "Gone after a peek",
-  "WhatsApp": "Home of the family group",
-  "Netflix": "Asks if you are still there",
-  "Spotify": "Knows your mood by ear",
-  "Google": "Settles most arguments",
-  "Discord": "Friends with headsets on",
-  "Amazon": "Boxes keep arriving",
-  "Wikipedia": "Anyone can fix a fact",
-  "Zoom": "You are on mute"
-});
-// Brands: one "Word": "Clue" per line
-IW_ADD("Brands", {
-  "Nike": "Just get moving",
-  "Apple": "A bite is missing",
-  "McDonald's": "Golden curves by the road",
-  "Lego": "Painful in the dark",
-  "Coca-Cola": "Red and fizzy fame",
-  "Disney": "Where wishes meet castles",
-  "Adidas": "Count three lines",
-  "Samsung": "Often in your pocket",
-  "IKEA": "Some assembly needed",
-  "Starbucks": "Your name, spelled wrong",
-  "PlayStation": "Shapes on the buttons",
-  "Tesla": "Quiet on the highway"
-});
-// Villains: one "Word": "Clue" per line
-IW_ADD("Villains", {
-  "Darth Vader": "Heavy breathing, family issues",
-  "Joker": "Smiles for the wrong reasons",
-  "Thanos": "Wants things balanced",
-  "Voldemort": "Best left unnamed",
-  "Scar": "A jealous relative",
-  "Cruella": "Fashion at any cost",
-  "Grinch": "Dislikes a cheerful season",
-  "Bowser": "Keeps taking the princess",
-  "Ursula": "Reads the fine print for you",
-  "Captain Hook": "Hates ticking sounds",
-  "Maleficent": "Upset about an invitation",
-  "Loki": "Trust him at your own risk"
-});
-// Theme Park Rides: one "Word": "Clue" per line
-IW_ADD("Theme Park Rides", {
-  "Roller Coaster": "Screams on a schedule",
-  "Ferris Wheel": "Slow romance with a view",
-  "Bumper Cars": "Crashing is the point",
-  "Carousel": "Up, down and going nowhere",
-  "Log Flume": "Pack a dry shirt",
-  "Haunted House": "Paid to be startled",
-  "Drop Tower": "Your stomach stays up top",
-  "Teacups": "Dizzy by choice",
-  "Water Slide": "A wet shortcut down",
-  "Go-Karts": "Tiny rivals, serious faces",
-  "Pirate Ship": "Sails but never leaves",
-  "Mirror Maze": "You keep meeting yourself"
-});
-// Snacks: one "Word": "Clue" per line
 IW_ADD("Snacks", {
   "Popcorn": "Loud in a dark room",
   "Chips": "The bag is mostly air",
@@ -684,153 +863,179 @@ IW_ADD("Snacks", {
   "Trail Mix": "People dig for favorites",
   "Cheese Puffs": "Leaves orange evidence"
 });
-// Bugs: one "Word": "Clue" per line
-IW_ADD("Bugs", {
-  "Butterfly": "A total makeover story",
-  "Bee": "Busy and sweet",
-  "Ant": "Tiny but never alone",
-  "Spider": "Builds where it eats",
-  "Ladybug": "Polka dots and luck",
-  "Firefly": "Carries its own night light",
-  "Grasshopper": "Big jumps, loud legs",
-  "Caterpillar": "Eats before a big change",
-  "Cockroach": "Survives almost anything",
-  "Dragonfly": "Hovers like a tiny chopper",
-  "Snail": "Never far from home",
-  "Worm": "Thrives after rain"
+IW_ADD("Space", {
+  "Planet": "Goes round and round",
+  "Comet": "Returns trailing a glow",
+  "Meteor": "A brief streak worth a wish",
+  "Galaxy": "More dots than you can count",
+  "Satellite": "Quietly circling and passing messages",
+  "Space Station": "A lab with no up or down",
+  "Space Suit": "Your own portable air",
+  "Astronaut Food": "Dinner from a pouch",
+  "Moon": "Seen often",
+  "Shooting Star": "Lucky sight",
+  "Solar Eclipse": "Rare event",
+  "Telescope": "For the curious"
 });
-// Birds: one "Word": "Clue" per line
-IW_ADD("Birds", {
-  "Parrot": "Repeats your secrets",
-  "Eagle": "Sharp eyes, proud pose",
-  "Chicken": "Early riser's family",
-  "Duck": "Calm on top, paddling below",
-  "Peacock": "Shows off behind",
-  "Swan": "Graceful and grumpy",
-  "Pigeon": "City crumb inspector",
-  "Turkey": "Nervous in late autumn",
-  "Ostrich": "Runs instead of flying",
-  "Woodpecker": "Headbanger with a purpose",
-  "Hummingbird": "Blink and it moved",
-  "Crow": "Clever in black"
+IW_ADD("Sports", {
+  "Swimming": "Quiet for the one doing it",
+  "Skiing": "Gravity does much of the work",
+  "Volleyball": "Do not let it touch down",
+  "Hockey": "Cold, fast and a bit rough",
+  "Rugby": "Muddy and proud of it",
+  "Bowling": "Rented footwear is involved",
+  "Archery": "Calm breathing pays off",
+  "Wrestling": "Getting very close to your rival",
+  "Badminton": "Looks gentle until someone smashes",
+  "Gymnastics": "Landings decide everything",
+  "Cycling": "Legs do all the arguing",
+  "Baseball": "Team game",
+  "Basketball": "Fast paced",
+  "Boxing": "Intense",
+  "Cricket": "Traditional",
+  "Golf": "Takes precision",
+  "Soccer": "Very popular",
+  "Surfing": "Takes balance",
+  "Table Tennis": "Quick reflexes",
+  "Tennis": "Back and forth"
 });
-// Pets: one "Word": "Clue" per line
-IW_ADD("Pets", {
-  "Dog": "Thrilled you came back",
-  "Cat": "Knocks things off politely",
-  "Hamster": "Runs all night, arrives nowhere",
-  "Goldfish": "Mouth always moving",
-  "Rabbit": "Ears up, nose twitching",
-  "Turtle": "Takes its time",
-  "Guinea Pig": "Squeaks at the fridge",
-  "Snake": "Sheds its outfit",
-  "Lizard": "Loves a warm rock",
-  "Pony": "Small ride, big attitude",
-  "Puppy": "Chews your shoes",
-  "Kitten": "Attacks your toes"
+IW_ADD("Superheroes", {
+  "The Flash": "Never late, in theory",
+  "Cape": "Flaps dramatically",
+  "Sidekick": "Second on the poster",
+  "Aquaman": "Has a kingdom",
+  "Batman": "Self made hero",
+  "Black Panther": "Regal",
+  "Hulk": "Very strong",
+  "Iron Man": "Inventive",
+  "Spider-Man": "Agile",
+  "Superman": "Iconic",
+  "Thor": "Mighty",
+  "Wonder Woman": "Fierce"
 });
-// Bathroom: one "Word": "Clue" per line
-IW_ADD("Bathroom", {
-  "Soap": "Slippery little helper",
-  "Shampoo": "Lather, rinse, repeat",
-  "Towel": "Gets wetter while drying you",
-  "Toilet Paper": "Missed most when gone",
-  "Comb": "Has teeth, never bites",
-  "Razor": "A close call each morning",
-  "Toothpaste": "Never goes back in",
-  "Shower": "Private concert hall",
-  "Sink": "Where faces get splashed",
-  "Sponge": "Holds more than it seems",
-  "Hair Dryer": "Hot and noisy",
-  "Scale": "Rarely tells you good news"
-});
-// Beach Day: one "Word": "Clue" per line
-IW_ADD("Beach Day", {
-  "Sandcastle": "Doomed by the tide",
-  "Surfboard": "Waxed and waiting",
-  "Sunscreen": "Always missing one spot",
-  "Seashell": "Holds a distant roar",
-  "Bucket": "Carries little grainy loads",
-  "Flip-Flops": "Slap with every step",
-  "Lifeguard": "Watches from up high",
-  "Swimsuit": "Dresses for a dip",
-  "Beach Ball": "Light and hard to catch",
-  "Sunburn": "Regret in red",
-  "Seagull": "Eyes your fries",
-  "Parasol": "Portable shade"
-});
-// Party Time: one "Word": "Clue" per line
-IW_ADD("Party Time", {
-  "Balloon": "One pin from drama",
-  "Cake": "Gets set on fire first",
-  "Candles": "Shrink while being sung to",
-  "Present": "Shaken before opening",
-  "Confetti": "Found weeks later",
-  "Pinata": "Rewards violence with sweets",
-  "Karaoke": "Confidence beats talent",
-  "Disco Ball": "Spins and sparkles",
-  "Invitation": "Decides who comes",
-  "Party Hat": "Elastic under the chin",
-  "Magic Show": "Where did it go",
-  "Sleepover": "Nobody actually rests"
-});
-// Playground: one "Word": "Clue" per line
-IW_ADD("Playground", {
-  "Swing": "Pushes get you higher",
-  "Slide": "Ladder up, whoosh down",
-  "Seesaw": "Needs a partner",
-  "Monkey Bars": "Arms give out halfway",
-  "Sandbox": "Shoes come home full",
-  "Hopscotch": "Chalk and one foot",
-  "Jump Rope": "Trip on the beat",
-  "Tag": "Nobody wants to be it",
-  "Hide and Seek": "Counting with eyes shut",
-  "Kickball": "Boot it and run",
-  "Treehouse": "Members only, up high",
-  "Marbles": "Tiny glass rivals"
-});
-// Supermarket Run: one "Word": "Clue" per line
 IW_ADD("Supermarket Run", {
   "Shopping Cart": "One wheel disagrees",
   "Cashier": "Scans all day",
   "Receipt": "Longer than expected",
-  "Eggs": "Check for cracks",
-  "Milk": "Sniffed before use",
   "Bread": "Soft and often squashed",
   "Cereal": "Box with a puzzle",
   "Cheese": "Smells stronger with age",
-  "Coupon": "Snip and save",
-  "Barcode": "Stripes that beep",
   "Freezer": "Chilly aisle stop",
-  "Shopping List": "Forgotten on the table"
+  "Shopping List": "Forgotten on the table",
+  "Barcode": "Small but important",
+  "Coupon": "A saving",
+  "Eggs": "Fragile",
+  "Milk": "Keep it cold"
 });
-// Winter Fun: one "Word": "Clue" per line
-IW_ADD("Winter Fun", {
-  "Snowman": "Dresses well, melts fast",
-  "Sled": "Downhill without brakes",
-  "Ice Skates": "Balance on thin blades",
-  "Mittens": "Thumbs get their own room",
-  "Fireplace": "Crackles in the evening",
-  "Icicle": "Drips as it shrinks",
-  "Snowball": "Friendly ammunition",
-  "Igloo": "Cozy yet frozen",
-  "Reindeer": "Antlers on duty",
-  "Hot Soup": "Blow before sipping",
-  "Sweater": "Grandma's knitted gift",
-  "Penguin Plunge": "A dare that numbs you"
+IW_ADD("Theme Park Rides", {
+  "Bumper Cars": "Crashing is the point",
+  "Log Flume": "Pack a dry shirt",
+  "Drop Tower": "Your stomach stays up top",
+  "Teacups": "Dizzy by choice",
+  "Go-Karts": "Tiny rivals, serious faces",
+  "Pirate Ship": "Sails but never leaves",
+  "Mirror Maze": "You keep meeting yourself",
+  "Carousel": "Gentle",
+  "Ferris Wheel": "Relaxed",
+  "Haunted House": "Spooky",
+  "Roller Coaster": "Thrilling",
+  "Water Slide": "Summer fun"
 });
-// Travel: one "Word": "Clue" per line
+IW_ADD("Tools", {
+  "Drill": "Neighbours hear your weekend",
+  "Wrench": "Grips stubborn things",
+  "Shovel": "Makes a hole, fills a hole",
+  "Tape Measure": "Snaps back at you",
+  "Paintbrush": "Leaves its mark in strokes",
+  "Flashlight": "Handy to keep",
+  "Glue": "Holds things",
+  "Hammer": "Basic tool",
+  "Saw": "Takes effort",
+  "Screwdriver": "Every toolbox"
+});
+IW_ADD("Transportation", {
+  "Hot Air Balloon": "Drifts where the wind decides",
+  "Sailboat": "Weather is the engine",
+  "Motorcycle": "Helmet hair guaranteed",
+  "Helicopter": "Hovers and makes a racket",
+  "Skateboard": "Rolls under one confident foot",
+  "Canoe": "Paddle and try not to tip",
+  "Scooter": "Zips through short errands",
+  "Tractor": "Slow queue on a country road",
+  "Airplane": "Long distance",
+  "Ambulance": "Urgent",
+  "Bicycle": "Good exercise",
+  "Rocket": "Very powerful",
+  "Submarine": "Out of sight",
+  "Train": "Carries many"
+});
 IW_ADD("Travel", {
-  "Passport": "Bad photo, important book",
-  "Suitcase": "Sat on to close",
   "Map": "Never folds back right",
   "Camera": "Freezes a moment",
   "Souvenir": "Overpriced memory",
   "Ticket": "Lose it and stay behind",
   "Cruise Ship": "Floating hotel",
-  "Taxi": "The meter keeps running",
   "Road Trip": "Are we there yet",
-  "Jet Lag": "Awake at odd hours",
   "Tour Guide": "Follow the raised flag",
-  "Postcard": "Arrives after you do"
+  "Postcard": "Arrives after you do",
+  "Jet Lag": "Tiring",
+  "Passport": "Do not lose it",
+  "Suitcase": "Gets packed",
+  "Taxi": "Pay to ride"
+});
+IW_ADD("Video Games", {
+  "Roblox": "Countless worlds made by players",
+  "Rocket League": "A ball game with engines",
+  "Wii Sports": "Living room furniture was at risk",
+  "Among Us": "Social game",
+  "Fortnite": "Competitive",
+  "Mario": "A classic hero",
+  "Minecraft": "Creative",
+  "Pac-Man": "Retro",
+  "Pokemon": "Huge franchise",
+  "Sonic": "Speedy",
+  "Tetris": "Simple but hard",
+  "Zelda": "Adventure"
+});
+IW_ADD("Villains", {
+  "Scar": "A jealous relative",
+  "Cruella": "Fashion at any cost",
+  "Ursula": "Reads the fine print for you",
+  "Maleficent": "Upset about an invitation",
+  "Bowser": "Big and bossy",
+  "Captain Hook": "Holds a grudge",
+  "Darth Vader": "Intimidating",
+  "Grinch": "Grumpy",
+  "Joker": "Chaotic",
+  "Loki": "Tricky",
+  "Thanos": "Very powerful",
+  "Voldemort": "Feared"
+});
+IW_ADD("Weather", {
+  "Thunderstorm": "Counting seconds after the flash",
+  "Blizzard": "Everything turns white and loud",
+  "Hurricane": "Gets a first name",
+  "Fog": "The world shrinks to a few steps",
+  "Heatwave": "Everyone complains and seeks shade",
+  "Drought": "Waiting a very long time for a drop",
+  "Hailstorm": "Drumming on the car roof",
+  "Sunset": "Calming",
+  "Lightning": "Sudden",
+  "Rainbow": "Cheerful sight",
+  "Snowfall": "Peaceful",
+  "Tornado": "Destructive"
+});
+IW_ADD("Winter Fun", {
+  "Sled": "Downhill without brakes",
+  "Ice Skates": "Balance on thin blades",
+  "Mittens": "Thumbs get their own room",
+  "Icicle": "Drips as it shrinks",
+  "Snowball": "Friendly ammunition",
+  "Hot Soup": "Blow before sipping",
+  "Sweater": "Grandma's knitted gift",
+  "Penguin Plunge": "A dare that numbs you",
+  "Fireplace": "Cosy",
+  "Igloo": "A shelter",
+  "Reindeer": "Holiday association",
+  "Snowman": "Seasonal creation"
 });
