@@ -650,6 +650,17 @@
   .fullwait{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
   .bignum{font-size:64px;font-weight:900;color:var(--lime);line-height:1}
   .guide{padding-left:20px;margin:6px 0;line-height:1.55;font-size:13px}
+  #screen-online[data-wait] h1{display:none}
+  .fullwait{min-height:calc(100dvh - 130px);justify-content:space-between;gap:32px;padding-top:24px}
+  .wait-top small{display:block;color:var(--sub);letter-spacing:3px;font-weight:800}
+  .wait-top b{font-size:34px;letter-spacing:8px}
+  .wait-mid,.wait-bottom{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .wait-mid .dots{margin-bottom:12px}
+  .wait-bottom .btn{width:100%}
+  .wait-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .wait-names span{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:700}
+  .wait-names span.me{border-color:var(--lime);color:var(--lime)}
+  .fullwait .dots::after{content:none}
 </style>
 </head>
 <body>
@@ -925,8 +936,8 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <b>New</b><ul><li>16 new categories</li><li>Category search</li><li>Host guide</li><li>Clear error messages</li></ul>
-    <b>Changes</b><ul><li>New full-screen waiting room for players</li><li>Smaller, scrollable category list</li></ul>
+    <b>New</b><ul><li>16 new categories</li><li>Category search</li><li>Every host setting now explains itself</li><li>Clear error messages</li></ul>
+    <b>Changes</b><ul><li>Cleaner full-screen waiting room for players</li><li>Smaller, scrollable category list</li></ul>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -2153,7 +2164,7 @@
 
   function render(){
     var typing=document.activeElement&&document.activeElement.id==='chat-in', searching=document.activeElement&&document.activeElement.id==='lobby-search';
-    holding=false; ol.textContent='';
+    holding=false; ol.textContent=''; delete olScreen.dataset.wait;
     ol.classList.toggle('enter',animateNext); animateNext=false;
     olScreen.classList.toggle('light',!!S&&['play','talk','vote'].indexOf(S.phase)>-1);
     var back=el('button','icon-btn'); back.innerHTML=icon('back'); back.setAttribute('aria-label','Leave');
@@ -2223,12 +2234,14 @@
     }
     var me=ps.find(function(p){return p.id===S.me;});
     if(!host&&!peek){
-      add(el('div','fullwait waiting',null,[el('div','code',S.code),el('div','dots',null,[el('i'),el('i'),el('i')]),
-        el('div','bignum',String(ps.length)),el('b',null,(ps.length===1?'player':'players')+' in the room'),
-        el('p','subtitle',ps.map(function(p){return p.name;}).join(' · ')),
-        el('p','subtitle',me.ready?'Waiting for the host to start…':'Tap “I’m ready” so the host can start.'),
-        btn(me.ready?'Ready (tap to undo)':'I’m ready',function(){ act('ready'); },me.ready?'secondary':'primary'),
-        btn('See host settings',function(){ peek=true; render(); },'ghost')]));
+      olScreen.dataset.wait='1';
+      add(el('div','fullwait waiting',null,[
+        el('div','wait-top',null,[el('small',null,'ROOM'),el('b',null,S.code)]),
+        el('div','wait-mid',null,[el('div','dots',null,[el('i'),el('i'),el('i')]),el('div','bignum',String(ps.length)),el('div','settings-sub',(ps.length===1?'player':'players')+' in the room'),
+          el('div','wait-names',null,ps.map(function(p){ return el('span',p.id===S.me?'me':'',p.name); }))]),
+        el('div','wait-bottom',null,[el('p','subtitle',me.ready?'Waiting for the host to start…':'Tap ready so the host can start.'),
+          btn(me.ready?'Ready ✓ (tap to undo)':'I’m ready',function(){ act('ready'); },me.ready?'secondary':'primary'),
+          btn('See host settings',function(){ peek=true; render(); },'ghost')])]));
       return;
     }
     var max=Math.max(1,Math.min(ps.length-2,4));
@@ -2244,24 +2257,21 @@
       p.onclick=function(){ set({categories:on?s.categories.filter(function(x){return x!==c;}):s.categories.concat(c)}); };
       return p;
     }));
-    var guide=host?el('div','card',null,[el('div','group-title','Host guide')].concat([el('ol','guide',null,[
-      'Share the room code or invite link (3 to 10 players).','Imposters: pick how many, or Chaos for a secret 1 or 2.','Clues: choose what imposters get to see.','Voting: matters only with 2+ imposters.','Categories: pick at least one.','Start when everyone is ready.',
-      'In a round: “Skip waiting” moves on, “Open voting” ends the talk, “End voting now” counts early.','The ✕ next to a player removes them.'].map(function(t){ return el('li',null,t); }))])):null;
     var search=el('input','name-input cat-search'); search.placeholder='Search categories'; search.id='lobby-search'; search.value=catQ; search.oninput=function(){ catQ=search.value; filterGrid(grid,catQ); }; filterGrid(grid,catQ); grid.onscroll=function(){ catTop=grid.scrollTop; };
-    var left=el('div','col',null,[guide,el('div','code',S.code), el('p','subtitle','Friends enter this code to join.'),
+    var left=el('div','col',null,[el('div','code',S.code), el('p','subtitle','Friends enter this code to join.'),
       btn('Share invite link',invite,'secondary'),
       group('Players '+ps.length+'/10',players)]), right=el('div','col',null,[
       host?el('p','subtitle','You control the settings below.'):el('div','locked','View only. Only the host can change these settings.'),
       group('Imposters',[
         el('div','set-row',null,[el('div','t1',s.chaos?'Secretly 1 or 2':'How many'),s.chaos?null:el('div','stepper',null,[step('−',-1,s.imposters<=1),el('b',null,Math.min(s.imposters,max)),step('+',1,s.imposters>=max)])]),
-        toggle('chaos','Chaos mode',ps.length<4?'Needs 4+ players.':'Nobody knows the number.'),
-        toggle('chat','Imposter chat','With 2 or more imposters, they see each other and can chat.'),
-        toggle('troll','Troll Mode','Rarely, something very strange happens.')]),
-      group('Voting with 2+ imposters',[choice('voteStyle',[['Vote several at once','all'],['One per vote','one']]),el('div','t2','If imposters remain (roles never change)'),choice('nextWord',[['Same word','same'],['New word','new']])]),
-      group('Anti-cheat',[toggle('anticheat','Watch for leaving','Everyone sees who left the game mid-round.')]),
-      group('Clues',[toggle('catHint','Category','Imposters see the category.'),toggle('wordHint','Word clue','Imposters get a vague description, where written.')]),
-      group('Round',[toggle('showVotes','Show live votes','Off keeps votes hidden until the end.'),toggle('person','Describe a player','Some rounds are about someone here.')]),
-      group('Categories ('+s.categories.length+')',[
+        toggle('chaos','Chaos mode',ps.length<4?'Secretly picks 1 or 2 imposters. Needs 4+ players.':'Secretly picks 1 or 2 imposters. Nobody knows which.'),
+        toggle('chat','Imposter chat','With 2 or more imposters, they see each other and can message privately.'),
+        toggle('troll','Troll Mode','A rare surprise: everyone is the imposter and nobody gets the word.')]),
+      group('Voting with 2+ imposters',[el('div','t2','Several at once: pick all suspects in one vote. One per vote: remove one, then keep playing.'),choice('voteStyle',[['Vote several at once','all'],['One per vote','one']]),el('div','t2','If imposters remain, keep the same word or deal a new one. Roles never change.'),choice('nextWord',[['Same word','same'],['New word','new']])]),
+      group('Anti-cheat',[toggle('anticheat','Watch for leaving','Shows everyone who switched away from the game mid-round.')]),
+      group('Clues',[toggle('catHint','Category','Tells imposters which category the word is from.'),toggle('wordHint','Word clue','Gives imposters a vague hint about the word.')]),
+      group('Round',[toggle('showVotes','Show live votes','Shows vote counts while people vote. Off hides them until the end.'),toggle('person','Describe a player','Some rounds, the secret is a player in this room instead of a word.')]),
+      group('Categories ('+s.categories.length+')',[el('div','t2','The secret word comes from the ones you pick.'),
         search, host?el('div','cat-actions',null,[btn('Select all',function(){ set({categories:cats}); },'ghost'),btn('Clear',function(){ set({categories:[]}); },'ghost')]):null, grid])]);
     if(!host){
       [].forEach.call(right.querySelectorAll('.card'),function(c){ c.classList.add('viewonly'); c.inert=true; });
