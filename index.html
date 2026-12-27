@@ -716,6 +716,8 @@
   .rolecard b{font-size:34px;overflow-wrap:anywhere;} .rolecard small{color:#a1a1aa;text-transform:uppercase;font-weight:800;} .rolecard .btn{width:100%;}
   .rolecard .tagline{border:1px solid #52525b;border-radius:20px;padding:2px 12px;}
   #screen-online.light .badword{border:2px dashed #71717a;}
+  #screen-online button.btn.menu-btn{display:flex;flex-direction:row;align-items:center;align-self:flex-end;width:auto!important;min-height:36px;height:36px;margin:0 0 6px auto;padding:0 12px;font-size:13px;border-radius:10px;}
+  #screen-online .menu-btn .ic{width:16px;height:16px;flex:none;margin:0 6px 0 0;}
 </style>
 </head>
 <body>
@@ -999,7 +1001,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 3.2</b><div class="li"><span class="tag new">New</span>Screen stays awake during online rounds</div><div class="li"><span class="tag">Better</span>Steadier room screens</div><div class="li"><span class="tag">Changed</span>Voice chat removed</div></div><div class="rel"><b>Version 3.1</b><div class="li"><span class="tag">Better</span>Revamped voting screen and custom icons</div><div class="li"><span class="tag">Fixed</span>Scoreboard names show correctly</div></div><div class="rel"><b>Version 3.0</b><div class="li"><span class="tag">Better</span>New role card</div><div class="li"><span class="tag">Changed</span>Bad word button is on screen again</div><div class="li"><span class="tag">Fixed</span>Only imposters see “I know the word”</div></div><div class="rel"><b>Version 2.8</b><div class="li"><span class="tag">Better</span>New discussion, voting and results screens</div><div class="li"><span class="tag">Better</span>New scoreboard</div><div class="li"><span class="tag">Changed</span>Host controls are in one menu</div></div><div class="rel"><b>Version 2.7</b><div class="li"><span class="tag new">New</span>Everyone can vote to change a bad word</div><div class="li"><span class="tag new">New</span>Report and unban</div><div class="li"><span class="tag">Better</span>Safer public rooms</div><div class="li"><span class="tag">Fixed</span>Disconnected players no longer stall votes</div></div><div class="rel"><b>Version 2.6</b><div class="li"><span class="tag new">New</span>Player status: online, away, disconnected</div><div class="li"><span class="tag new">New</span>Hosts can ban, even mid-game</div><div class="li"><span class="tag">Fixed</span>Nobody can take your seat by copying your name</div></div><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
+    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 3.3</b><div class="li"><span class="tag">Fixed</span>Results screen and oversized menu button</div></div><div class="rel"><b>Version 3.2</b><div class="li"><span class="tag new">New</span>Screen stays awake during online rounds</div><div class="li"><span class="tag">Better</span>Steadier room screens</div><div class="li"><span class="tag">Changed</span>Voice chat removed</div></div><div class="rel"><b>Version 3.1</b><div class="li"><span class="tag">Better</span>Revamped voting screen and custom icons</div><div class="li"><span class="tag">Fixed</span>Scoreboard names show correctly</div></div><div class="rel"><b>Version 3.0</b><div class="li"><span class="tag">Better</span>New role card</div><div class="li"><span class="tag">Changed</span>Bad word button is on screen again</div><div class="li"><span class="tag">Fixed</span>Only imposters see “I know the word”</div></div><div class="rel"><b>Version 2.8</b><div class="li"><span class="tag">Better</span>New discussion, voting and results screens</div><div class="li"><span class="tag">Better</span>New scoreboard</div><div class="li"><span class="tag">Changed</span>Host controls are in one menu</div></div><div class="rel"><b>Version 2.7</b><div class="li"><span class="tag new">New</span>Everyone can vote to change a bad word</div><div class="li"><span class="tag new">New</span>Report and unban</div><div class="li"><span class="tag">Better</span>Safer public rooms</div><div class="li"><span class="tag">Fixed</span>Disconnected players no longer stall votes</div></div><div class="rel"><b>Version 2.6</b><div class="li"><span class="tag new">New</span>Player status: online, away, disconnected</div><div class="li"><span class="tag new">New</span>Hosts can ban, even mid-game</div><div class="li"><span class="tag">Fixed</span>Nobody can take your seat by copying your name</div></div><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -2395,7 +2397,7 @@
       return;
     }
     ({lobby:lobby,play:play,talk:play,vote:play,result:result})[S.phase]();
-    var mb=lead(btn(S.me===S.host?'Host menu':'Menu',showMenu,'ghost'),'menu'); mb.classList.add('menu-btn'); add(mb); mb.parentNode.insertBefore(mb,mb.parentNode.firstChild);
+    var mb=withIcon(btn(S.me===S.host?'Host menu':'Menu',showMenu,'ghost'),'menu'); mb.classList.add('menu-btn'); add(mb); mb.parentNode.insertBefore(mb,mb.parentNode.firstChild);
     if(typing&&document.getElementById('chat-in')) document.getElementById('chat-in').focus();
     if(searching&&document.getElementById('lobby-search')) document.getElementById('lobby-search').focus();
     if(!S||S.phase!=='lobby') peek=false;
@@ -2523,14 +2525,14 @@
   function ic(n,cls){ var UI={lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',menu:'M4 7h16M4 12h16M4 17h16',check:'M4 12l5 5L20 6',mask:'M3 7q9-4 18 0-1 11-9 11T3 7zM7 11h3M14 11h3',
     card:'M6 3h12v18H6zM12 8l3 4-3 4-3-4z',
     crown:'M3 18L4 7l5 5 3-7 3 7 5-5 1 11z'}; var e=el('span','ic '+(cls||'')); e.setAttribute('aria-hidden','true'); e.innerHTML='<svg viewBox="0 0 24 24"><path d="'+UI[n]+'"/></svg>'; return e; }
-  function lead(node,n){ node.insertBefore(ic(n),node.firstChild); return node; }
+  function withIcon(node,n){ node.insertBefore(ic(n),node.firstChild); return node; }
   function rolePanel(){
     var r=S.role, me=S.players.find(function(p){return p.id===S.me;}), out=me&&me.out, show=!hideRole||out;
     var box=el('div','rolecard'+(show?' open '+r.type:''));
     if(out) box.appendChild(el('small',null,'You’re out. Keep it to yourself.'));
     if(show){
       box.appendChild(el('small',null,r.type==='civilian'?'Your word':'Your role'));
-      box.appendChild(r.type==='imposter'?lead(el('b',null,'Imposter'),'mask'):el('b',null,r.type==='target'?'It’s you!':r.word));
+      box.appendChild(r.type==='imposter'?withIcon(el('b',null,'Imposter'),'mask'):el('b',null,r.type==='target'?'It’s you!':r.word));
       if(r.category) box.appendChild(el('span','tagline',r.category));
       if(r.hint) box.appendChild(el('span',null,'Clue: '+r.hint));
     } else { box.appendChild(ic('card','big')); box.appendChild(el('small',null,'Your card is hidden')); }
@@ -2622,7 +2624,7 @@
     box.appendChild(btn('Close',closeOverlay,'primary'));
   }
   function strip(list,done){
-    return el('div','strip',null,list.map(function(p){ var on=done(p); return el('div','who'+(on?' done':''),null,[face(p),on?lead(el('small',null,p.id===S.me?'You':p.name),'check'):el('small',null,p.id===S.me?'You':p.name)]); }));
+    return el('div','strip',null,list.map(function(p){ var on=done(p); return el('div','who'+(on?' done':''),null,[face(p),on?withIcon(el('small',null,p.id===S.me?'You':p.name),'check'):el('small',null,p.id===S.me?'You':p.name)]); }));
   }
   function hero(k,t,sub){ return el('div','hero',null,[el('small',null,k),el('b',null,t),sub?el('span',null,sub):null]); }
   function changeBanner(){
@@ -2674,7 +2676,7 @@
       el('div','card',null,[el('div','group-title',r.troll?'Everyone was the imposter':'The imposters were'),strip(imps.map(function(p){return byName(p.name);}),function(){return false;})]),
       el('div','card',null,[el('div','group-title','Votes')].concat(r.players.slice().sort(function(a,b){return b.votes-a.votes;}).map(function(p){
         var bar=el('div','meter',null,[el('span')]); bar.firstChild.style.width=(top?100*p.votes/top:0)+'%';
-        return el('div','vote-row',null,[el('div','set-row',null,[p.imposter?lead(el('b',null,p.name),'mask'):el('b',null,p.name),el('span',null,String(p.votes))]),bar,p.by?el('small',null,'Voted by '+p.by.join(', ')):null]);
+        return el('div','vote-row',null,[el('div','set-row',null,[p.imposter?withIcon(el('b',null,p.name),'mask'):el('b',null,p.name),el('span',null,String(p.votes))]),bar,p.by?el('small',null,'Voted by '+p.by.join(', ')):null]);
       }))),
       btn('Replay reveal',function(){ showReveal(onlineReveal(r)); },'ghost'),
       btn('Report a bad clue',function(){ var b=this; b.disabled=true; rpc('report_clue',{p_token:token}).then(function(){ showToast('Clue reported, thanks'); },function(e){ b.disabled=false; showToast(e.message); }); },'ghost'),leftList(r.players)]);
@@ -2727,7 +2729,7 @@
   document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
 
   // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
-  var VERSION='3.2', updating=false;
+  var VERSION='3.3', updating=false;
   function checkUpdate(){
     if(updating||document.hidden) return;
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
