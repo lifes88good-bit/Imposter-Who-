@@ -801,6 +801,7 @@
         <div style="font-weight:900; font-size:16px; margin-top:8px;">Ready to reveal the answer?</div>
         <div style="font-size:12.5px; color:var(--sub); margin-top:6px;">Only tap this after everyone has voted.</div>
         <button class="btn btn-primary" id="btn-vote" style="margin-top:14px;">VOTE ON THIS PHONE</button>
+        <button class="btn btn-danger btn-sm" id="btn-guess">Imposter: guess the word</button>
         <button class="btn btn-ghost btn-sm" id="btn-reveal-answer">Skip voting, just reveal</button>
       </div>
 
@@ -928,6 +929,11 @@
       <div class="htp-text">If Describe a Player is on, some rounds will secretly pick a real player from your group instead of a word. Everyone but the imposter(s) describes that person — no saying their name!</div>
     </div>
 
+    <div class="htp-step">
+      <div class="htp-num">8</div>
+      <div class="htp-text">An imposter who works out the word can guess it, once. Right means imposters win. Wrong reveals them and civilians win. Online, tap Show my role to find the button.</div>
+    </div>
+
     <div class="modal-close-row">
       <button class="btn btn-secondary" id="btn-close-htp">Close</button>
     </div>
@@ -938,7 +944,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <b>New</b><ul><li>Public notes during online rounds</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
+    <b>New</b><ul><li>Imposters can guess the word to win</li><li>Vaguer online hints</li><li>Public notes during online rounds</li><li>Vote results pop up, with your new word</li><li>See who everyone is waiting for</li><li>Quick app checks no longer count as cheating</li><li>Voting opens when most players ask for it</li><li>The host can hand over hosting</li></ul>
     <b>Fixes</b><ul><li>Your role stays hidden until you tap to show it</li><li>Quit button on the discussion screen</li><li>Pass-the-phone votes survive a reload</li></ul>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
@@ -949,6 +955,7 @@
     <div class="modal-handle"></div>
     <div class="modal-title">Public notes</div>
     <div class="notes-log" id="note-log"></div>
+    <div class="chips" id="note-names" style="margin-top:12px"></div>
     <input class="name-input" id="note-in" maxlength="120" placeholder="e.g. Sam said it is round" style="width:100%;margin:12px 0 8px">
     <button class="btn btn-primary" id="btn-note-send">Add note</button>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-note-close">Close</button></div>
@@ -1221,7 +1228,7 @@
       optRow(box,'If imposters remain','Roles never change.',nextWord,[['Same word','same'],['New word','new']],function(v){ nextWord = v; save(); });
     }
     optRow(box,'Troll Mode','Rarely, something very strange happens.',trollOn,onoff,function(v){ trollOn = v; save(); });
-    optRow(box,'Anti-cheat','Shows when the game was left mid-round.',antiOn,onoff,function(v){ antiOn = v; save(); });
+    optRow(box,'Anti-cheat','Shows when the game was left for more than 20 seconds.',antiOn,onoff,function(v){ antiOn = v; save(); });
   }
 
   function showToast(msg){
@@ -1409,7 +1416,10 @@
     }
     function finale(){
       body.textContent = '';
-      if (d.note) title('Round over early', d.note);
+      if (d.note){
+        title('Round over', d.note);
+        if (d.winner === 'civilians' || d.winner === 'imposters') body.appendChild(el('div','ov-big', d.winner === 'civilians' ? 'Civilians win!' : 'Imposters win!'));
+      }
       else if (d.troll) title('Troll round!', 'Everyone was the imposter');
       else {
         title(imps.length === 1 ? 'The imposter was' : 'The imposters were', imps.map(function(p){ return p.name; }).join(' & ') || 'Nobody');
@@ -1973,6 +1983,25 @@
   }
 
   var lastReveal = null;
+  function normWord(x){ return String(x).toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]/g, ''); }
+  function passGuess(){
+    var box = openOverlay('Guess the word');
+    box.appendChild(el('div','ov-big','Who is guessing?'));
+    box.appendChild(el('p','subtitle','Only for an imposter. A wrong guess ends the game.'));
+    aliveList().forEach(function(i){
+      box.appendChild(btn(pname(i), function(){
+        if (!game.imposters[i]){ closeOverlay(); return showToast('Only an imposter can guess'); }
+        askGuess(function(word){
+          var g = normWord(word), a = normWord(game.word);
+          var hit = [a, a+'s', a+'es'].indexOf(g) > -1 || a === g+'s' || a === g+'es';
+          revealAnswer(null, game.troll ? 'troll' : hit ? 'imposters' : 'civilians', null,
+            pname(i) + (hit ? ' guessed the word!' : ' guessed "' + word + '" and was wrong'));
+        });
+      }));
+    });
+    box.appendChild(btn('Cancel', closeOverlay, 'ghost'));
+  }
+  document.getElementById('btn-guess').addEventListener('click', passGuess);
   document.getElementById('btn-vote').addEventListener('click', passVote);
   document.getElementById('btn-replay').addEventListener('click', function(){ if (lastReveal) showReveal(lastReveal); });
   btnRevealAnswer.addEventListener('click', function(){ revealAnswer(null); });
@@ -2025,9 +2054,9 @@
     wordRevealCard.style.display = 'block';
     postAnswerActions.style.display = 'block';
   }
-  function revealAnswer(votes, winner, accused){
+  function revealAnswer(votes, winner, accused, note){
     delete game.ballot;
-    var d = { players: tallyList(votes), word: game.word, voted: !!votes, winner: winner, accused: accused, troll: game.troll,
+    var d = { players: tallyList(votes), note: note, word: game.word, voted: !!votes, winner: winner, accused: accused, troll: game.troll,
       category: game.isPersonRound ? 'Special Round: Describe a Player' : 'Category: ' + game.category };
     game.done = lastReveal = d;
     showAnswer(d);
@@ -2047,11 +2076,13 @@
   // ---------- Tab-switch / peek warning ----------
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){
-      wasHidden = true;
+      wasHidden = Date.now();
       onHoldEnd();
-      if (antiOn && game && !game.done && (currentScreen === 'reveal' || currentScreen === 'discuss')){ game.leaves = (game.leaves || 0) + 1; saveLocal(); }
     } else if (wasHidden){
+      var long = Date.now() - wasHidden > 20000; // a quick look at a call or text is fine
       wasHidden = false;
+      if (!long) return;
+      if (antiOn && game && !game.done && (currentScreen === 'reveal' || currentScreen === 'discuss')){ game.leaves = (game.leaves || 0) + 1; saveLocal(); }
       if (game && currentScreen === 'discuss') document.getElementById('left-note').textContent = antiOn && game.leaves ? 'The app was left ' + game.leaves + '× during this round.' : '';
       if (currentScreen === 'reveal'){
         peekWarnOverlay.classList.add('show');
@@ -2098,7 +2129,7 @@
   // ---------- Online mode ----------
   var API='https://eoybilsdojjpanozxifo.supabase.co/rest/v1/rpc/', KEY='sb_publishable_CgpUP_HEZ-mkjeWe0pPVIQ_RVMacqWB';
   var token=sessionStorage.getItem('iw'), S=null, last='', theme=CARD_THEMES[0];
-  var peek=false, catQ='', catTop=0, picks=[], noteDraft='', wasAway=false, talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
+  var AWAY_GRACE=20000, peek=false, catQ='', catTop=0, picks=[], noteDraft='', wasAway=false, talkEnd=0, animateNext=true, seenIds={}, gone=null, fresh=false, joinCode=null, holding=false, hideRole=false, draft='';
   var modalNotes=document.getElementById('modal-notes'), noteIn=document.getElementById('note-in'), olScreen=document.getElementById('screen-online'), ol=document.getElementById('ol');
   screens.mode=document.getElementById('screen-mode'); screens.online=olScreen;
   async function rpc(fn,body){
@@ -2154,9 +2185,26 @@
       if(s.phase!=='result') closeOverlay();
       animateNext=true;
     }
-    var showNow=fresh;
+    var showNow=fresh, nextRound=!!S&&s.phase==='talk'&&s.round>S.round&&!!s.last;
     S=s; last=j; render(); paintNotes();
+    if(nextRound) showNextRound();
     if(showNow) showReveal(onlineReveal(s.result));
+  }
+  function showNextRound(){
+    var box=openOverlay('Vote result'), me=S.players.find(function(p){return p.id===S.me;});
+    box.appendChild(el('div','ov-kicker',S.last.newWord?'New word!':'The game goes on'));
+    box.appendChild(el('div','ov-big',S.last.out.map(function(p){return p.name;}).join(' & ')||'No one is out'));
+    box.appendChild(el('p','subtitle',lastText(S.last)+(S.last.newWord?' The word has changed. Roles stay the same.':' Same word, same roles.')));
+    if(S.last.newWord&&S.role){
+      var card=holdCard_(); card.style.flex='none'; card.style.color='#0a0a0a';
+      box.appendChild(card);
+    }
+    box.appendChild(btn(S.last.newWord&&!me.out?'Got my new word':'Continue',closeOverlay,'primary'));
+    sfxAnswer(); vibrate([40,40,40]);
+  }
+  function waitingFor(list){
+    var names=list.map(function(p){return p.id===S.me?'you':p.name;});
+    return names.length?el('p','reveal-warn','Waiting for: '+names.join(', ')):null;
   }
   function onlineReveal(r){
     var d={players:r.players,word:r.word,category:r.category,note:r.note,voted:true,troll:r.troll,winner:r.v2?r.winner:null};
@@ -2166,8 +2214,8 @@
   function inRound(){ return !!S&&['play','talk','vote'].indexOf(S.phase)>-1; }
   document.addEventListener('visibilitychange',function(){
     if(!inRound()||S.settings.anticheat===false) return;
-    if(document.hidden){ wasAway=true; holding=false; if(keyShow) keyShow(false); }
-    else if(wasAway){ wasAway=false; hideRole=true; render(); rpc('act',{p_token:token,p_action:'away',p_data:{}}).then(function(){ ping(); return sync(); }).catch(function(){}); }
+    if(document.hidden){ wasAway=Date.now(); holding=false; if(keyShow) keyShow(false); }
+    else if(wasAway){ var long=Date.now()-wasAway>AWAY_GRACE; wasAway=false; hideRole=true; render(); if(long) rpc('act',{p_token:token,p_action:'away',p_data:{}}).then(function(){ ping(); return sync(); }).catch(function(){}); }
   });
   function leftList(ps){
     var l=ps.filter(function(p){ return p.leaves; });
@@ -2287,7 +2335,7 @@
         toggle('chat','Imposter chat','With 2 or more imposters, they see each other and can message privately.'),
         toggle('troll','Troll Mode','A rare surprise: everyone is the imposter and nobody gets the word.')]),
       group('Voting with 2+ imposters',[el('div','t2','Several at once: pick all suspects in one vote. One per vote: remove one, then keep playing.'),choice('voteStyle',[['Vote several at once','all'],['One per vote','one']]),el('div','t2','If imposters remain, keep the same word or deal a new one. Roles never change.'),choice('nextWord',[['Same word','same'],['New word','new']])]),
-      group('Anti-cheat',[toggle('anticheat','Watch for leaving','Shows everyone who switched away from the game mid-round.')]),
+      group('Anti-cheat',[toggle('anticheat','Watch for leaving','Shows everyone who was away for more than 20 seconds mid-round.')]),
       group('Clues',[toggle('catHint','Category','Tells imposters which category the word is from.'),toggle('wordHint','Word clue','Gives imposters a vague hint about the word.')]),
       group('Round',[toggle('showVotes','Show live votes','Shows vote counts while people vote. Off hides them until the end.'),toggle('person','Describe a player','Some rounds, the secret is a player in this room instead of a word.')]),
       group('Categories ('+s.categories.length+')',[el('div','t2','The secret word comes from the ones you pick.'),
@@ -2340,15 +2388,19 @@
   document.addEventListener('keydown',function(e){ spaceHold(e,true); });
   document.addEventListener('keyup',function(e){ spaceHold(e,false); });
   function rolePanel(){
-    var r=S.role, box=el('div','card');
-    if(!hideRole){
+    var r=S.role, box=el('div','card'), out=S.players.some(function(p){return p.id===S.me&&p.out;});
+    if(out) box.appendChild(el('div','leftnote','You’re out. Watch, but keep it to yourself.'));
+    if(!hideRole||out){
       box.appendChild(el('div','label2',r.type==='civilian'?'Your word':'Your role'));
       box.appendChild(el('div','role-word',r.type==='imposter'?'Imposter':r.type==='target'?'It’s you!':r.word));
       if(r.category) box.appendChild(el('div',null,r.category));
       if(r.hint) box.appendChild(el('div',null,'Clue: '+r.hint));
     }
+    var mine=S.players.find(function(p){return p.id===S.me;});
+    if(!hideRole&&!out&&r.type==='imposter'&&mine&&(S.phase==='talk'||S.phase==='vote'))
+      box.appendChild(btn('I know the word',function(){ askGuess(function(word){ act('guess',{word:word}); }); },'danger'));
     box.style.textAlign='center';
-    box.appendChild(btn(hideRole?'Show my role':'Hide',function(){ hideRole=!hideRole; render(); },'ghost'));
+    if(!out) box.appendChild(btn(hideRole?'Show my role':'Hide',function(){ hideRole=!hideRole; render(); },'ghost'));
     return box;
   }
   function chat(){
@@ -2360,6 +2412,16 @@
     i.onkeydown=function(e){ if(e.key==='Enter') send(); };
     setTimeout(function(){ log.scrollTop=log.scrollHeight; });
     return el('div','card',null,[el('div','group-title','Imposter chat'),el('div',null,'Imposters: '+S.mates.join(', ')),log,i,btn('Send',send)]);
+  }
+  function askGuess(done){
+    var box=openOverlay('Guess the word');
+    box.appendChild(el('div','ov-big','Guess the word'));
+    box.appendChild(el('p','subtitle','One chance. Right: imposters win. Wrong: your role is revealed and civilians win.'));
+    var i=el('input','name-input'); i.placeholder='Type the word'; i.maxLength=40; i.style.flex='none';
+    function go(){ var w=i.value.trim(); if(!w) return showToast('Type your guess first'); closeOverlay(); done(w); }
+    i.onkeydown=function(e){ if(e.key==='Enter') go(); };
+    box.appendChild(i); box.appendChild(btn('Lock in my guess',go,'primary')); box.appendChild(btn('Cancel',closeOverlay,'ghost'));
+    i.focus();
   }
   function transferHost(){
     var box=openOverlay('Transfer host');
@@ -2380,7 +2442,12 @@
     noteRows().forEach(function(n){ log.appendChild(n); });
   }
   function openNotes(){
-    openModal(modalNotes); paintNotes(); noteIn.value=noteDraft; noteIn.focus();
+    openModal(modalNotes); paintNotes(); noteIn.value=noteDraft;
+    var chips=document.getElementById('note-names'); chips.textContent='';
+    S.players.filter(function(p){return !p.out;}).forEach(function(p){
+      var b=el('button','chip',p.name); b.onclick=function(){ noteDraft=noteIn.value=(p.name+': ').slice(0,120); noteIn.focus(); }; chips.appendChild(b);
+    });
+    noteIn.focus();
     var log=document.getElementById('note-log'); log.scrollTop=log.scrollHeight;
   }
   function sendNote(){
@@ -2403,6 +2470,7 @@
       add(holdCard_(),el('p','kbd-hint','Hold the card with your mouse, or hold the Space bar'),
         btn(me.saw?'Waiting for the others':'I’ve seen my card',function(){ act('seen'); },'primary',me.saw),
         el('p','reveal-warn',ps.filter(function(p){return p.saw;}).length+' of '+ps.length+' have seen their card'),
+        waitingFor(ps.filter(function(p){return !p.saw;})),
         host?btn('Skip waiting',function(){ act('force_talk'); },'ghost'):null);
     } else if(S.phase==='talk'){
       var first=ps.find(function(p){return p.id===S.starter;})||ps[0];
@@ -2427,6 +2495,7 @@
         b.setAttribute('aria-pressed',chosen); b.disabled=me.out;
         b.onclick=function(){ var n=sel.slice(), k=n.indexOf(p.id); if(k>-1) n.splice(k,1); else { n.push(p.id); if(n.length>max) n.shift(); } picks=n; render(); }; return b;
       }));
+      add(waitingFor(alive.filter(function(p){return !p.voted;})));
       add(rolePanel(),el('h2',null,max>1?'Pick up to '+max+' imposters':'Who is the imposter?'),me.out?el('div','locked','You were voted out, so you can’t vote.'):null,grid,bar,leftList(ps),
         el('p','reveal-warn',done+' of '+alive.length+' voted. You can change yours until the last vote.'),
         me.out?null:btn(mine.length?(changed?'Change vote':'Vote locked'):'Lock in vote',function(){ act('vote',{ids:sel}); },'primary',!changed),
@@ -2448,7 +2517,7 @@
     var left=el('div','col',null,[
       r.v2&&S.last&&!r.note?stage(0,'Voted out',S.last.out.map(function(p){return p.name;}).join(', ')||'Nobody'):stage(0,'Most votes'+(top?' ('+top+')':''),top?lead.map(function(p){return p.name;}).join(', '):'Nobody'),
       stage(0,'The imposters were',r.troll?'Everyone!':imps||'Nobody left',r.troll?'Troll round':null),
-      stage(0,r.note?'Round ended early':r.troll?'Nobody had the word':caught?'Civilians win':'Imposters win',r.word,r.note||r.category),
+      stage(0,r.note&&!r.winner?'Round ended early':r.troll?'Nobody had the word':caught?'Civilians win':'Imposters win',r.word,r.note||r.category),
       btn('Replay reveal',function(){ showReveal(onlineReveal(r)); },'ghost'), leftList(r.players)]);
     var right=el('div','col');
     r.players.slice().sort(function(a,b){return b.votes-a.votes;}).forEach(function(p){
