@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#09090b">
+<link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<meta name="description" content="Imposter Who: a party word game. Find the player who doesn’t know the secret word.">
+<script>(function(){var u=navigator.userAgent,o=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'';if(o)document.documentElement.setAttribute('data-os',o);})();</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <title>Imposter Who?</title>
@@ -684,6 +687,16 @@
   .photo-pick{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;}
   .steps{display:flex;gap:6px;justify-content:center;} .steps i{width:26px;height:5px;border-radius:4px;background:var(--border);} .steps i.on{background:var(--lime);}
   .practice{min-height:140px;touch-action:none;}
+  .rooms{flex-direction:column;max-height:45vh;overflow-y:auto;}
+  [data-os] body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;}
+  [data-os=ios] body,[data-os=ios] button,[data-os=ios] input{font-family:-apple-system,system-ui,sans-serif;}
+  [data-os=ios] .btn{border-radius:14px;min-height:50px;} [data-os=ios] .btn:active{opacity:.6;}
+  [data-os=ios] .card{border-radius:22px;}
+  [data-os=ios] .tabs{background:var(--card2);border-radius:12px;padding:3px;} [data-os=ios] .tabs .chip{border-radius:10px;border-color:transparent;}
+  [data-os=android] body,[data-os=android] button,[data-os=android] input{font-family:Roboto,system-ui,sans-serif;}
+  [data-os=android] .btn{border-radius:999px;min-height:52px;} [data-os=android] .btn:active{filter:brightness(1.2);}
+  [data-os=android] .card{border-radius:12px;}
+  [data-os=android] .tabs{gap:0;border-bottom:1px solid var(--border);} [data-os=android] .tabs .chip{border-radius:0;border-width:0 0 3px;background:none;color:var(--text);} [data-os=android] .tabs .chip.on{border-color:var(--lime);}
 </style>
 </head>
 <body>
@@ -966,7 +979,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
+    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -2362,7 +2375,8 @@
       submit(code,go);
       add(el('p','subtitle','Enter a room code to join.'),code,go,
         el('div','section-title','Or host a game'),
-        btn('Create room',function(){ joinCode=''; render(); }));
+        btn('Create room',function(){ joinCode=''; render(); }),
+        btn('Public rooms',showPublic,'ghost'));
       return;
     }
     var name=input('Your name',16,prefs.name);
@@ -2403,7 +2417,8 @@
     function group(t,kids){ return el('div','card',null,[el('div','group-title',t)].concat(kids)); }
     function choice(k,options){ return el('div','chips',null,options.map(function(o){ var b=el('button','chip'+(s[k]===o[1]?' on':''),o[0]); b.onclick=function(){ var c={}; c[k]=o[1]; set(c); }; return b; })); }
     add(el('div','tabs',null,['Players '+ps.length+'/10','Rules','Words '+s.categories.length].map(function(t,i){ var b=el('button','chip'+(lobbyTab===i?' on':''),t); b.onclick=function(){ lobbyTab=i; render(); }; return b; })));
-    if(lobbyTab===0) add(tiles,ps.length>1?btn('Transfer host',transferHost,'ghost'):null);
+    if(lobbyTab===0) add(btn(S.public?'Public room: anyone can join':'Private room: invite only',function(){
+        rpc('set_public',{p_token:token,p_public:!S.public}).then(function(){ ping(); return sync(); }).catch(function(e){ showToast(e.message); }); },'ghost'),tiles,ps.length>1?btn('Transfer host',transferHost,'ghost'):null);
     else if(lobbyTab===1) add(
       group('Imposters',[el('div','set-row',null,[el('div','t1',s.chaos?'Secretly 1 or 2':'How many'),s.chaos?null:el('div','stepper',null,[step('−',-1,num<=1),el('b',null,num),step('+',1,num>=max)])]),
         toggle('chaos','Chaos mode','Nobody knows how many. Needs 4+ players.'),toggle('chat','Imposter chat','Imposters can message privately.'),toggle('troll','Troll mode','Rarely, everyone is the imposter.')]),
@@ -2652,7 +2667,7 @@
   document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
 
   // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
-  var VERSION='2.3', updating=false;
+  var VERSION='2.4', updating=false;
   function checkUpdate(){
     if(updating||document.hidden) return;
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
@@ -2669,6 +2684,15 @@
   checkUpdate(); setInterval(checkUpdate,60000);
   document.addEventListener('visibilitychange',checkUpdate);
 
+  function showPublic(){
+    var box=openOverlay('Public rooms'), list=el('div','chips rooms');
+    function load(){ list.textContent='Loading…'; rpc('public_rooms').then(function(rooms){
+      list.textContent=''; if(!rooms.length) list.textContent='No public rooms right now. Create one!';
+      rooms.forEach(function(x){ list.appendChild(btn(x.host+'’s room · '+x.players+'/10 · '+(x.phase==='lobby'?'waiting':'playing'),function(){ location.href=location.pathname+'?room='+encodeURIComponent(x.code); })); });
+    },function(e){ list.textContent=e.message; }); }
+    box.appendChild(el('div','ov-big','Public rooms')); box.appendChild(list);
+    box.appendChild(btn('Refresh',load,'ghost')); box.appendChild(btn('Close',closeOverlay,'primary')); load();
+  }
   function goOnline(){ switchScreen('online'); render(); }
   document.getElementById('mode-online').onclick=goOnline;
   var passBtn=document.getElementById('mode-pass');
