@@ -626,10 +626,23 @@
   .reacts{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
   .floatie{position:fixed;bottom:30%;z-index:2500;pointer-events:none;background:#fff;color:#111;border-radius:20px;padding:6px 12px;font-weight:700;animation:floatup 2.4s ease-out forwards;}
   @keyframes floatup{to{transform:translateY(-140px);opacity:0;}}
-  .rc-open{position:fixed;left:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:60;}
-  .rc-panel{position:fixed;left:8px;right:8px;bottom:8px;max-width:380px;z-index:70;background:#fff;color:#111;border:2px solid #111;border-radius:16px;padding:10px;}
+  .rc-open{position:fixed;right:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--card2);color:var(--text);border:1px solid var(--lime);border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.45);}
+  .rc-open.hot{background:var(--lime);color:#09090b;}
+  .rc-panel{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;z-index:70;display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--text);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6);}
   .rc-panel[hidden]{display:none;}
-  .rc-list{height:35vh;overflow-y:auto;margin-bottom:8px;overflow-wrap:anywhere;}
+  .rc-head,.rc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .rc-x{background:none;border:0;color:var(--sub);font-size:18px;padding:6px 10px;}
+  .rc-list{height:38vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;}
+  .rc-msg{align-self:flex-start;max-width:80%;background:var(--card2);border-radius:16px 16px 16px 4px;padding:8px 12px;}
+  .rc-msg small{display:block;color:var(--lime);font-weight:800;}
+  .rc-msg.mine{align-self:flex-end;background:var(--lime);color:#09090b;border-radius:16px 16px 4px 16px;}
+  .rc-empty{margin:auto;color:var(--sub);}
+  .rc-quick{display:flex;gap:6px;overflow-x:auto;}
+  .rc-q{flex:none;background:var(--card2);color:var(--text);border:0;border-radius:999px;padding:8px 12px;}
+  .rc-input{flex:1;min-width:0;background:var(--card2);color:var(--text);border:0;border-radius:999px;padding:12px 16px;font-size:16px;}
+  .rc-send{background:var(--lime);color:#09090b;border:0;border-radius:999px;padding:12px 18px;font-weight:800;}
+  .hold-card[style*="--card-mix"],.hold-card.revealed[style*="--card-mix"]{background:var(--card-mix)!important;}
+  .hold-card[style*="--card-mix"]::before{display:none;}
   .joinreq,.notice,.tipcard{animation:rise .4s ease both;}
   .chip:active,.vcard:active,.mode:active,.codechip:active,.roomcode:active{transform:scale(.95);} .chip,.vcard,.codechip,.roomcode{transition:transform .12s ease,border-color .2s ease,background .2s ease;}
   .modal-sheet{animation:slideUp .3s cubic-bezier(.2,.9,.3,1.15);}
@@ -1067,7 +1080,7 @@
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">What’s New</div>
-    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 4.2</b><div class="li"><span class="tag new">New</span>Short descriptions for harder words, shown to civilians</div></div><div class="rel"><b>Version 4.1</b><div class="li"><span class="tag new">New</span>Fresh clues for Landmarks, Beach Day, Brands and Garden, with three per word</div></div><div class="rel"><b>Version 4.0</b><div class="li"><span class="tag new">New</span>Room chat, emoji reactions, extra time, and more points for imposters who survive or guess the word</div></div><div class="rel"><b>Version 3.9</b><div class="li"><span class="tag new">New</span>Voting countdown, +10 seconds, vote to skip the intro, and new host options for voting time and leaving</div></div><div class="rel"><b>Version 3.8</b><div class="li"><span class="tag new">New</span>Turn timer, 15 seconds by default</div><div class="li"><span class="tag new">New</span>Up next, and Enter to finish your turn on PC</div><div class="li"><span class="tag new">New</span>More animations and a public notes tip</div><div class="li"><span class="tag">Changed</span>Bad word button only while looking at cards</div></div><div class="rel"><b>Version 3.7</b><div class="li"><span class="tag new">New</span>An animation picks who goes first</div><div class="li"><span class="tag new">New</span>Take turns with a Finished turn button</div><div class="li"><span class="tag new">New</span>After each round, choose more discussion or voting</div></div><div class="rel"><b>Version 3.6</b><div class="li"><span class="tag new">New</span>Dark mode, on by default</div><div class="li"><span class="tag new">New</span>Leaving the game: a warning, then a block the host can lift</div><div class="li"><span class="tag">Better</span>New waiting room for members</div><div class="li"><span class="tag">Fixed</span>Names disappearing on selected vote cards</div></div><div class="rel"><b>Version 3.5</b><div class="li"><span class="tag new">New</span>Host can approve who joins</div><div class="li"><span class="tag new">New</span>Help when a connection drops</div><div class="li"><span class="tag">Better</span>Tidier desktop lobby and an icon for every category</div><div class="li"><span class="tag">Better</span>Tells you why you became host</div><div class="li"><span class="tag">Changed</span>You stay ready when rules change</div><div class="li"><span class="tag">Fixed</span>Menu button could not be clicked on desktop</div></div><div class="rel"><b>Version 3.4</b><div class="li"><span class="tag new">New</span>10 more categories</div><div class="li"><span class="tag new">New</span>Full-screen waiting room that shows the round</div><div class="li"><span class="tag new">New</span>Room code visible during the game</div><div class="li"><span class="tag">Better</span>Desktop layout uses the whole screen</div><div class="li"><span class="tag">Changed</span>Troll rounds are rarer</div><div class="li"><span class="tag">Fixed</span>Huge imposter icon, bad word button during voting, public notes</div></div><div class="rel"><b>Version 3.3</b><div class="li"><span class="tag">Fixed</span>Results screen and oversized menu button</div></div><div class="rel"><b>Version 3.2</b><div class="li"><span class="tag new">New</span>Screen stays awake during online rounds</div><div class="li"><span class="tag">Better</span>Steadier room screens</div><div class="li"><span class="tag">Changed</span>Voice chat removed</div></div><div class="rel"><b>Version 3.1</b><div class="li"><span class="tag">Better</span>Revamped voting screen and custom icons</div><div class="li"><span class="tag">Fixed</span>Scoreboard names show correctly</div></div><div class="rel"><b>Version 3.0</b><div class="li"><span class="tag">Better</span>New role card</div><div class="li"><span class="tag">Changed</span>Bad word button is on screen again</div><div class="li"><span class="tag">Fixed</span>Only imposters see “I know the word”</div></div><div class="rel"><b>Version 2.8</b><div class="li"><span class="tag">Better</span>New discussion, voting and results screens</div><div class="li"><span class="tag">Better</span>New scoreboard</div><div class="li"><span class="tag">Changed</span>Host controls are in one menu</div></div><div class="rel"><b>Version 2.7</b><div class="li"><span class="tag new">New</span>Everyone can vote to change a bad word</div><div class="li"><span class="tag new">New</span>Report and unban</div><div class="li"><span class="tag">Better</span>Safer public rooms</div><div class="li"><span class="tag">Fixed</span>Disconnected players no longer stall votes</div></div><div class="rel"><b>Version 2.6</b><div class="li"><span class="tag new">New</span>Player status: online, away, disconnected</div><div class="li"><span class="tag new">New</span>Hosts can ban, even mid-game</div><div class="li"><span class="tag">Fixed</span>Nobody can take your seat by copying your name</div></div><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
+    <div style="max-height:55vh;overflow-y:auto"><div class="rel"><b>Version 4.3</b><div class="li"><span class="tag new">New</span>Better chat with alerts, mixed card colours, and your hold-to-reveal card during discussion</div></div><div class="rel"><b>Version 4.2</b><div class="li"><span class="tag new">New</span>Short descriptions for harder words, shown to civilians</div></div><div class="rel"><b>Version 4.1</b><div class="li"><span class="tag new">New</span>Fresh clues for Landmarks, Beach Day, Brands and Garden, with three per word</div></div><div class="rel"><b>Version 4.0</b><div class="li"><span class="tag new">New</span>Room chat, emoji reactions, extra time, and more points for imposters who survive or guess the word</div></div><div class="rel"><b>Version 3.9</b><div class="li"><span class="tag new">New</span>Voting countdown, +10 seconds, vote to skip the intro, and new host options for voting time and leaving</div></div><div class="rel"><b>Version 3.8</b><div class="li"><span class="tag new">New</span>Turn timer, 15 seconds by default</div><div class="li"><span class="tag new">New</span>Up next, and Enter to finish your turn on PC</div><div class="li"><span class="tag new">New</span>More animations and a public notes tip</div><div class="li"><span class="tag">Changed</span>Bad word button only while looking at cards</div></div><div class="rel"><b>Version 3.7</b><div class="li"><span class="tag new">New</span>An animation picks who goes first</div><div class="li"><span class="tag new">New</span>Take turns with a Finished turn button</div><div class="li"><span class="tag new">New</span>After each round, choose more discussion or voting</div></div><div class="rel"><b>Version 3.6</b><div class="li"><span class="tag new">New</span>Dark mode, on by default</div><div class="li"><span class="tag new">New</span>Leaving the game: a warning, then a block the host can lift</div><div class="li"><span class="tag">Better</span>New waiting room for members</div><div class="li"><span class="tag">Fixed</span>Names disappearing on selected vote cards</div></div><div class="rel"><b>Version 3.5</b><div class="li"><span class="tag new">New</span>Host can approve who joins</div><div class="li"><span class="tag new">New</span>Help when a connection drops</div><div class="li"><span class="tag">Better</span>Tidier desktop lobby and an icon for every category</div><div class="li"><span class="tag">Better</span>Tells you why you became host</div><div class="li"><span class="tag">Changed</span>You stay ready when rules change</div><div class="li"><span class="tag">Fixed</span>Menu button could not be clicked on desktop</div></div><div class="rel"><b>Version 3.4</b><div class="li"><span class="tag new">New</span>10 more categories</div><div class="li"><span class="tag new">New</span>Full-screen waiting room that shows the round</div><div class="li"><span class="tag new">New</span>Room code visible during the game</div><div class="li"><span class="tag">Better</span>Desktop layout uses the whole screen</div><div class="li"><span class="tag">Changed</span>Troll rounds are rarer</div><div class="li"><span class="tag">Fixed</span>Huge imposter icon, bad word button during voting, public notes</div></div><div class="rel"><b>Version 3.3</b><div class="li"><span class="tag">Fixed</span>Results screen and oversized menu button</div></div><div class="rel"><b>Version 3.2</b><div class="li"><span class="tag new">New</span>Screen stays awake during online rounds</div><div class="li"><span class="tag">Better</span>Steadier room screens</div><div class="li"><span class="tag">Changed</span>Voice chat removed</div></div><div class="rel"><b>Version 3.1</b><div class="li"><span class="tag">Better</span>Revamped voting screen and custom icons</div><div class="li"><span class="tag">Fixed</span>Scoreboard names show correctly</div></div><div class="rel"><b>Version 3.0</b><div class="li"><span class="tag">Better</span>New role card</div><div class="li"><span class="tag">Changed</span>Bad word button is on screen again</div><div class="li"><span class="tag">Fixed</span>Only imposters see “I know the word”</div></div><div class="rel"><b>Version 2.8</b><div class="li"><span class="tag">Better</span>New discussion, voting and results screens</div><div class="li"><span class="tag">Better</span>New scoreboard</div><div class="li"><span class="tag">Changed</span>Host controls are in one menu</div></div><div class="rel"><b>Version 2.7</b><div class="li"><span class="tag new">New</span>Everyone can vote to change a bad word</div><div class="li"><span class="tag new">New</span>Report and unban</div><div class="li"><span class="tag">Better</span>Safer public rooms</div><div class="li"><span class="tag">Fixed</span>Disconnected players no longer stall votes</div></div><div class="rel"><b>Version 2.6</b><div class="li"><span class="tag new">New</span>Player status: online, away, disconnected</div><div class="li"><span class="tag new">New</span>Hosts can ban, even mid-game</div><div class="li"><span class="tag">Fixed</span>Nobody can take your seat by copying your name</div></div><div class="rel"><b>Version 2.5</b><div class="li"><span class="tag">Better</span>Calmer update message, never mid-round</div><div class="li"><span class="tag">Changed</span>Choose public or private when creating a room</div><div class="li"><span class="tag">Fixed</span>Rejoin a private room with the same name</div></div><div class="rel"><b>Version 2.4</b><div class="li"><span class="tag new">New</span>Public rooms</div><div class="li"><span class="tag new">New</span>Game icon, add it to your home screen</div><div class="li"><span class="tag">Better</span>iPhone and Android layouts</div></div><div class="rel"><b>Version 2.3</b><div class="li"><span class="tag new">New</span>Upload your own profile picture</div><div class="li"><span class="tag">Better</span>Practice-round tutorial</div></div><div class="rel"><b>Version 2.2</b><div class="li"><span class="tag new">New</span>Profile pictures</div><div class="li"><span class="tag new">New</span>Cards you unlock by playing</div><div class="li"><span class="tag new">New</span>Join by QR code</div><div class="li"><span class="tag new">New</span>Join while a round is running</div><div class="li"><span class="tag better">Better</span>This update log</div></div><div class="rel"><b>Version 2.1</b><div class="li"><span class="tag better">Better</span>Host tabs and waiting room</div><div class="li"><span class="tag better">Better</span>Phone layout and category themes</div><div class="li"><span class="tag new">New</span>Report a bad clue</div><div class="li"><span class="tag changed">Changed</span>No accounts, just your name</div></div><div class="rel"><b>Version 2.0</b><div class="li"><span class="tag new">New</span>Room scoreboard and tutorial</div><div class="li"><span class="tag new">New</span>More words and categories</div><div class="li"><span class="tag fixed">Fixed</span>The guess box stays open</div></div></div>
     <div class="modal-close-row"><button class="btn btn-secondary" id="btn-close-news">Close</button></div>
   </div>
 </div>
@@ -1197,6 +1210,7 @@
   ];
   function applyRandomCardTheme(){
     var t = cardTheme();
+    holdCard.style.setProperty('--card-mix', t.mix);
     holdCard.style.setProperty('--card-hidden-a', t.hiddenA);
     holdCard.style.setProperty('--card-hidden-b', t.hiddenB);
     holdCard.style.setProperty('--card-revealed-a', t.revealedA);
@@ -1412,8 +1426,8 @@
     prefs[k] = v; try { localStorage.setItem('iw-prefs', JSON.stringify(prefs)); } catch(e){}
     applyPrefs(); renderPrefs(); sfxTap(); if(k==='dark'&&S) render();
   }
-  function cardTheme(){ var open = CARD_THEMES.filter(function(t){ return !t.need || rounds() >= t.need; });
-    return open.indexOf(CARD_THEMES[prefs.theme]) > -1 ? CARD_THEMES[prefs.theme] : open[Math.floor(Math.random() * open.length)]; }
+  function cardTheme(){ var c=['#ffd400','#3fb6ff','#ff7a91','#57d6a2','#ab84ff','#ff9838','#38c3ba','#d7ff5c'].sort(function(){ return Math.random()-0.5; }), base=CARD_THEMES[Math.floor(Math.random()*7)];
+    return Object.assign({mix:'linear-gradient('+Math.floor(Math.random()*360)+'deg,'+c[0]+','+c[1]+','+c[2]+')'},base); }
   var pics={};
   function myPhoto(){ return String(prefs.avatar).indexOf('data:image/jpeg')===0?prefs.avatar:''; }
   function face(p){
@@ -1444,7 +1458,7 @@
   }
   function rounds(){ try{ return +localStorage.getItem('iw-rounds')||0; }catch(e){ return 0; } }
   function addRound(){ var n=rounds()+1; try{ localStorage.setItem('iw-rounds',n); }catch(e){}
-    CARD_THEMES.forEach(function(t){ if(t.need===n) showToast('New card unlocked: '+t.name); }); }
+  }
   function renderPrefs(){
     var box = document.getElementById('prefs'); box.textContent = '';
     function pref(title, note, kids){ box.appendChild(el('div','pref',null,[el('b',null,title), note ? el('small',null,note) : null, el('div','chips',null,kids)])); }
@@ -1466,7 +1480,7 @@
     choose('Dark mode', 'Off gives the light card and voting screens.', 'dark', onoff);
     swatches('Accent colour','accent',[['Lime','#ccff00','#ccff00'],['Sky','#5ec8ff','#5ec8ff'],['Pink','#ff7a91','#ff7a91'],['Orange','#ffb066','#ffb066'],['Purple','#c3a6ff','#c3a6ff'],['Mint','#57d6a2','#57d6a2']]);
     choose('Text and button size', null, 'size', [['Small',0.9],['Normal',1],['Large',1.15],['Huge',1.3]]);
-    swatches('Card colour','theme',[['Random',-1,'conic-gradient(#ffd400,#ff7a91,#ab84ff,#3fb6ff,#57d6a2,#ffd400)']].concat(CARD_THEMES.map(function(t,i){ return ['Colour ' + (i+1), i, t.hiddenA]; })));
+
     choose('Animations', 'The end reveal keeps its suspense either way.', 'anim', onoff);
     choose('Confetti', null, 'confetti', onoff);
     choose('High contrast', null, 'contrast', onoff);
@@ -1619,7 +1633,7 @@
     var box=openOverlay('Who goes first'); ov.dataset.keep='intro';
     var kick=el('div','ov-kicker','Picking who goes first'), spin=el('div','spin',names[0]), list=el('div','order');
     box.appendChild(kick); box.appendChild(spin); box.appendChild(list);
-    if(S&&S.phase==='talk'){ var sk=btn('Vote to skip',function(){ sk.disabled=true; sk.textContent='Skip vote sent'; act('skip_intro'); },'ghost'); box.appendChild(sk); }
+
     function later(ms,fn){ ovTimers.push(setTimeout(fn,ms)); }
     function close(){ closeOverlay(); if(onDone) onDone(); }
     var still=!prefs.anim||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2460,7 +2474,7 @@
     if(!s||s.kicked){ pending=null; var why=s?'kicked':'lost'; forget(); gone=why; switchScreen('online'); return render(); }
     if(s&&!s.kicked&&!s.pending) turnEnd=s.turnLeft==null?0:Date.now()+s.turnLeft*1000;
     voteEnd=s.voteLeft==null?0:Date.now()+s.voteLeft*1000;
-    var j=JSON.stringify(s,function(k,v){ return k==='turnLeft'||k==='voteLeft'?undefined:k==='idle'?(v<8?0:v<20?1:v<30?2:v<60?3:4):v; }); if(j===last||(holding&&s.phase==='play')) return;
+    var j=JSON.stringify(s,function(k,v){ return k==='turnLeft'||k==='voteLeft'?undefined:k==='idle'?(v<8?0:v<20?1:v<30?2:v<60?3:4):v; }); if(j===last||(holding&&/^(play|talk|vote)$/.test(s.phase))) return;
     if(S&&(S.phase==='lobby'||S.phase==='result')&&s.phase==='play') loading();
     fresh=(!S||S.phase!=='result')&&s.phase==='result';
     if(!S||S.phase!==s.phase){
@@ -2481,11 +2495,11 @@
     var introDue=!!S&&(S.phase==='play'&&s.phase==='talk'||(s.phase==='talk'&&s.round>S.round));
     if(s.phase!=='talk') turnKey='';
     S=s; last=j; render(); paintNotes(); floatReacts();
-    if(ov&&ov.dataset.keep==='intro'){ var can=s.players.filter(function(p){return !p.out&&!p.blocked;}); if(can.filter(function(p){return p.skip;}).length*2>=can.length) closeOverlay(); }
+
     var intro=introDue&&s.phase==='talk'&&s.turns&&!s.turnsOver;
     if(nextRound&&!(ov&&ov.dataset.keep==='1')) showNextRound(intro); else if(intro&&!(ov&&ov.dataset.keep)) onlineIntro();
     var mineTurn=s.phase==='talk'&&s.turns&&!s.turnsOver&&s.turn===s.me;
-    if(mineTurn&&turnKey!==s.round+':'+s.lap){ turnKey=s.round+':'+s.lap; vibrate([60,40,60]); sfxTap(); }
+    if(mineTurn&&turnKey!==s.round+':'+s.lap){ turnKey=s.round+':'+s.lap; vibrate([60,40,60]); sfxTap(); showToast('Your turn: give a clue'); }
     if(showNow){ var mine2=s.players.find(function(p){return p.id===s.me;}); if(!mine2.waiting) addRound(); showReveal(onlineReveal(s.result)); }
   }
   var swapAt={}, turnKey='', turnEnd=0, swapKey='', beeped='', tipDone='';
@@ -2516,20 +2530,29 @@
     var show=chatOn()&&olScreen.classList.contains('active');
     if(!chatUI){
       if(!show) return;
-      var list=el('div','rc-list'), input=el('input','name-input'), panel, open=el('button','chip on rc-open','Chat'), c=chatUI={seen:0,key:''};
-      input.maxLength=120; input.placeholder='Say something';
-      function send(){ var t=input.value.trim(); if(!t) return; input.value=''; act('say',{body:t}); }
+      var list=el('div','rc-list'), input=el('input','rc-input'), panel, open=el('button','rc-open'), c=chatUI={seen:0,told:null,key:''};
+      input.maxLength=120; input.placeholder='Message';
+      function say(t){ t=t.trim(); if(t) act('say',{body:t}); }
+      function send(){ say(input.value); input.value=''; }
       input.onkeydown=function(e){ e.stopPropagation(); if(e.key==='Enter') send(); };
-      panel=el('div','rc-panel',null,[list,input,el('div','chips',null,[btn('Send',send,'primary'),btn('Close',function(){ panel.hidden=true; },'ghost')])]);
+      function mk(cls,text,fn){ var b=el('button',cls,text); b.onclick=fn; return b; }
+      function close(){ panel.hidden=true; }
+      panel=el('div','rc-panel',null,[el('div','rc-head',null,[el('b',null,'Room chat'),mk('rc-x','✕',close)]),list,
+        el('div','rc-quick',null,['Sus 🤨','Not me!','Explain that','Good clue 👏'].map(function(t){ return mk('rc-q',t,function(){ say(t); }); })),
+        el('div','rc-row',null,[input,mk('rc-send','Send',send)])]);
       panel.hidden=true; open.onclick=function(){ panel.hidden=!panel.hidden; c.key=''; paintChat(); };
       c.list=list; c.panel=panel; c.open=open; c.box=el('div',null,null,[open,panel]); document.body.appendChild(c.box);
     }
-    var u=chatUI; u.box.hidden=!show; if(!show){ u.panel.hidden=true; return; }
-    var log=S.chatLog||[], top=log.length?log[log.length-1].id:0, key=S.code+':'+top;
+    var u=chatUI; u.box.hidden=!show; if(!show){ u.panel.hidden=true; u.told=null; return; }
+    var log=S.chatLog||[], top=log.length?log[log.length-1].id:0;
+    var fresh=log.filter(function(m){ return u.told!==null&&m.id>u.told&&m.pid!==S.me; }); u.told=top;
     if(!u.panel.hidden) u.seen=top;
-    u.open.textContent=top>u.seen?'Chat •':'Chat';
-    if(key===u.key) return; u.key=key; u.list.textContent='';
-    log.forEach(function(m){ u.list.appendChild(el('div',null,null,[el('b',null,m.from+': '),el('span',null,m.body)])); });
+    else if(fresh.length){ var m=fresh[fresh.length-1]; showToast(m.from+': '+m.body); sfxTap(); vibrate(60); }
+    var unread=log.filter(function(m){ return m.id>u.seen&&m.pid!==S.me; }).length;
+    u.open.textContent=unread?'💬 '+unread+' new':'💬 Chat'; u.open.className='rc-open'+(unread?' hot':'');
+    var key=S.code+':'+top; if(key===u.key) return; u.key=key; u.list.textContent='';
+    if(!log.length) u.list.appendChild(el('div','rc-empty','No messages yet. Say hi!'));
+    log.forEach(function(m){ var mine=m.pid===S.me; u.list.appendChild(el('div','rc-msg'+(mine?' mine':''),null,[mine?null:el('small',null,m.from),el('span',null,m.body)])); });
     u.list.scrollTop=u.list.scrollHeight;
   }
   setInterval(paintChat,500);
@@ -2806,6 +2829,7 @@
       def&&el('div',null,def), r.category&&el('div','role-caption',r.category), r.hint&&el('div',null,''+r.hint)]);
     var c=el('div','hold-card',null,[hidden,shown]);
     ['hiddenA','hiddenB','revealedA','revealedB'].forEach(function(k){ c.style.setProperty('--card-'+k.slice(0,-1)+'-'+k.slice(-1).toLowerCase(),theme[k]); });
+    if(theme.mix) c.style.setProperty('--card-mix',theme.mix);
     function show(on){ holding=on; if(on&&!c.classList.contains('revealed')){ sfxReveal(); vibrate(35); } c.classList.toggle('revealed',on); shown.classList.toggle('show',on); }
     c.onpointerdown=function(){ show(true); };
     c.onpointerup=c.onpointerleave=c.onpointercancel=function(){ show(false); };
@@ -2817,7 +2841,7 @@
   var keyShow=null;
   function spaceHold(e,on){
     if(e.code!=='Space'||IS_MOBILE||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if(!keyShow||!olScreen.classList.contains('active')||!S||S.phase!=='play') return;
+    if(!keyShow||!olScreen.classList.contains('active')||!S||!/^(play|talk|vote)$/.test(S.phase)) return;
     e.preventDefault(); if(!e.repeat) keyShow(on);
   }
   document.addEventListener('keydown',function(e){ spaceHold(e,true); });
@@ -2831,19 +2855,14 @@
     crown:'M3 18L4 7l5 5 3-7 3 7 5-5 1 11z'}; var e=el('span','ic '+(cls||'')); e.setAttribute('aria-hidden','true'); e.innerHTML='<svg viewBox="0 0 24 24"><path d="'+UI[n]+'"/></svg>'; return e; }
   function withIcon(node,n){ node.insertBefore(ic(n),node.firstChild); return node; }
   function rolePanel(){
-    var r=S.role, me=S.players.find(function(p){return p.id===S.me;}), out=me&&me.out, show=!hideRole||out;
-    var box=el('div','rolecard'+(show?' open '+r.type:''));
-    if(out) box.appendChild(el('small',null,'You’re out. Keep it to yourself.'));
-    if(show){
-      box.appendChild(el('small',null,r.type==='civilian'?'Your word':'Your role'));
-      box.appendChild(r.type==='imposter'?withIcon(el('b',null,'Imposter'),'mask'):el('b',null,r.type==='target'?'It’s you!':r.word));
-      if(r.type==='civilian'&&getDefinition(r.word)) box.appendChild(el('span',null,getDefinition(r.word)));
-      if(r.category) box.appendChild(el('span','tagline',r.category));
-      if(r.hint) box.appendChild(el('span',null,'Clue: '+r.hint));
-    } else { box.appendChild(ic('card','big')); box.appendChild(el('small',null,'Your card is hidden')); }
-    if(!out) box.appendChild(btn(show?'Hide card':'Show my role',function(){ hideRole=!hideRole; render(); }));
-    if(show&&!out&&r.type==='imposter'&&(S.phase==='talk'||S.phase==='vote'))
-      box.appendChild(btn('I know the word',function(){ askGuess(function(word){ act('guess',{word:word}); }); },'danger'));
+    var r=S.role, me=S.players.find(function(p){return p.id===S.me;}), out=me&&me.out;
+    var box=el('div',null,null,[out?el('p','reveal-warn','You’re out. Keep it to yourself.'):null, holdCard_()]);
+    // everyone gets the same button, so it never gives away an imposter
+    if(!out) box.appendChild(btn(hideRole?'More options':'Close options',function(){ hideRole=!hideRole; render(); },'ghost'));
+    if(!out&&!hideRole){
+      if(r.type==='imposter') box.appendChild(btn('I know the word',function(){ askGuess(function(word){ act('guess',{word:word}); }); },'danger'));
+      else box.appendChild(el('p','reveal-warn','Nothing else to do here.'));
+    }
     return box;
   }
   function chat(){
@@ -3097,7 +3116,7 @@
   document.getElementById('btn-tutorial').onclick=function(){ closeModal(modalHtp); tutorial(0); };
 
   // ---------- Update pop-up: bump VERSION here and in version.json on every release ----------
-  var VERSION='4.2', updating=false;
+  var VERSION='4.3', updating=false;
   function checkUpdate(asked){
     asked=asked===true;
     if(updating||document.hidden) return;
