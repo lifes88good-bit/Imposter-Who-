@@ -1236,3 +1236,91 @@ IW_ADD("Winter Fun", {
   "Reindeer": "Holiday association",
   "Snowman": "Seasonal creation"
 });
+
+IW_ADD("Bakery", {
+  "Croissant": "Flaky work",
+  "Baguette": "Carried under an arm",
+  "Eclair": "Filled and long",
+  "Doughnut": "Something is missing",
+  "Piping Bag": "Squeeze gently",
+  "Proving Basket": "Where things rise",
+  "Sourdough": "Needs patience",
+  "Icing": "Goes on last"
+});
+
+IW_ADD("Wedding", {
+  "Bouquet": "Gets thrown",
+  "Veil": "See-through",
+  "Best Man": "Has a speech",
+  "Honeymoon": "Comes afterwards",
+  "Ring": "Goes round and round",
+  "First Dance": "All eyes watching",
+  "Aisle": "A slow walk",
+  "Vows": "Said out loud"
+});
+
+IW_ADD("Jungle", {
+  "Sloth Bear": "Shaggy and slow",
+  "Tree Frog": "Sticky climber",
+  "Vine": "Hangs around",
+  "Python": "Gives a tight hug",
+  "Rope Bridge": "Do not look down",
+  "Toucan": "Hard to miss in profile",
+  "Machete": "Clears a path",
+  "Jaguar": "Spotted hunter"
+});
+
+IW_ADD("Arcade", {
+  "Claw Machine": "Usually lets you down",
+  "Pinball": "Keep it alive",
+  "Air Hockey": "Fast and slippery",
+  "Token": "Swapped for a go",
+  "High Score": "Bragging rights",
+  "Joystick": "Steered by hand",
+  "Skee Ball": "Roll and hope",
+  "Prize Counter": "Where tickets end up"
+});
+
+IW_ADD("Museum", {
+  "Audio Guide": "Talks in your ear",
+  "Mummy": "Well wrapped",
+  "Road Snacks": "Gone in the first hour",
+  "Gift Shop": "Near the exit",
+  "Fossil Hall": "Very old residents",
+  "Suit of Armour": "Nobody home",
+  "Velvet Rope": "Keeps you back",
+  "Curator": "Chooses what you see"
+});
+
+IW_ADD("Road Trip", {
+  "Roof Rack": "Carries the overflow",
+  "Ferry Crossing": "Your car takes a ride",
+  "Playlist": "Argued over",
+  "Motel": "One night only",
+  "Traffic Jam": "Tests patience",
+  "Car Games": "Passes the miles",
+  "Flat Tyre": "Ruins the plan",
+  "Back Seat": "Where complaints come from"
+});
+
+IW_ADD("Sleepover Stuff", {
+  "Truth or Dare": "Risky choice",
+  "Air Mattress": "Goes flat by morning",
+  "Blanket Fort": "Built from soft things",
+  "Ghost Story": "Keeps you up",
+  "Pyjamas": "Worn indoors",
+  "Prank Call": "Giggles on the line",
+  "Hair Braiding": "Takes patient hands",
+  "Face Mask": "Stay still"
+});
+
+IW_ADD("Zoo", {
+  "Zookeeper": "Serves many mouths",
+  "Enclosure": "A home with viewers",
+  "Penguin Walk": "A waddling parade",
+  "Flamingo Pond": "A pink crowd",
+  "Otter Pool": "Splashy fun",
+  "Feeding Time": "Draws a crowd",
+  "Ticket Booth": "First stop",
+  "Reptile House": "Warm and still"
+});
